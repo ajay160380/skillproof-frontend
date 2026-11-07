@@ -36,7 +36,10 @@ export function ScoreReveal() {
           }, 800);
         } else if (statusRes.data.status === 'failed') {
           clearInterval(pollInterval);
-          setError('The AI engine was unable to process your submission.');
+          const failureMsg = statusRes.data.message || (statusRes.data.failure_reason === 'runner_unavailable'
+            ? 'Automated code evaluation is temporarily unavailable.'
+            : 'The evaluation engine was unable to process your submission.');
+          setError(failureMsg);
         }
       } catch (err: any) {
         console.error('Score polling error:', err);
