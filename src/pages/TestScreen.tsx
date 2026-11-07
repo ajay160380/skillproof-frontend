@@ -17,6 +17,7 @@ export function TestScreen() {
   // Anti-Cheat state
   const [tabSwitches, setTabSwitches] = useState(0);
   const [copyPasteAttempts, setCopyPasteAttempts] = useState(0);
+  const [briefingAccepted, setBriefingAccepted] = useState(false);
   const tabSwitchesRef = useRef(0);
   
   useEffect(() => {
@@ -152,26 +153,70 @@ export function TestScreen() {
         </div>
       </header>
 
-      <div 
-        className="flex-1 flex flex-col relative"
-        onCopy={(e) => handleAntiCheatAction(e, 'Copying')}
-        onPaste={(e) => handleAntiCheatAction(e, 'Pasting')}
-        onCut={(e) => handleAntiCheatAction(e, 'Cutting')}
-        onContextMenu={(e) => handleAntiCheatAction(e, 'Right-click')}
-      >
-        {submitting && (
-          <div className="absolute inset-0 bg-[#0A0A0B]/80  z-50 flex flex-col items-center justify-center">
-            <Loader text="Submitting securely, this may take a moment..." size="lg" />
+      {!briefingAccepted ? (
+        <div className="flex-1 flex items-center justify-center p-6 bg-[#0A0A0B]">
+          <div className="max-w-xl w-full bg-[#141415] border border-[#2A2A2D] rounded-2xl p-8 shadow-2xl">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="p-2.5 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20 text-lg">⚠️</span>
+              <div>
+                <h2 className="font-sans text-xl font-bold text-white tracking-tight">Assessment Integrity & Penalty Policy</h2>
+                <p className="font-mono text-[10px] uppercase tracking-wider text-[#A0A0A3]">Read carefully before starting</p>
+              </div>
+            </div>
+
+            <div className="space-y-4 my-6 font-sans text-sm text-[#E0E0E2] border-y border-[#2A2A2D] py-5">
+              <div className="flex gap-3 items-start">
+                <span className="font-mono text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">RULE 1</span>
+                <p className="leading-relaxed">Keep your focus on this window throughout the assessment. Navigating away triggers a tab-switch penalty (-10 points).</p>
+              </div>
+              <div className="flex gap-3 items-start">
+                <span className="font-mono text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">RULE 2</span>
+                <p className="leading-relaxed">External code pasting is restricted (-15 points per large paste). Type your solution naturally.</p>
+              </div>
+              <div className="flex gap-3 items-start">
+                <span className="font-mono text-xs font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">PENALTY CAP</span>
+                <p className="leading-relaxed font-semibold text-white">Total integrity deductions are strictly capped at a maximum of 30 points. You will never lose more than 30 points to proctoring flags.</p>
+              </div>
+            </div>
+
+            <div className="flex justify-end gap-3 pt-2">
+              <button
+                onClick={() => navigate('/dashboard')}
+                className="px-5 py-2.5 rounded-xl border border-[#2A2A2D] font-mono text-xs uppercase tracking-wider text-[#A0A0A3] hover:text-white hover:bg-white/5 transition-colors"
+              >
+                Back to Dashboard
+              </button>
+              <button
+                onClick={() => setBriefingAccepted(true)}
+                className="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-lg shadow-emerald-500/20"
+              >
+                I Understand — Begin Assessment
+              </button>
+            </div>
           </div>
-        )}
-        {testType === 'coding' ? (
-          <CodingTest testId={id!} testData={attempt.test} onSubmit={handleSubmit} />
-        ) : testType === 'practical' ? (
-          <PracticalTest testId={id!} testData={attempt.test} onSubmit={handleSubmit} />
-        ) : (
-          <CommunicationTest testId={id!} testData={attempt.test} onSubmit={handleSubmit} />
-        )}
-      </div>
+        </div>
+      ) : (
+        <div 
+          className="flex-1 flex flex-col relative"
+          onCopy={(e) => handleAntiCheatAction(e, 'Copying')}
+          onPaste={(e) => handleAntiCheatAction(e, 'Pasting')}
+          onCut={(e) => handleAntiCheatAction(e, 'Cutting')}
+          onContextMenu={(e) => handleAntiCheatAction(e, 'Right-click')}
+        >
+          {submitting && (
+            <div className="absolute inset-0 bg-[#0A0A0B]/80 z-50 flex flex-col items-center justify-center">
+              <Loader text="Submitting securely, this may take a moment..." size="lg" />
+            </div>
+          )}
+          {testType === 'coding' ? (
+            <CodingTest testId={id!} testData={attempt.test} onSubmit={handleSubmit} />
+          ) : testType === 'practical' ? (
+            <PracticalTest testId={id!} testData={attempt.test} onSubmit={handleSubmit} />
+          ) : (
+            <CommunicationTest testId={id!} testData={attempt.test} onSubmit={handleSubmit} />
+          )}
+        </div>
+      )}
     </div>
   );
 }
