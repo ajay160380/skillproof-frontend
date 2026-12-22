@@ -13,10 +13,19 @@ interface ParsedQuestion {
   tip: string;
 }
 
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function formatInline(text: string): string {
   if (!text) return '';
-  return text
-    .replace(/->/g, '→')
+  return escapeHtml(text)
+    .replace(/-&gt;/g, '→')
     .replace(/\*\*(.+?)\*\*/g, '<strong class="text-white font-semibold">$1</strong>')
     .replace(/\*([^*\n]+?)\*/g, '<em class="text-emerald-300 not-italic font-medium">$1</em>')
     .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 bg-[#0A0A0B] text-emerald-400 font-mono text-xs rounded border border-[#2A2A2D]">$1</code>');

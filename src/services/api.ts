@@ -6,6 +6,7 @@ const API_URL = `${BASE_URL}/api`;
 
 export const api = axios.create({
   baseURL: API_URL,
+  timeout: 30000,
 });
 
 // Interceptor for attaching token
@@ -42,7 +43,20 @@ api.interceptors.response.use(
   (response) => response,
   async (error) => {
     const originalRequest = error.config;
-    
+
+    // Cold-start retry once for GET requests on timeout or transient network failure
+    if (
+      !error.response &&
+      originalRequest &&
+      originalRequest.method?.toLowerCase() === 'get' &&
+      !originalRequest._coldStartRetry
+    ) {
+      originalRequest._coldStartRetry = true;
+      toast.loading('Server is waking up, retrying...', { id: 'cold-start', duration: 4000 });
+      await new Promise((resolve) => setTimeout(resolve, 2500));
+      return api(originalRequest);
+    }
+
     // Global error toasts for network/server failures (deduplicated by ID)
     if (!error.response) {
       toast.error('Network Error: Unable to reach the server.', { id: 'network-error' });

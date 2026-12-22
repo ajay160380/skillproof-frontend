@@ -64,14 +64,23 @@ export const AIAssistantWidget: React.FC = () => {
     "How does proctoring work?",
   ];
 
-  // Enhanced markdown formatter: converts bold, italic, and bullet lists to styled HTML
+  // Safe HTML escaper to prevent XSS before applying inline markdown styling
+  const escapeHtml = (str: string) =>
+    str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
+  // Enhanced markdown formatter: escapes HTML first, then converts bold, italic, and bullet lists
   const formatMessage = (text: string) => {
-    let formatted = text
+    const safe = escapeHtml(text);
+    return safe
       .replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold text-white">$1</strong>')
       .replace(/\*([^*\n]+?)\*/g, '<em class="italic text-emerald-300">$1</em>')
       .replace(/^\s*[\*\-]\s+(.+)$/gm, '<li class="ml-4 list-disc text-gray-200 my-0.5">$1</li>')
       .replace(/^\s*(\d+)\.\s+(.+)$/gm, '<li class="ml-4 list-decimal text-gray-200 my-0.5">$2</li>');
-    return formatted;
   };
 
 
