@@ -396,7 +396,7 @@ export function RecruiterDashboard() {
 
   if (loading) {
     return (
-      <div className="flex h-screen w-full flex-col items-center justify-center bg-[#0A0A0B] text-white p-6 relative">
+      <div className="flex h-screen w-full flex-col items-center justify-center bg-[#F5F5F5] text-[#171717] p-6 relative">
         <div className="absolute inset-0 hidden opacity-100 pointer-events-none" />
         <Loader text="INITIALIZING RECRUITER SUITE..." size="lg" />
         {isColdStarting && (
@@ -414,18 +414,18 @@ export function RecruiterDashboard() {
   }
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-[#0A0A0B] text-white relative">
+    <div className="flex h-screen w-full overflow-hidden bg-[#F5F5F5] text-[#171717] relative">
       <div className="absolute inset-0 hidden opacity-100 pointer-events-none" />
 
       {/* Sidebar */}
-      <div className="w-72 bg-[#111113] border-r border-[#2A2A2D] flex flex-col h-full shrink-0 relative z-20 ">
+      <div className="w-72 bg-white border-r border-[#E5E7EB] flex flex-col h-full shrink-0 relative z-20 ">
         <div className="p-8 pb-6">
           <div className="flex items-center gap-3">
              <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center  ">
-               <span className="font-sans tracking-tight text-[#0A0A0B] font-bold text-sm">S</span>
+               <span className="font-sans tracking-tight text-[#171717] font-bold text-sm">S</span>
              </div>
              <div>
-               <h3 className="font-sans tracking-tight text-2xl font-bold text-white tracking-tight leading-none">SkillProof</h3>
+               <h3 className="font-sans tracking-tight text-2xl font-bold text-[#171717] tracking-tight leading-none">SkillProof</h3>
                <span className="font-mono text-[9px] uppercase tracking-widest text-emerald-400 font-bold">Recruiter Suite</span>
              </div>
           </div>
@@ -433,7 +433,7 @@ export function RecruiterDashboard() {
         <div className="flex-1 overflow-y-auto px-4 py-2 space-y-8 scrollbar-hide">
           {sidebarItems.map(group => (
             <div key={group.category}>
-              <h4 className="font-mono text-[10px] text-[#6A6A6D] font-bold uppercase tracking-[0.25em] mb-3 px-4">{group.category}</h4>
+              <h4 className="font-mono text-[10px] text-[#737373] font-bold uppercase tracking-[0.25em] mb-3 px-4">{group.category}</h4>
               <ul className="space-y-1">
                 {group.items.map(item => {
                   const isActive = activeTab === item.id;
@@ -442,7 +442,7 @@ export function RecruiterDashboard() {
                       {item.isLink ? (
                         <a
                           href={item.url}
-                          className="w-full flex items-center gap-3.5 px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 group relative text-[#A0A0A3] hover:bg-[#141415] hover:text-white"
+                          className="w-full flex items-center gap-3.5 px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 group relative text-[#737373] hover:bg-white hover:text-[#171717]"
                         >
                           <span className="text-xl opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-transform duration-300">{item.icon}</span>
                           <span className="tracking-wide">{item.label}</span>
@@ -460,8 +460,8 @@ export function RecruiterDashboard() {
                             onClick={() => setActiveTab(item.id)}
                             className={`w-full flex items-center gap-3.5 px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 group ${
                               isActive
-                                ? 'bg-[#1E1E21]  text-white border border-[#1E1E21] font-bold' 
-                                : 'text-[#A0A0A3] hover:bg-[#141415] hover:text-white'
+                                ? 'bg-[#F0F2F5]  text-[#171717] border border-[#E5E7EB] font-bold' 
+                                : 'text-[#737373] hover:bg-white hover:text-[#171717]'
                             }`}
                           >
                             <span className={`text-xl transition-all duration-300 ${isActive ? 'scale-110 drop-' : 'group-hover:scale-110 opacity-70 group-hover:opacity-100'}`}>
@@ -480,22 +480,22 @@ export function RecruiterDashboard() {
         </div>
         
         {/* User Profile Snippet */}
-        <div className="p-3.5 mx-4 mb-6 rounded-2xl bg-[#111113] border border-[#2A2A2D] flex items-center justify-between group hover:bg-[#1E1E21] transition-all duration-300 relative overflow-hidden">
+        <div className="p-3.5 mx-4 mb-6 rounded-2xl bg-white border border-[#E5E7EB] flex items-center justify-between group hover:bg-[#F0F2F5] transition-all duration-300 relative overflow-hidden">
           <div className="flex items-center gap-3 relative z-10">
             <div className="w-10 h-10 rounded-xl bg-white p-0.5 shadow-sm">
-               <div className="w-full h-full bg-[#0A0A0B] rounded-[10px] flex items-center justify-center text-[#0A0A0B] font-bold text-sm">
+               <div className="w-full h-full bg-[#F5F5F5] rounded-[10px] flex items-center justify-center text-[#171717] font-bold text-sm">
                  {user?.email?.charAt(0).toUpperCase() || 'R'}
                </div>
             </div>
             <div>
-              <div className="text-sm font-bold text-white truncate w-24 tracking-tight">{user?.email ? user.email.split('@')[0] : 'Recruiter'}</div>
+              <div className="text-sm font-bold text-[#171717] truncate w-24 tracking-tight">{user?.email ? user.email.split('@')[0] : 'Recruiter'}</div>
               <div className="text-[9.5px] font-mono font-bold text-emerald-400 uppercase tracking-widest mt-0.5">Recruiter</div>
             </div>
           </div>
           <button 
             onClick={handleLogout}
             title="Log Out"
-            className="text-[#6A6A6D] hover:text-rose-400 hover:bg-rose-500/10 p-2 rounded-xl transition-colors relative z-10"
+            className="text-[#737373] hover:text-rose-400 hover:bg-rose-500/10 p-2 rounded-xl transition-colors relative z-10"
           >
             <LogOut size={16} />
           </button>
@@ -512,7 +512,7 @@ export function RecruiterDashboard() {
               <motion.div 
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="relative overflow-hidden bg-[#141415] border-b border-[#2A2A2D] text-white mb-8  mx-4 mt-0 rounded-b-3xl"
+                className="relative overflow-hidden bg-white border-b border-[#E5E7EB] text-[#171717] mb-8  mx-4 mt-0 rounded-b-3xl"
               >
                 <div className="absolute inset-0 opacity-10" style={{
                   backgroundImage: `repeating-linear-gradient(0deg, transparent, transparent 40px, #ffffff 40px, #ffffff 41px), repeating-linear-gradient(90deg, transparent, transparent 40px, #ffffff 40px, #ffffff 41px)`,
@@ -526,10 +526,10 @@ export function RecruiterDashboard() {
                         <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                         HIRING INTELLIGENCE & TALENT PIPELINE
                       </div>
-                      <h1 className="font-sans tracking-tight text-4xl md:text-5xl font-bold mb-3 tracking-tight text-white">
+                      <h1 className="font-sans tracking-tight text-4xl md:text-5xl font-bold mb-3 tracking-tight text-[#171717]">
                         Welcome, {profile?.full_name || (user?.email ? user.email.split('@')[0] : 'Partner')}
                       </h1>
-                      <p className="text-sm md:text-base text-[#D4D4D8] max-w-xl leading-relaxed">
+                      <p className="text-sm md:text-base text-[#404040] max-w-xl leading-relaxed">
                         Track verified talent benchmarks, explore skill-certified candidates, and manage proctored requisitions.
                       </p>
                     </div>
@@ -541,30 +541,30 @@ export function RecruiterDashboard() {
                 {/* Stats Grid */}
                 {stats && (
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <motion.div whileHover={{ y: -5 }} className="bg-[#141415]  border border-[#2A2A2D] hover:border-emerald-500/30 rounded-3xl p-6 shadow-xl transition-all">
+                    <motion.div whileHover={{ y: -5 }} className="bg-white  border border-[#E5E7EB] hover:border-emerald-500/30 rounded-3xl p-6 shadow-xl transition-all">
                       <div className="font-mono text-[10px] uppercase tracking-widest text-emerald-400 font-bold mb-2">Total Verified Talent</div>
-                      <div className="text-4xl text-white font-sans tracking-tight font-bold"><AnimatedCounter target={stats.total_verified_candidates} /></div>
-                      <p className="font-mono text-[9px] text-[#6A6A6D] uppercase tracking-widest mt-2">Active proctored candidate pool</p>
+                      <div className="text-4xl text-[#171717] font-sans tracking-tight font-bold"><AnimatedCounter target={stats.total_verified_candidates} /></div>
+                      <p className="font-mono text-[9px] text-[#737373] uppercase tracking-widest mt-2">Active proctored candidate pool</p>
                     </motion.div>
-                    <motion.div whileHover={{ y: -5 }} className="bg-[#141415]  border border-[#2A2A2D] hover:border-amber-500/30 rounded-3xl p-6 shadow-xl transition-all">
+                    <motion.div whileHover={{ y: -5 }} className="bg-white  border border-[#E5E7EB] hover:border-amber-500/30 rounded-3xl p-6 shadow-xl transition-all">
                       <div className="font-mono text-[10px] uppercase tracking-widest text-amber-400 font-bold mb-2">Shortlisted Talent</div>
-                      <div className="text-4xl text-white font-sans tracking-tight font-bold"><AnimatedCounter target={stats.candidates_saved} /></div>
-                      <p className="font-mono text-[9px] text-[#6A6A6D] uppercase tracking-widest mt-2">Saved profiles in requisition pipeline</p>
+                      <div className="text-4xl text-[#171717] font-sans tracking-tight font-bold"><AnimatedCounter target={stats.candidates_saved} /></div>
+                      <p className="font-mono text-[9px] text-[#737373] uppercase tracking-widest mt-2">Saved profiles in requisition pipeline</p>
                     </motion.div>
-                    <motion.div whileHover={{ y: -5 }} className="bg-[#141415]  border border-[#2A2A2D] hover:border-brand-primary/30 rounded-3xl p-6 shadow-xl transition-all">
+                    <motion.div whileHover={{ y: -5 }} className="bg-white  border border-[#E5E7EB] hover:border-brand-primary/30 rounded-3xl p-6 shadow-xl transition-all">
                       <div className="font-mono text-[10px] uppercase tracking-widest text-brand-primary font-bold mb-2">Platform Score Benchmark</div>
-                      <div className="text-4xl text-white font-sans tracking-tight font-bold flex items-baseline gap-1">
+                      <div className="text-4xl text-[#171717] font-sans tracking-tight font-bold flex items-baseline gap-1">
                         <AnimatedCounter target={stats.average_verified_score} />
-                        <span className="text-lg text-[#6A6A6D] font-mono">/100</span>
+                        <span className="text-lg text-[#737373] font-mono">/100</span>
                       </div>
-                      <p className="font-mono text-[9px] text-[#6A6A6D] uppercase tracking-widest mt-2">Verified candidate median score</p>
+                      <p className="font-mono text-[9px] text-[#737373] uppercase tracking-widest mt-2">Verified candidate median score</p>
                     </motion.div>
                   </div>
                 )}
 
                 {/* Talent Match AI Spotlight */}
                 <div>
-                  <h3 className="font-sans tracking-tight text-2xl font-bold text-white mb-6">Top AI Verified Matches</h3>
+                  <h3 className="font-sans tracking-tight text-2xl font-bold text-[#171717] mb-6">Top AI Verified Matches</h3>
                   {isSearching ? (
                     <div className="py-20 flex justify-center"><Loader /></div>
                   ) : talentMatches.length === 0 ? (
@@ -575,23 +575,23 @@ export function RecruiterDashboard() {
                   ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       {talentMatches.slice(0, 4).map((match, i) => (
-                        <motion.div whileHover={{ y: -5 }} key={match.user_id} className="bg-[#141415] border border-[#2A2A2D] hover:border-emerald-500/40 rounded-3xl p-6 transition-all duration-300">
+                        <motion.div whileHover={{ y: -5 }} key={match.user_id} className="bg-white border border-[#E5E7EB] hover:border-emerald-500/40 rounded-3xl p-6 transition-all duration-300">
                           <div className="flex justify-between items-start mb-4">
                             <div>
-                              <h3 className="font-sans tracking-tight text-xl text-white font-bold">{match.name || match.email.split('@')[0]}</h3>
-                              <div className="font-mono text-[10px] text-[#A0A0A3] uppercase tracking-widest">{match.email}</div>
+                              <h3 className="font-sans tracking-tight text-xl text-[#171717] font-bold">{match.name || match.email.split('@')[0]}</h3>
+                              <div className="font-mono text-[10px] text-[#737373] uppercase tracking-widest">{match.email}</div>
                             </div>
                             <div className="text-right">
                               <div className="font-mono text-[10px] uppercase text-emerald-400 font-bold tracking-widest">Global Rank</div>
-                              <div className="font-sans tracking-tight text-2xl text-white font-bold">#{match.global_rank}</div>
+                              <div className="font-sans tracking-tight text-2xl text-[#171717] font-bold">#{match.global_rank}</div>
                             </div>
                           </div>
 
                           <div className="mb-6">
-                            <div className="font-mono text-[10px] text-[#A0A0A3] uppercase tracking-widest mb-2.5">Top Verified Skills</div>
+                            <div className="font-mono text-[10px] text-[#737373] uppercase tracking-widest mb-2.5">Top Verified Skills</div>
                             <div className="flex flex-wrap gap-2">
                               {match.top_skills.map((skill: any, idx: number) => (
-                                <div key={idx} className="flex items-center gap-1.5 border border-[#2A2A2D] px-2.5 py-1.5 bg-[#141415] rounded-xl text-[11px] font-mono font-bold text-white shadow-sm">
+                                <div key={idx} className="flex items-center gap-1.5 border border-[#E5E7EB] px-2.5 py-1.5 bg-white rounded-xl text-[11px] font-mono font-bold text-[#171717] shadow-sm">
                                   <BadgeIcon level={skill.badge_level.toLowerCase() as BadgeLevel} size={14} />
                                   <span>{skill.skill_name}</span>
                                   <span className="text-emerald-400 font-mono">({skill.score}%)</span>
@@ -603,14 +603,14 @@ export function RecruiterDashboard() {
                           <div className="flex gap-3">
                             <Link 
                               to={`/profile/${match.username || match.user_id}`} 
-                              className="flex-1 py-2.5 bg-[#1E1E21] hover:bg-white/20 text-white text-center rounded-xl font-mono text-xs font-bold uppercase tracking-widest border border-[#2A2A2D] transition-colors"
+                              className="flex-1 py-2.5 bg-[#F0F2F5] hover:bg-white/20 text-[#171717] text-center rounded-xl font-mono text-xs font-bold uppercase tracking-widest border border-[#E5E7EB] transition-colors"
                             >
                               Dossier
                             </Link>
                             <button
                               onClick={() => handleProposeInterview(match.user_id.toString())}
                               disabled={sendingInvite === match.user_id}
-                              className="flex-1 py-2.5 bg-white hover:bg-[#E8E8EA] text-[#0A0A0B] text-center rounded-xl font-mono text-xs font-bold uppercase tracking-widest transition-all  hover:scale-[1.02] disabled:opacity-50"
+                              className="flex-1 py-2.5 bg-[#171717] hover:bg-[#262626] text-white text-center rounded-xl font-mono text-xs font-bold uppercase tracking-widest transition-all  hover:scale-[1.02] disabled:opacity-50"
                             >
                               {sendingInvite === match.user_id ? 'Proposing...' : 'Propose Interview'}
                             </button>
@@ -627,7 +627,7 @@ export function RecruiterDashboard() {
           {/* Explore Network Tab */}
           {activeTab === 'Explore Network' && (
             <motion.div key="explore-network" variants={tabVariants} initial="hidden" animate="show" exit="exit" className="max-w-5xl mx-auto px-8 py-10 space-y-8">
-              <h2 className="font-sans tracking-tight text-2xl font-bold text-white">Explore Verified Network</h2>
+              <h2 className="font-sans tracking-tight text-2xl font-bold text-[#171717]">Explore Verified Network</h2>
               <NetworkDiscoveryWidget />
             </motion.div>
           )}
@@ -644,31 +644,31 @@ export function RecruiterDashboard() {
             <motion.div key="jobs" variants={tabVariants} initial="hidden" animate="show" exit="exit" className="max-w-5xl mx-auto px-8 py-10 space-y-8">
                <div className="flex justify-between items-center">
                   <div>
-                    <h2 className="font-sans tracking-tight text-2xl font-bold text-white">Your Requisitions</h2>
-                    <p className="font-mono text-[10px] text-[#A0A0A3] uppercase tracking-widest mt-0.5">Manage open roles and incoming applicant matches</p>
+                    <h2 className="font-sans tracking-tight text-2xl font-bold text-[#171717]">Your Requisitions</h2>
+                    <p className="font-mono text-[10px] text-[#737373] uppercase tracking-widest mt-0.5">Manage open roles and incoming applicant matches</p>
                   </div>
-                  <button className="bg-white hover:bg-[#E8E8EA] text-[#0A0A0B] px-6 py-2.5 rounded-xl font-mono text-xs uppercase tracking-widest font-bold shadow-lg transition-all hover:scale-105">
+                  <button className="bg-[#171717] hover:bg-[#262626] text-white px-6 py-2.5 rounded-xl font-mono text-xs uppercase tracking-widest font-bold shadow-lg transition-all hover:scale-105">
                     + Post New Job
                   </button>
                </div>
                
-               <div className="bg-[#111113] border border-[#2A2A2D] rounded-3xl p-8 shadow-sm min-h-[400px]">
+               <div className="bg-white border border-[#E5E7EB] rounded-3xl p-8 shadow-sm min-h-[400px]">
                  {jobs.length > 0 ? (
                    <div className="space-y-4">
                      {jobs.map(job => (
-                       <div key={job.id} className="flex flex-col md:flex-row justify-between items-start md:items-center border border-[#2A2A2D] rounded-2xl p-6 bg-[#141415] hover:bg-[#1E1E21] hover:border-emerald-500/30 transition-all gap-4 text-white">
+                       <div key={job.id} className="flex flex-col md:flex-row justify-between items-start md:items-center border border-[#E5E7EB] rounded-2xl p-6 bg-white hover:bg-[#F0F2F5] hover:border-emerald-500/30 transition-all gap-4 text-[#171717]">
                          <div>
-                           <h3 className="font-sans tracking-tight text-xl font-bold text-white">{job.role_title}</h3>
-                           <p className="font-mono text-[10px] text-[#A0A0A3] uppercase tracking-widest mt-1">Posted: {new Date(job.created_at).toLocaleDateString()}</p>
+                           <h3 className="font-sans tracking-tight text-xl font-bold text-[#171717]">{job.role_title}</h3>
+                           <p className="font-mono text-[10px] text-[#737373] uppercase tracking-widest mt-1">Posted: {new Date(job.created_at).toLocaleDateString()}</p>
                          </div>
                          <div className="flex gap-3 w-full md:w-auto">
                            <button 
                              onClick={() => fetchApplicantsForJob(job.id)}
-                             className="flex-1 md:flex-none px-6 py-2.5 bg-white text-[#0A0A0B] rounded-xl font-mono text-xs uppercase tracking-widest font-bold hover:scale-105 transition-all shadow-md"
+                             className="flex-1 md:flex-none px-6 py-2.5 bg-[#171717] text-white rounded-xl font-mono text-xs uppercase tracking-widest font-bold hover:scale-105 transition-all shadow-md"
                            >
                              View Applicants
                            </button>
-                           <button className="flex-1 md:flex-none px-4 py-2.5 border border-[#2A2A2D] hover:border-white/30 text-white rounded-xl font-mono text-xs uppercase tracking-widest transition-colors">
+                           <button className="flex-1 md:flex-none px-4 py-2.5 border border-[#E5E7EB] hover:border-white/30 text-[#171717] rounded-xl font-mono text-xs uppercase tracking-widest transition-colors">
                              Edit
                            </button>
                          </div>
@@ -686,33 +686,33 @@ export function RecruiterDashboard() {
           {activeTab === 'Applicants' && (
             <motion.div key="applicants" variants={tabVariants} initial="hidden" animate="show" exit="exit" className="max-w-5xl mx-auto px-8 py-10 space-y-8">
                <div className="flex gap-4 items-center mb-6">
-                 <button onClick={() => setActiveTab('Job Listings')} className="w-10 h-10 rounded-full border border-[#3A3A3D] flex items-center justify-center text-white hover:bg-[#1E1E21] transition-colors">
+                 <button onClick={() => setActiveTab('Job Listings')} className="w-10 h-10 rounded-full border border-[#D4D4D8] flex items-center justify-center text-[#171717] hover:bg-[#F0F2F5] transition-colors">
                    ←
                  </button>
-                 <h2 className="font-sans tracking-tight text-2xl font-bold text-white">Job Applicants</h2>
+                 <h2 className="font-sans tracking-tight text-2xl font-bold text-[#171717]">Job Applicants</h2>
                </div>
                
-               <div className="bg-[#111113] border border-[#2A2A2D] rounded-3xl p-8 shadow-sm min-h-[400px]">
+               <div className="bg-white border border-[#E5E7EB] rounded-3xl p-8 shadow-sm min-h-[400px]">
                  {applicants.length > 0 ? (
                    <div className="space-y-4">
                      {applicants.map(app => (
-                       <div key={app.id} className="flex justify-between items-center border border-[#2A2A2D] rounded-2xl p-6 bg-[#141415] hover:bg-[#1E1E21] text-white">
+                       <div key={app.id} className="flex justify-between items-center border border-[#E5E7EB] rounded-2xl p-6 bg-white hover:bg-[#F0F2F5] text-[#171717]">
                          <div className="flex items-center gap-4">
                            {app.overall_fit_score ? (
                              <ScoreRing percentage={app.overall_fit_score} size={60} strokeWidth={3} />
                            ) : (
-                             <div className="w-[60px] h-[60px] rounded-full bg-[#1E1E21] flex items-center justify-center font-mono text-[10px] text-[#A0A0A3]">TBD</div>
+                             <div className="w-[60px] h-[60px] rounded-full bg-[#F0F2F5] flex items-center justify-center font-mono text-[10px] text-[#737373]">TBD</div>
                            )}
                            <div>
-                             <h3 className="font-sans tracking-tight text-lg font-bold text-white">{app.candidate_name || app.candidate_username || 'Applicant'}</h3>
+                             <h3 className="font-sans tracking-tight text-lg font-bold text-[#171717]">{app.candidate_name || app.candidate_username || 'Applicant'}</h3>
                              <p className="font-mono text-[9px] uppercase tracking-widest text-emerald-400 font-bold mt-0.5">Status: {app.status}</p>
                            </div>
                          </div>
                          <div className="flex gap-2">
-                           <Link to={`/profile/${app.candidate_username || app.candidate_id}`} className="px-4 py-2.5 border border-[#2A2A2D] hover:border-white/30 text-white rounded-xl font-mono text-xs uppercase tracking-widest transition-colors">
+                           <Link to={`/profile/${app.candidate_username || app.candidate_id}`} className="px-4 py-2.5 border border-[#E5E7EB] hover:border-white/30 text-[#171717] rounded-xl font-mono text-xs uppercase tracking-widest transition-colors">
                              Dossier
                            </Link>
-                           <button onClick={() => handleProposeInterview(app.candidate_id.toString(), selectedJobIdForApplicants || undefined)} className="px-4 py-2.5 bg-white text-[#0A0A0B] rounded-xl font-mono text-xs uppercase tracking-widest font-bold hover:scale-105 transition-all shadow-md">
+                           <button onClick={() => handleProposeInterview(app.candidate_id.toString(), selectedJobIdForApplicants || undefined)} className="px-4 py-2.5 bg-[#171717] text-white rounded-xl font-mono text-xs uppercase tracking-widest font-bold hover:scale-105 transition-all shadow-md">
                              Propose Interview
                            </button>
                          </div>
@@ -729,14 +729,14 @@ export function RecruiterDashboard() {
           {/* Interviews Tab */}
           {activeTab === 'Interviews' && (
             <motion.div key="interviews" variants={tabVariants} initial="hidden" animate="show" exit="exit" className="max-w-5xl mx-auto px-8 py-10 space-y-8">
-              <h2 className="font-sans tracking-tight text-2xl font-bold text-white">Proposed & Upcoming Interviews</h2>
-              <div className="bg-[#111113] border border-[#2A2A2D] rounded-3xl p-8 shadow-sm min-h-[400px]">
+              <h2 className="font-sans tracking-tight text-2xl font-bold text-[#171717]">Proposed & Upcoming Interviews</h2>
+              <div className="bg-white border border-[#E5E7EB] rounded-3xl p-8 shadow-sm min-h-[400px]">
                 {interviews.length > 0 ? (
                   <div className="space-y-4">
                     {interviews.map((interview, i) => (
-                      <div key={i} className="flex flex-col md:flex-row justify-between md:items-center border border-[#2A2A2D] rounded-2xl p-6 bg-[#141415] hover:bg-[#1E1E21] gap-4 text-white">
+                      <div key={i} className="flex flex-col md:flex-row justify-between md:items-center border border-[#E5E7EB] rounded-2xl p-6 bg-white hover:bg-[#F0F2F5] gap-4 text-[#171717]">
                         <div className="flex gap-6 items-center">
-                          <div className="w-16 h-16 rounded-2xl bg-[#1E1E21] border border-[#2A2A2D] text-white flex flex-col items-center justify-center leading-none shadow-sm">
+                          <div className="w-16 h-16 rounded-2xl bg-[#F0F2F5] border border-[#E5E7EB] text-[#171717] flex flex-col items-center justify-center leading-none shadow-sm">
                             <span className="font-mono text-[10px] uppercase tracking-widest opacity-70">
                               {new Date(interview.proposed_time).toLocaleDateString(undefined, { month: 'short' })}
                             </span>
@@ -745,18 +745,18 @@ export function RecruiterDashboard() {
                             </span>
                           </div>
                           <div>
-                            <h3 className="font-sans tracking-tight text-xl font-bold text-white">{interview.candidate_name || 'Candidate'}</h3>
+                            <h3 className="font-sans tracking-tight text-xl font-bold text-[#171717]">{interview.candidate_name || 'Candidate'}</h3>
                             <p className="font-mono text-[10px] text-emerald-400 uppercase tracking-widest mt-1 mb-1 font-bold">{interview.job_role || 'General Interview'}</p>
-                            <p className="font-mono text-[9px] text-[#A0A0A3] uppercase tracking-widest">
+                            <p className="font-mono text-[9px] text-[#737373] uppercase tracking-widest">
                               Time: {new Date(interview.proposed_time).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
                             </p>
-                            <div className="mt-2 inline-block px-2.5 py-0.5 rounded font-mono text-[9px] uppercase tracking-widest font-bold border border-[#2A2A2D] bg-[#141415]">
+                            <div className="mt-2 inline-block px-2.5 py-0.5 rounded font-mono text-[9px] uppercase tracking-widest font-bold border border-[#E5E7EB] bg-white">
                               Status: <span className={interview.status === 'accepted' ? 'text-emerald-400' : interview.status === 'declined' ? 'text-rose-400' : 'text-amber-400'}>{interview.status}</span>
                             </div>
                           </div>
                         </div>
                         <div>
-                           <Link to={`/profile/${interview.candidate_username || interview.candidate}`} className="px-6 py-2.5 border border-[#2A2A2D] hover:border-white/30 text-white rounded-xl font-mono text-xs uppercase tracking-widest transition-colors inline-block">
+                           <Link to={`/profile/${interview.candidate_username || interview.candidate}`} className="px-6 py-2.5 border border-[#E5E7EB] hover:border-white/30 text-[#171717] rounded-xl font-mono text-xs uppercase tracking-widest transition-colors inline-block">
                              View Candidate
                            </Link>
                         </div>
@@ -773,7 +773,7 @@ export function RecruiterDashboard() {
           {/* Feed Tab */}
           {activeTab === 'Feed' && (
             <motion.div key="feed" variants={tabVariants} initial="hidden" animate="show" exit="exit" className="max-w-3xl mx-auto px-8 py-10 space-y-8">
-              <h2 className="font-sans tracking-tight text-2xl font-bold text-white">Professional Network</h2>
+              <h2 className="font-sans tracking-tight text-2xl font-bold text-[#171717]">Professional Network</h2>
               <FeedWidget />
             </motion.div>
           )}
@@ -781,35 +781,35 @@ export function RecruiterDashboard() {
           {/* Company Profile Tab */}
           {activeTab === 'Company Profile' && (
             <motion.div key="company" variants={tabVariants} initial="hidden" animate="show" exit="exit" className="max-w-3xl mx-auto px-8 py-10 space-y-8">
-              <h2 className="font-sans tracking-tight text-2xl font-bold text-white">Company Requirements Profile</h2>
-              <div className="bg-[#111113] border border-[#2A2A2D] rounded-3xl p-8 shadow-sm text-white">
+              <h2 className="font-sans tracking-tight text-2xl font-bold text-[#171717]">Company Requirements Profile</h2>
+              <div className="bg-white border border-[#E5E7EB] rounded-3xl p-8 shadow-sm text-[#171717]">
                 <form onSubmit={handleSaveRequirements} className="space-y-6">
                   <div>
-                    <label className="block font-mono text-xs uppercase tracking-widest text-[#D4D4D8] mb-2">Company Name</label>
+                    <label className="block font-mono text-xs uppercase tracking-widest text-[#404040] mb-2">Company Name</label>
                     <input
                       type="text" value={reqCompany} onChange={e => setReqCompany(e.target.value)}
-                      className="w-full border border-[#2A2A2D] rounded-xl p-4 focus:outline-none focus:border-emerald-400 font-mono text-sm bg-[#141415] text-white placeholder-white/30"
+                      className="w-full border border-[#E5E7EB] rounded-xl p-4 focus:outline-none focus:border-emerald-400 font-mono text-sm bg-white text-[#171717] placeholder-white/30"
                       placeholder="e.g. TechCorp" required
                     />
                   </div>
                   <div>
-                    <label className="block font-mono text-xs uppercase tracking-widest text-[#D4D4D8] mb-2">Company Description</label>
+                    <label className="block font-mono text-xs uppercase tracking-widest text-[#404040] mb-2">Company Description</label>
                     <textarea
                       value={reqDesc} onChange={e => setReqDesc(e.target.value)}
-                      className="w-full border border-[#2A2A2D] rounded-xl p-4 focus:outline-none focus:border-emerald-400 text-sm min-h-[120px] bg-[#141415] text-white placeholder-white/30"
+                      className="w-full border border-[#E5E7EB] rounded-xl p-4 focus:outline-none focus:border-emerald-400 text-sm min-h-[120px] bg-white text-[#171717] placeholder-white/30"
                       placeholder="Tell candidates what you do..."
                     />
                   </div>
                   <div>
-                    <label className="block font-mono text-xs uppercase tracking-widest text-[#D4D4D8] mb-2">Minimum Preferred Score</label>
+                    <label className="block font-mono text-xs uppercase tracking-widest text-[#404040] mb-2">Minimum Preferred Score</label>
                     <input
                       type="number" min="0" max="100" value={reqMinScore} onChange={e => setReqMinScore(e.target.value ? Number(e.target.value) : '')}
-                      className="w-full md:w-1/3 border border-[#2A2A2D] rounded-xl p-4 focus:outline-none focus:border-emerald-400 font-mono text-sm bg-[#141415] text-white placeholder-white/30"
+                      className="w-full md:w-1/3 border border-[#E5E7EB] rounded-xl p-4 focus:outline-none focus:border-emerald-400 font-mono text-sm bg-white text-[#171717] placeholder-white/30"
                       placeholder="e.g. 75"
                     />
                   </div>
                   <div>
-                    <label className="block font-mono text-xs uppercase tracking-widest text-[#D4D4D8] mb-2">Required Core Skills</label>
+                    <label className="block font-mono text-xs uppercase tracking-widest text-[#404040] mb-2">Required Core Skills</label>
                     <div className="flex flex-wrap gap-2">
                       {allCategories.map(cat => (
                         <button
@@ -818,7 +818,7 @@ export function RecruiterDashboard() {
                           className={`px-4 py-2 border rounded-xl font-mono text-[10px] uppercase tracking-widest transition-all ${
                             reqSkills.includes(cat.id.toString()) 
                             ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300 font-bold shadow-sm' 
-                            : 'bg-[#141415] border-[#2A2A2D] text-[#A0A0A3] hover:border-white/30 hover:text-white'
+                            : 'bg-white border-[#E5E7EB] text-[#737373] hover:border-white/30 hover:text-[#171717]'
                           }`}
                         >
                           {cat.name}
@@ -826,8 +826,8 @@ export function RecruiterDashboard() {
                       ))}
                     </div>
                   </div>
-                  <div className="pt-6 border-t border-[#2A2A2D]">
-                    <button type="submit" disabled={savingReqs} className="bg-white hover:bg-[#E8E8EA] text-[#0A0A0B] px-8 py-3.5 rounded-xl font-mono text-xs uppercase font-bold tracking-widest shadow-lg transition-all hover:scale-105 disabled:opacity-50">
+                  <div className="pt-6 border-t border-[#E5E7EB]">
+                    <button type="submit" disabled={savingReqs} className="bg-[#171717] hover:bg-[#262626] text-white px-8 py-3.5 rounded-xl font-mono text-xs uppercase font-bold tracking-widest shadow-lg transition-all hover:scale-105 disabled:opacity-50">
                       {savingReqs ? 'Saving...' : 'Save Profile'}
                     </button>
                   </div>
@@ -839,11 +839,11 @@ export function RecruiterDashboard() {
           {/* Settings Tab */}
           {activeTab === 'Settings' && (
             <motion.div key="settings" variants={tabVariants} initial="hidden" animate="show" exit="exit" className="max-w-3xl mx-auto px-8 py-10 space-y-8">
-              <h2 className="font-sans tracking-tight text-2xl font-bold text-white">Settings</h2>
+              <h2 className="font-sans tracking-tight text-2xl font-bold text-[#171717]">Settings</h2>
               
-              <div className="bg-[#111113] border border-[#2A2A2D] rounded-3xl p-8 shadow-sm text-white">
+              <div className="bg-white border border-[#E5E7EB] rounded-3xl p-8 shadow-sm text-[#171717]">
                 <div className="flex justify-between items-center mb-6">
-                  <h3 className="font-sans tracking-tight text-lg font-bold text-white">Personal Profile</h3>
+                  <h3 className="font-sans tracking-tight text-lg font-bold text-[#171717]">Personal Profile</h3>
                   {!isEditingProfile && (
                     <button onClick={() => setIsEditingProfile(true)} className="text-xs font-mono uppercase tracking-widest text-emerald-400 hover:text-emerald-300 underline font-bold">
                       Edit Profile
@@ -854,18 +854,18 @@ export function RecruiterDashboard() {
                 {isEditingProfile ? (
                   <div className="space-y-4">
                     <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-widest text-[#A0A0A3] mb-1">Full Name</label>
-                      <input type="text" value={editProfileData.full_name} onChange={e => setEditProfileData({...editProfileData, full_name: e.target.value})} className="w-full p-3.5 rounded-xl border border-[#2A2A2D] bg-[#141415] text-white font-mono text-sm focus:outline-none focus:border-emerald-400" />
+                      <label className="block font-mono text-[10px] uppercase tracking-widest text-[#737373] mb-1">Full Name</label>
+                      <input type="text" value={editProfileData.full_name} onChange={e => setEditProfileData({...editProfileData, full_name: e.target.value})} className="w-full p-3.5 rounded-xl border border-[#E5E7EB] bg-white text-[#171717] font-mono text-sm focus:outline-none focus:border-emerald-400" />
                     </div>
                     <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-widest text-[#A0A0A3] mb-1">Bio</label>
-                      <textarea value={editProfileData.bio} onChange={e => setEditProfileData({...editProfileData, bio: e.target.value})} className="w-full p-3.5 rounded-xl border border-[#2A2A2D] bg-[#141415] text-white font-mono text-sm focus:outline-none focus:border-emerald-400" rows={3} />
+                      <label className="block font-mono text-[10px] uppercase tracking-widest text-[#737373] mb-1">Bio</label>
+                      <textarea value={editProfileData.bio} onChange={e => setEditProfileData({...editProfileData, bio: e.target.value})} className="w-full p-3.5 rounded-xl border border-[#E5E7EB] bg-white text-[#171717] font-mono text-sm focus:outline-none focus:border-emerald-400" rows={3} />
                     </div>
                     <div className="flex gap-3 pt-4">
-                      <button onClick={handleSaveProfile} disabled={isSavingProfile} className="px-6 py-2.5 bg-white text-[#0A0A0B] rounded-xl font-mono text-xs uppercase font-bold tracking-widest shadow-lg hover:scale-105 transition-all">
+                      <button onClick={handleSaveProfile} disabled={isSavingProfile} className="px-6 py-2.5 bg-[#171717] text-white rounded-xl font-mono text-xs uppercase font-bold tracking-widest shadow-lg hover:scale-105 transition-all">
                         {isSavingProfile ? 'Saving...' : 'Save'}
                       </button>
-                      <button onClick={() => setIsEditingProfile(false)} className="px-6 py-2.5 border border-[#2A2A2D] text-white rounded-xl font-mono text-xs uppercase font-bold tracking-widest hover:border-white/30 transition-colors">
+                      <button onClick={() => setIsEditingProfile(false)} className="px-6 py-2.5 border border-[#E5E7EB] text-[#171717] rounded-xl font-mono text-xs uppercase font-bold tracking-widest hover:border-white/30 transition-colors">
                         Cancel
                       </button>
                     </div>
@@ -873,16 +873,16 @@ export function RecruiterDashboard() {
                 ) : (
                   <div className="space-y-4">
                     <div className="flex gap-4 items-center">
-                      <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-emerald-500/20 to-brand-primary/20 border border-[#3A3A3D] text-white flex items-center justify-center font-sans tracking-tight text-2xl shadow-md">
+                      <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-emerald-500/20 to-brand-primary/20 border border-[#D4D4D8] text-[#171717] flex items-center justify-center font-sans tracking-tight text-2xl shadow-md">
                         {profile?.full_name?.charAt(0) || user?.email?.charAt(0) || 'U'}
                       </div>
                       <div>
-                        <div className="font-sans tracking-tight font-bold text-xl text-white">{profile?.full_name || (user?.email ? user.email.split('@')[0] : 'User')}</div>
-                        <div className="font-mono text-xs text-[#A0A0A3]">{user?.email}</div>
+                        <div className="font-sans tracking-tight font-bold text-xl text-[#171717]">{profile?.full_name || (user?.email ? user.email.split('@')[0] : 'User')}</div>
+                        <div className="font-mono text-xs text-[#737373]">{user?.email}</div>
                       </div>
                     </div>
                     {profile?.bio && (
-                      <div className="mt-4 p-4 bg-[#141415] rounded-2xl border border-[#2A2A2D] text-sm text-white/80 italic">
+                      <div className="mt-4 p-4 bg-white rounded-2xl border border-[#E5E7EB] text-sm text-[#404040] italic">
                         "{profile.bio}"
                       </div>
                     )}
@@ -890,9 +890,9 @@ export function RecruiterDashboard() {
                 )}
               </div>
               
-              <div className="bg-[#111113] border border-[#2A2A2D] rounded-3xl p-8 shadow-sm">
-                 <h3 className="font-sans tracking-tight text-lg font-bold text-white mb-2">Account Actions</h3>
-                 <p className="font-mono text-[10px] text-[#A0A0A3] uppercase tracking-widest mb-6">Sign out of active session</p>
+              <div className="bg-white border border-[#E5E7EB] rounded-3xl p-8 shadow-sm">
+                 <h3 className="font-sans tracking-tight text-lg font-bold text-[#171717] mb-2">Account Actions</h3>
+                 <p className="font-mono text-[10px] text-[#737373] uppercase tracking-widest mb-6">Sign out of active session</p>
                  <button 
                   onClick={handleLogout} 
                   className="px-6 py-3 border border-rose-500/30 text-rose-400 hover:bg-rose-500/10 rounded-xl font-mono text-xs uppercase font-bold tracking-widest transition-colors flex items-center gap-2"

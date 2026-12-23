@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  /* Vercel/Linear Dark Mode Palette */
-  --color-vellum: #FFFFFF;
-  --color-ink: #0A0A0B; /* Deep dark background */
-  --color-verification: #E8E8EA; /* Neutral bright for actions */
-  --color-seal: #EF4444; /* Error */
-  --color-data: #A0A0A3; /* Secondary text */
-  --color-structure: #1E1E21; /* Borders */
-  --color-platinum: #141415; /* Cards background */
+  /* Material Dashboard 3 — Minimal Light Palette */
+  --color-vellum: #171717; /* Primary charcoal ink / active buttons */
+  --color-ink: #F5F5F5; /* Soft light gray canvas */
+  --color-verification: #43A047; /* Material green accent */
+  --color-seal: #E53935; /* Error red */
+  --color-data: #737373; /* Secondary muted text */
+  --color-structure: #E5E7EB; /* Crisp hairline borders */
+  --color-platinum: #FFFFFF; /* Pure white cards & sidebar */
   --color-gold: #F59E0B;
   --color-silver: #94A3B8;
   --color-bronze: #D97706;
 
-  --color-brand-primary: #FFFFFF;
-  --color-brand-secondary: #D4D4D8;
-  --color-brand-tertiary: #A0A0A3;
+  --color-brand-primary: #171717;
+  --color-brand-secondary: #404040;
+  --color-brand-tertiary: #737373;
 
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-serif: "Inter", sans-serif;
@@ -25,11 +25,11 @@
 /* Reset and Base Styles */
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
 }
 body {
   background-color: var(--color-ink);
-  color: #ffffff;
+  color: #171717;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
@@ -44,32 +44,30 @@ code, pre, .font-mono {
   font-family: var(--font-mono);
 }
 
-/* Utilities — Linear/Vercel Style */
+/* Utilities — Material Minimal Style */
 .glass-panel {
   background: var(--color-platinum);
   border: 1px solid var(--color-structure);
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 6px -1px rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.03);
 }
 /* Light variant — for landing page sections with light backgrounds */
 .glass-panel-light {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.7));
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 8px 32px -12px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 1);
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  box-shadow: 0 4px 16px -6px rgba(15, 23, 42, 0.08);
 }
 
 .glass-button {
-  background: var(--color-vellum);
-  color: var(--color-ink);
-  border: 1px solid var(--color-vellum);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  background: #171717;
+  color: #FFFFFF;
+  border: 1px solid #171717;
+  box-shadow: 0 2px 6px rgba(23, 23, 23, 0.18);
   transition: all 0.2s ease-in-out;
   font-weight: 500;
 }
 .glass-button:hover {
-  background: #E8E8EA;
-  border-color: #E8E8EA;
+  background: #262626;
+  border-color: #262626;
 }
 
 /* 1px Structural Borders */
@@ -81,7 +79,7 @@ code, pre, .font-mono {
   background-color: var(--color-structure);
 }
 
-/* Hide scrollbar for clean dossier look but keep functionality */
+/* Clean minimal scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -90,11 +88,11 @@ code, pre, .font-mono {
   background: transparent; 
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15); 
+  background: rgba(23, 23, 23, 0.16); 
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.3); 
+  background: rgba(23, 23, 23, 0.3); 
 }
 
 /* Custom Animations */

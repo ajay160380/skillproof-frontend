@@ -111,7 +111,7 @@ function App() {
         }} 
       />
       <ErrorBoundary FallbackComponent={ErrorFallback}>
-      <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-[#0A0A0B]"><Loader /></div>}>
+      <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-[#F5F5F5]"><Loader /></div>}>
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Layout />}>

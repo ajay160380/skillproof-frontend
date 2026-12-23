@@ -58,24 +58,24 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0A0A0B] flex">
+    <div className="min-h-screen bg-[#F5F5F5] flex">
       {/* Left: Form */}
       <div className="flex-1 flex flex-col justify-center px-6 sm:px-16 lg:px-24 max-w-xl mx-auto w-full">
 
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2.5 mb-14 group">
-          <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center">
-            <span className="text-[#0A0A0B] font-bold text-sm">S</span>
+          <div className="w-8 h-8 rounded-lg bg-[#171717] flex items-center justify-center shadow-sm">
+            <span className="text-white font-bold text-sm">S</span>
           </div>
-          <span className="text-white font-semibold text-lg tracking-tight">SkillProof</span>
+          <span className="text-[#171717] font-semibold text-lg tracking-tight">SkillProof</span>
         </Link>
 
         {/* Heading */}
         <div className="mb-8">
-          <h1 className="text-[28px] font-semibold text-white tracking-tight leading-tight">
+          <h1 className="text-[28px] font-semibold text-[#171717] tracking-tight leading-tight">
             Create your account
           </h1>
-          <p className="text-[#7A7A7D] text-[15px] mt-2">
+          <p className="text-[#737373] text-[15px] mt-2">
             Get started with verified skill assessments.
           </p>
         </div>
@@ -86,14 +86,14 @@ export function RegisterPage() {
         </div>
 
         {/* Role Toggle */}
-        <div className="flex bg-[#141415] border border-[#2A2A2D] rounded-lg p-1 mb-7">
+        <div className="flex bg-white border border-[#E5E7EB] rounded-lg p-1 mb-7">
           <button
             type="button"
             onClick={() => setRole('candidate')}
             className={`flex-1 py-2 text-[13px] font-medium rounded-md transition-all ${
               role === 'candidate'
-                ? 'bg-[#2A2A2D] text-white shadow-sm'
-                : 'text-[#6A6A6D] hover:text-[#A0A0A3]'
+                ? 'bg-[#E5E7EB] text-[#171717] shadow-sm'
+                : 'text-[#737373] hover:text-[#737373]'
             }`}
           >
             Candidate
@@ -103,8 +103,8 @@ export function RegisterPage() {
             onClick={() => setRole('recruiter')}
             className={`flex-1 py-2 text-[13px] font-medium rounded-md transition-all ${
               role === 'recruiter'
-                ? 'bg-[#2A2A2D] text-white shadow-sm'
-                : 'text-[#6A6A6D] hover:text-[#A0A0A3]'
+                ? 'bg-[#E5E7EB] text-[#171717] shadow-sm'
+                : 'text-[#737373] hover:text-[#737373]'
             }`}
           >
             Recruiter
@@ -116,9 +116,9 @@ export function RegisterPage() {
           {/* Username */}
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="text-[13px] font-medium text-[#A0A0A3]">Username</label>
+              <label className="text-[13px] font-medium text-[#737373]">Username</label>
               {usernameStatus.checking ? (
-                <span className="text-[11px] text-[#6A6A6D]">Checking…</span>
+                <span className="text-[11px] text-[#737373]">Checking…</span>
               ) : username.length >= 3 && usernameStatus.available ? (
                 <span className="text-[11px] text-emerald-400">Available</span>
               ) : username.length >= 3 && usernameStatus.available === false ? (
@@ -133,9 +133,9 @@ export function RegisterPage() {
                 if (errors.username) setErrors({ ...errors, username: undefined });
               }}
               placeholder="alexdev"
-              className={`w-full bg-[#141415] border ${
-                errors.username ? 'border-red-500/60' : 'border-[#2A2A2D] focus:border-[#505055]'
-              } text-white text-[15px] rounded-lg px-3.5 py-2.5 focus:outline-none placeholder:text-[#4A4A4D] transition-colors`}
+              className={`w-full bg-white border ${
+                errors.username ? 'border-red-500/60' : 'border-[#E5E7EB] focus:border-[#A3A3A3]'
+              } text-[#171717] text-[15px] rounded-lg px-3.5 py-2.5 focus:outline-none placeholder:text-[#A3A3A3] transition-colors`}
             />
             <AnimatePresence>
               {errors.username && (
@@ -148,7 +148,7 @@ export function RegisterPage() {
 
           {/* Email */}
           <div>
-            <label className="block text-[13px] font-medium text-[#A0A0A3] mb-1.5">Email</label>
+            <label className="block text-[13px] font-medium text-[#737373] mb-1.5">Email</label>
             <input
               type="email"
               value={email}
@@ -157,9 +157,9 @@ export function RegisterPage() {
                 if (errors.email) setErrors({ ...errors, email: undefined });
               }}
               placeholder="you@company.com"
-              className={`w-full bg-[#141415] border ${
-                errors.email ? 'border-red-500/60' : 'border-[#2A2A2D] focus:border-[#505055]'
-              } text-white text-[15px] rounded-lg px-3.5 py-2.5 focus:outline-none placeholder:text-[#4A4A4D] transition-colors`}
+              className={`w-full bg-white border ${
+                errors.email ? 'border-red-500/60' : 'border-[#E5E7EB] focus:border-[#A3A3A3]'
+              } text-[#171717] text-[15px] rounded-lg px-3.5 py-2.5 focus:outline-none placeholder:text-[#A3A3A3] transition-colors`}
             />
             <AnimatePresence>
               {errors.email && (
@@ -172,7 +172,7 @@ export function RegisterPage() {
 
           {/* Password */}
           <div>
-            <label className="block text-[13px] font-medium text-[#A0A0A3] mb-1.5">Password</label>
+            <label className="block text-[13px] font-medium text-[#737373] mb-1.5">Password</label>
             <div className="relative">
               <input
                 type={showPassword ? 'text' : 'password'}
@@ -182,14 +182,14 @@ export function RegisterPage() {
                   if (errors.password) setErrors({ ...errors, password: undefined });
                 }}
                 placeholder="Min. 8 characters"
-                className={`w-full bg-[#141415] border ${
-                  errors.password ? 'border-red-500/60' : 'border-[#2A2A2D] focus:border-[#505055]'
-                } text-white text-[15px] rounded-lg px-3.5 py-2.5 pr-10 focus:outline-none placeholder:text-[#4A4A4D] transition-colors`}
+                className={`w-full bg-white border ${
+                  errors.password ? 'border-red-500/60' : 'border-[#E5E7EB] focus:border-[#A3A3A3]'
+                } text-[#171717] text-[15px] rounded-lg px-3.5 py-2.5 pr-10 focus:outline-none placeholder:text-[#A3A3A3] transition-colors`}
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6A6A6D] hover:text-white transition-colors text-xs font-medium"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#737373] hover:text-[#171717] transition-colors text-xs font-medium"
               >
                 {showPassword ? 'Hide' : 'Show'}
               </button>
@@ -206,7 +206,7 @@ export function RegisterPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-white hover:bg-[#E8E8EA] text-[#0A0A0B] font-medium py-2.5 px-4 rounded-lg transition-colors disabled:opacity-50 text-[15px] mt-3"
+            className="w-full bg-[#171717] hover:bg-[#262626] text-white font-medium py-2.5 px-4 rounded-lg transition-colors disabled:opacity-50 text-[15px] mt-3"
           >
             {loading ? (
               <span className="flex items-center justify-center gap-2">
@@ -218,28 +218,28 @@ export function RegisterPage() {
         </form>
 
         <div className="mt-6 text-center">
-          <p className="text-[14px] text-[#6A6A6D]">
+          <p className="text-[14px] text-[#737373]">
             Already have an account?{' '}
-            <Link to="/login" className="text-white hover:underline font-medium">Sign in</Link>
+            <Link to="/login" className="text-[#171717] hover:underline font-medium">Sign in</Link>
           </p>
         </div>
 
-        <p className="text-[12px] text-[#4A4A4D] mt-6 leading-relaxed">
+        <p className="text-[12px] text-[#A3A3A3] mt-6 leading-relaxed">
           By creating an account, you agree to our Terms of Service and Privacy Policy.
         </p>
       </div>
 
       {/* Right: Visual panel */}
-      <div className="hidden lg:flex flex-1 bg-[#111113] border-l border-[#1E1E21] items-center justify-center p-16 relative overflow-hidden">
+      <div className="hidden lg:flex flex-1 bg-white border-l border-[#E5E7EB] items-center justify-center p-16 relative overflow-hidden">
         <div className="absolute top-0 left-0 w-96 h-96 bg-emerald-500/5 rounded-full blur-[120px]" />
         <div className="absolute bottom-0 right-0 w-80 h-80 bg-blue-500/5 rounded-full blur-[100px]" />
 
         <div className="max-w-md relative z-10">
           {/* Feature showcase */}
-          <h2 className="text-[22px] font-semibold text-white tracking-tight mb-3">
+          <h2 className="text-[22px] font-semibold text-[#171717] tracking-tight mb-3">
             {role === 'candidate' ? 'Prove what you can build.' : 'Hire with confidence.'}
           </h2>
-          <p className="text-[#7A7A7D] text-[15px] leading-relaxed mb-12">
+          <p className="text-[#737373] text-[15px] leading-relaxed mb-12">
             {role === 'candidate'
               ? 'Take proctored coding assessments, earn verified badges, and get discovered by top companies — no resume fluff needed.'
               : 'Post roles, set skill benchmarks, and let verified candidates come to you. No more resume guesswork.'}
@@ -256,21 +256,21 @@ export function RegisterPage() {
               { title: 'Faster hiring pipeline', desc: 'Skip screening rounds — go straight to interviews' },
             ]).map((item, i) => (
               <div key={i} className="flex items-start gap-3.5">
-                <div className="w-5 h-5 rounded-full border border-[#2A2A2D] flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div className="w-5 h-5 rounded-full border border-[#E5E7EB] flex items-center justify-center flex-shrink-0 mt-0.5">
                   <div className="w-2 h-2 rounded-full bg-emerald-400" />
                 </div>
                 <div>
-                  <p className="text-white text-[14px] font-medium">{item.title}</p>
-                  <p className="text-[#6A6A6D] text-[13px] mt-0.5">{item.desc}</p>
+                  <p className="text-[#171717] text-[14px] font-medium">{item.title}</p>
+                  <p className="text-[#737373] text-[13px] mt-0.5">{item.desc}</p>
                 </div>
               </div>
             ))}
           </div>
 
           {/* Bottom trusted companies */}
-          <div className="mt-16 pt-8 border-t border-[#1E1E21]">
-            <p className="text-[12px] text-[#4A4A4D] uppercase tracking-wider font-medium mb-4">Trusted by teams at</p>
-            <div className="flex items-center gap-6 text-[#3A3A3D]">
+          <div className="mt-16 pt-8 border-t border-[#E5E7EB]">
+            <p className="text-[12px] text-[#A3A3A3] uppercase tracking-wider font-medium mb-4">Trusted by teams at</p>
+            <div className="flex items-center gap-6 text-[#A3A3A3]">
               {['Google', 'Microsoft', 'Amazon', 'Stripe'].map((name) => (
                 <span key={name} className="text-[14px] font-semibold tracking-tight">{name}</span>
               ))}

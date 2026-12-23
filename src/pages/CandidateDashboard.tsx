@@ -465,36 +465,36 @@ const tabVariants = {
 
   if (loading) {
     return (
-      <div className="flex h-screen w-full overflow-hidden bg-[#0A0A0B] text-white relative">
+      <div className="flex h-screen w-full overflow-hidden bg-[#F5F5F5] text-[#171717] relative">
         <div className="absolute inset-0 hidden opacity-100 pointer-events-none" />
 
         {/* Sidebar with actual user info from auth state */}
-        <div className="w-72 bg-[#111113] border-r border-[#2A2A2D] hidden md:flex flex-col h-full shrink-0 relative z-20 ">
+        <div className="w-72 bg-white border-r border-[#E5E7EB] hidden md:flex flex-col h-full shrink-0 relative z-20 ">
           <div className="p-8 pb-6 flex items-center gap-3">
              <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center  ">
-               <span className="font-sans tracking-tight text-[#0A0A0B] font-bold text-sm">S</span>
+               <span className="font-sans tracking-tight text-[#171717] font-bold text-sm">S</span>
              </div>
-             <h3 className="font-sans tracking-tight text-2xl font-bold text-white tracking-tight">SkillProof</h3>
+             <h3 className="font-sans tracking-tight text-2xl font-bold text-[#171717] tracking-tight">SkillProof</h3>
           </div>
           <div className="flex-1 overflow-y-auto px-4 py-2 space-y-6 scrollbar-hide">
             {['OVERVIEW', 'NETWORK', 'CAREER'].map((group) => (
               <div key={group} className="space-y-2">
-                <div className="h-3 w-16 bg-[#1E1E21] rounded px-2" />
-                <div className="h-9 w-full bg-[#141415] rounded-xl border border-[#1E1E21]" />
-                <div className="h-9 w-full bg-[#141415] rounded-xl border border-[#1E1E21]" />
+                <div className="h-3 w-16 bg-[#F0F2F5] rounded px-2" />
+                <div className="h-9 w-full bg-white rounded-xl border border-[#E5E7EB]" />
+                <div className="h-9 w-full bg-white rounded-xl border border-[#E5E7EB]" />
               </div>
             ))}
           </div>
           {/* User Profile */}
-          <div className="p-3.5 mx-4 mb-6 rounded-2xl bg-[#111113] border border-[#2A2A2D] flex items-center gap-3">
+          <div className="p-3.5 mx-4 mb-6 rounded-2xl bg-white border border-[#E5E7EB] flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-brand-primary to-emerald-400 p-[1.5px] shrink-0">
-               <div className="w-full h-full bg-[#0A0A0B] rounded-full flex items-center justify-center text-white font-sans tracking-tight font-bold text-lg">
+               <div className="w-full h-full bg-[#F5F5F5] rounded-full flex items-center justify-center text-[#171717] font-sans tracking-tight font-bold text-lg">
                  {user?.email?.charAt(0).toUpperCase() || 'U'}
                </div>
             </div>
             <div className="truncate">
-              <div className="text-sm font-bold text-white truncate">{user?.email ? user.email.split('@')[0] : 'User'}</div>
-              <div className="text-[9.5px] font-mono font-bold text-[#A0A0A3] uppercase tracking-widest">Candidate</div>
+              <div className="text-sm font-bold text-[#171717] truncate">{user?.email ? user.email.split('@')[0] : 'User'}</div>
+              <div className="text-[9.5px] font-mono font-bold text-[#737373] uppercase tracking-widest">Candidate</div>
             </div>
           </div>
         </div>
@@ -606,7 +606,7 @@ const tabVariants = {
   ];
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-[#0A0A0B] text-white">
+    <div className="flex h-screen w-full overflow-hidden bg-[#F5F5F5] text-[#171717]">
       <div className="absolute inset-0 hidden opacity-100 pointer-events-none"></div>
       
       {/* Mobile Sidebar Overlay */}
@@ -623,22 +623,22 @@ const tabVariants = {
       </AnimatePresence>
 
       {/* Sidebar */}
-      <div className={`fixed inset-y-0 left-0 z-50 transform ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'} md:relative md:translate-x-0 transition-transform duration-300 w-72 bg-[#111113] border-r border-[#2A2A2D] flex flex-col h-full shrink-0  `}>
+      <div className={`fixed inset-y-0 left-0 z-50 transform ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'} md:relative md:translate-x-0 transition-transform duration-300 w-72 bg-white border-r border-[#E5E7EB] flex flex-col h-full shrink-0  `}>
         <div className="p-8 pb-6 flex justify-between items-center md:block">
           <div className="flex items-center gap-3">
              <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center  ">
-               <span className="font-sans tracking-tight text-[#0A0A0B] font-bold text-sm">S</span>
+               <span className="font-sans tracking-tight text-[#171717] font-bold text-sm">S</span>
              </div>
-             <h3 className="font-sans tracking-tight text-2xl font-bold text-white tracking-tight">SkillProof</h3>
+             <h3 className="font-sans tracking-tight text-2xl font-bold text-[#171717] tracking-tight">SkillProof</h3>
           </div>
-          <button onClick={() => setIsSidebarOpen(false)} className="md:hidden text-[#D4D4D8] hover:text-white p-2">
+          <button onClick={() => setIsSidebarOpen(false)} className="md:hidden text-[#404040] hover:text-[#171717] p-2">
             ✕
           </button>
         </div>
         <div className="flex-1 overflow-y-auto px-4 py-2 space-y-8 scrollbar-hide">
           {sidebarItems.map(group => (
             <div key={group.category}>
-              <h4 className="font-mono text-[10px] text-[#6A6A6D] font-bold uppercase tracking-[0.25em] mb-3 px-4">{group.category}</h4>
+              <h4 className="font-mono text-[10px] text-[#737373] font-bold uppercase tracking-[0.25em] mb-3 px-4">{group.category}</h4>
               <ul className="space-y-1">
                 {group.items.map(item => {
                   const isActive = activeTab === item.id;
@@ -662,8 +662,8 @@ const tabVariants = {
                         }}
                         className={`w-full flex items-center gap-3.5 px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 group ${
                           isActive
-                            ? 'bg-[#1E1E21]  text-white border border-[#1E1E21]' 
-                            : 'text-[#A0A0A3] hover:bg-[#141415] hover:text-white'
+                            ? 'bg-[#F0F2F5]  text-[#171717] border border-[#E5E7EB]' 
+                            : 'text-[#737373] hover:bg-white hover:text-[#171717]'
                         }`}
                       >
                         <span className={`text-xl transition-all duration-300 ${isActive ? 'scale-110 drop-' : 'group-hover:scale-110 opacity-70 group-hover:opacity-100'}`}>
@@ -671,7 +671,7 @@ const tabVariants = {
                         </span>
                         <span className={`tracking-wide ${isActive ? 'font-bold' : ''}`}>{item.label}</span>
                         {(item as any).badge !== undefined && (item as any).badge > 0 && (
-                          <span className="ml-auto w-5 h-5 bg-[#EF4444] text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow-sm">
+                          <span className="ml-auto w-5 h-5 bg-[#EF4444] text-[#171717] text-[10px] font-bold rounded-full flex items-center justify-center shadow-sm">
                             {(item as any).badge}
                           </span>
                         )}
@@ -685,7 +685,7 @@ const tabVariants = {
         </div>
         
         {/* User Profile Snippet */}
-        <div className="p-3.5 mx-4 mb-6 rounded-2xl bg-[#111113] border border-[#2A2A2D] flex items-center justify-between group hover:bg-[#1E1E21] transition-all duration-300 relative overflow-hidden">
+        <div className="p-3.5 mx-4 mb-6 rounded-2xl bg-white border border-[#E5E7EB] flex items-center justify-between group hover:bg-[#F0F2F5] transition-all duration-300 relative overflow-hidden">
           {/* Subtle hover gradient mask */}
           <div className="absolute inset-0 hidden opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
           
@@ -695,12 +695,12 @@ const tabVariants = {
             title="View Profile"
           >
             <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-brand-primary to-emerald-400 p-[1.5px]  shrink-0">
-               <div className="w-full h-full bg-[#0A0A0B] rounded-full flex items-center justify-center text-white font-sans tracking-tight font-bold text-lg">
+               <div className="w-full h-full bg-[#F5F5F5] rounded-full flex items-center justify-center text-[#171717] font-sans tracking-tight font-bold text-lg">
                  {user?.email?.charAt(0).toUpperCase() || 'U'}
                </div>
             </div>
             <div className="truncate">
-              <div className="text-sm font-bold text-white truncate tracking-tight">{user?.email ? user.email.split('@')[0] : 'User'}</div>
+              <div className="text-sm font-bold text-[#171717] truncate tracking-tight">{user?.email ? user.email.split('@')[0] : 'User'}</div>
               <div className="text-[9.5px] font-mono font-bold text-emerald-400 uppercase tracking-widest mt-0.5">
                 {user?.role || 'Candidate'}
               </div>
@@ -713,7 +713,7 @@ const tabVariants = {
               navigate('/');
               toast.success('Logged out successfully');
             }}
-            className="text-[#6A6A6D] hover:text-red-400 hover:bg-red-500/10 p-2 rounded-xl transition-all relative z-20 shrink-0 ml-1"
+            className="text-[#737373] hover:text-red-400 hover:bg-red-500/10 p-2 rounded-xl transition-all relative z-20 shrink-0 ml-1"
             title="Log Out"
           >
             <LogOut size={18} />
@@ -725,14 +725,14 @@ const tabVariants = {
       <div className="flex-1 h-full flex flex-col min-w-0 relative bg-transparent overflow-hidden">
         
         {/* Mobile Header */}
-        <div className="md:hidden flex items-center justify-between p-4 border-b border-[#2A2A2D] bg-[#111113] z-30">
+        <div className="md:hidden flex items-center justify-between p-4 border-b border-[#E5E7EB] bg-white z-30">
           <div className="flex items-center gap-3">
              <div className="w-8 h-8 bg-gradient-to-tr from-brand-primary to-brand-secondary rounded-lg flex items-center justify-center">
                <span className="font-sans tracking-tight font-bold text-ink text-sm">S</span>
              </div>
-             <h3 className="font-sans tracking-tight text-xl font-bold text-white tracking-tight">SkillProof</h3>
+             <h3 className="font-sans tracking-tight text-xl font-bold text-[#171717] tracking-tight">SkillProof</h3>
           </div>
-          <button onClick={() => setIsSidebarOpen(true)} className="p-2 text-[#D4D4D8] hover:text-white rounded-lg hover:bg-[#1E1E21] transition-colors">
+          <button onClick={() => setIsSidebarOpen(true)} className="p-2 text-[#404040] hover:text-[#171717] rounded-lg hover:bg-[#F0F2F5] transition-colors">
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg>
           </button>
         </div>
@@ -743,11 +743,11 @@ const tabVariants = {
         <div className="fixed top-8 right-12 z-[100]">
           <button 
             onClick={() => setActiveTab('Messages')}
-            className="relative w-12 h-12 md:w-14 md:h-14 bg-[#0A0A0B] text-white hover:bg-[#0A0A0B]/90 rounded-full transition-transform hover:scale-105  border border-[#2A2A2D] flex items-center justify-center"
+            className="relative w-12 h-12 md:w-14 md:h-14 bg-[#F5F5F5] text-[#171717] hover:bg-[#F5F5F5]/90 rounded-full transition-transform hover:scale-105  border border-[#E5E7EB] flex items-center justify-center"
           >
             <span className="text-xl">✉️</span>
             {totalUnreadMessages > 0 && (
-              <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#EF4444] text-white text-[11px] font-bold rounded-full border-2 border-ink flex items-center justify-center shadow-sm">
+              <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#EF4444] text-[#171717] text-[11px] font-bold rounded-full border-2 border-ink flex items-center justify-center shadow-sm">
                 {totalUnreadMessages}
               </span>
             )}
@@ -762,8 +762,8 @@ const tabVariants = {
               <div className="flex-1 h-full overflow-y-auto p-8 lg:p-12 relative scrollbar-hide">
                 <div className="max-w-6xl mx-auto h-full flex flex-col pt-12">
                   <div className="mb-10">
-                    <h1 className="font-sans tracking-tight text-5xl font-bold text-white mb-2 tracking-tight">Welcome back, <span className="text-white">{user?.email ? user.email.split('@')[0] : 'Alex'}</span></h1>
-                    <p className="font-mono text-sm text-[#A0A0A3] uppercase tracking-[0.2em]">Dashboard Overview</p>
+                    <h1 className="font-sans tracking-tight text-5xl font-bold text-[#171717] mb-2 tracking-tight">Welcome back, <span className="text-[#171717]">{user?.email ? user.email.split('@')[0] : 'Alex'}</span></h1>
+                    <p className="font-mono text-sm text-[#737373] uppercase tracking-[0.2em]">Dashboard Overview</p>
                   </div>
                   
                   <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 auto-rows-[160px] flex-1">
@@ -786,13 +786,13 @@ const tabVariants = {
                     {/* Main CTA Bento Box (Center) */}
                     <div className="col-span-1 lg:col-span-2 row-span-2 relative">
                       
-                      <div className="w-full h-full bg-[#111113] border border-[#2A2A2D] rounded-3xl p-10 flex flex-col items-center justify-center text-center relative overflow-hidden z-10 group transition-all duration-500 hover:border-emerald-500/30">
+                      <div className="w-full h-full bg-white border border-[#E5E7EB] rounded-3xl p-10 flex flex-col items-center justify-center text-center relative overflow-hidden z-10 group transition-all duration-500 hover:border-emerald-500/30">
                         {/* Shimmer effect */}
                         <div className="absolute inset-0 hidden -translate-x-full group-hover:animate-[shimmer_2s_infinite] pointer-events-none" />
                         
                         <div className="relative w-32 h-32 mx-auto mb-8 cursor-pointer group/icon" onClick={() => setActiveTab('Resume')}>
                           <div className="absolute inset-0 bg-gradient-to-br from-emerald-400 to-brand-primary rounded-[2.5rem] rotate-3 group-hover/icon:rotate-6 transition-transform duration-500 " />
-                          <div className="absolute inset-0 bg-[#0A0A0B]/80   border border-[#3A3A3D] rounded-[2.5rem] -rotate-3 group-hover/icon:rotate-0 transition-transform duration-500 flex items-center justify-center">
+                          <div className="absolute inset-0 bg-[#F5F5F5]/80   border border-[#D4D4D8] rounded-[2.5rem] -rotate-3 group-hover/icon:rotate-0 transition-transform duration-500 flex items-center justify-center">
                             <svg className="w-14 h-14 text-emerald-400 group-hover/icon:scale-110 transition-transform duration-300 drop-shadow-md" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 16v-4m0 0l-2 2m2-2l2 2" className="animate-bounce" />
@@ -800,17 +800,17 @@ const tabVariants = {
                           </div>
                         </div>
                         
-                        <h1 className="font-sans tracking-tight text-4xl font-bold text-white mb-3 tracking-tight drop-shadow-md">GET STARTED</h1>
+                        <h1 className="font-sans tracking-tight text-4xl font-bold text-[#171717] mb-3 tracking-tight drop-shadow-md">GET STARTED</h1>
                         
-                        <p className="font-sans tracking-tight text-sm text-[#A0A0A3] mb-8 max-w-md mx-auto leading-relaxed">
+                        <p className="font-sans tracking-tight text-sm text-[#737373] mb-8 max-w-md mx-auto leading-relaxed">
                           Upload your resume to activate your dashboard. Our AI will analyze your experience and map out your perfect verification path.
                         </p>
                         
                         <button 
                           onClick={() => setActiveTab('Resume')}
-                          className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-emerald-400 hover:text-white transition-colors flex items-center gap-2 group/btn"
+                          className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-emerald-400 hover:text-[#171717] transition-colors flex items-center gap-2 group/btn"
                         >
-                          <span className="border-b border-emerald-400/30 group-hover/btn:border-[#1E1E21]0 pb-1">Start New Profile</span>
+                          <span className="border-b border-emerald-400/30 group-hover/btn:border-[#E5E7EB]0 pb-1">Start New Profile</span>
                           <span className="text-lg leading-none mt-[-2px] group-hover/btn:translate-x-1 transition-transform">&rsaquo;</span>
                         </button>
                       </div>
@@ -824,7 +824,7 @@ const tabVariants = {
                 <motion.div 
                   initial={{ opacity: 0, y: -20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="relative overflow-hidden bg-[#0A0A0B] text-white mb-8 rounded-b-3xl  mx-4 mt-0"
+                  className="relative overflow-hidden bg-[#F5F5F5] text-[#171717] mb-8 rounded-b-3xl  mx-4 mt-0"
                 >
                   {/* Abstract Background pattern */}
                   <div className="absolute inset-0 opacity-10" style={{
@@ -836,7 +836,7 @@ const tabVariants = {
                     <div className="flex flex-col md:flex-row items-start justify-between gap-6">
                       <div>
                         <div className="flex items-center gap-3 mb-2">
-                          <h1 className="text-sm font-mono tracking-[0.3em] text-[#A0A0A3] uppercase">Candidate Dossier &mdash; {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric'})}</h1>
+                          <h1 className="text-sm font-mono tracking-[0.3em] text-[#737373] uppercase">Candidate Dossier &mdash; {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric'})}</h1>
                           {isSyncing && (
                             <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[9px] font-mono text-emerald-400 tracking-wider">
                               <span className="w-1 h-1 rounded-full bg-emerald-400 animate-ping" />
@@ -844,34 +844,34 @@ const tabVariants = {
                             </span>
                           )}
                         </div>
-                        <h2 className="text-4xl md:text-5xl font-sans tracking-tight font-bold text-white mb-4">Welcome back</h2>
-                        <p className="max-w-xl text-[#D4D4D8] font-sans tracking-tight leading-relaxed text-sm">
+                        <h2 className="text-4xl md:text-5xl font-sans tracking-tight font-bold text-[#171717] mb-4">Welcome back</h2>
+                        <p className="max-w-xl text-[#404040] font-sans tracking-tight leading-relaxed text-sm">
                           Complete AI-proctored assessments to build a cryptographically verified profile. 
                           Your credentials will serve as immutable proof of your skills to recruiters worldwide.
                         </p>
                       </div>
                       
                       {/* High Level Stats */}
-                      <div className="flex gap-8 shrink-0 bg-[#141415] p-6 rounded-2xl  border border-[#2A2A2D]">
+                      <div className="flex gap-8 shrink-0 bg-white p-6 rounded-2xl  border border-[#E5E7EB]">
                         <div className="text-center">
                           <div className="font-sans tracking-tight text-3xl text-verification"><AnimatedCounter target={followersCount} /></div>
-                          <div className="font-mono text-[9px] text-[#A0A0A3] uppercase tracking-[0.2em] mt-2">Followers</div>
+                          <div className="font-mono text-[9px] text-[#737373] uppercase tracking-[0.2em] mt-2">Followers</div>
                         </div>
-                        <div className="w-px bg-[#1E1E21]" />
+                        <div className="w-px bg-[#F0F2F5]" />
                         <div className="text-center">
-                          <div className="font-sans tracking-tight text-3xl text-white"><AnimatedCounter target={Math.round(avgScore)} /></div>
-                          <div className="font-mono text-[9px] text-[#A0A0A3] uppercase tracking-[0.2em] mt-2">Verification Score</div>
+                          <div className="font-sans tracking-tight text-3xl text-[#171717]"><AnimatedCounter target={Math.round(avgScore)} /></div>
+                          <div className="font-mono text-[9px] text-[#737373] uppercase tracking-[0.2em] mt-2">Verification Score</div>
                         </div>
-                        <div className="w-px bg-[#1E1E21]" />
+                        <div className="w-px bg-[#F0F2F5]" />
                         <div className="text-center">
-                          <div className="font-sans tracking-tight text-3xl text-white"><AnimatedCounter target={allBadges.length} /></div>
-                          <div className="font-mono text-[9px] text-[#A0A0A3] uppercase tracking-[0.2em] mt-2">Badges Earned</div>
+                          <div className="font-sans tracking-tight text-3xl text-[#171717]"><AnimatedCounter target={allBadges.length} /></div>
+                          <div className="font-mono text-[9px] text-[#737373] uppercase tracking-[0.2em] mt-2">Badges Earned</div>
                         </div>
                       </div>
                     </div>
                     
                     {/* Progress Narrative */}
-                    <div className="mt-8 border-t border-[#2A2A2D] pt-4">
+                    <div className="mt-8 border-t border-[#E5E7EB] pt-4">
                       <p className="font-mono text-[11px] text-verification uppercase tracking-widest flex items-center gap-2">
                         <span className="text-sm">{followersCount > 0 ? '👀' : '✦'}</span> {narrative}
                       </p>
@@ -883,12 +883,12 @@ const tabVariants = {
                   <div className="max-w-5xl mx-auto px-8 mb-8">
                     <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-2xl p-6 flex flex-col md:flex-row items-center justify-between gap-6 ">
                       <div>
-                        <h3 className="text-xl font-bold text-white mb-1">Resume Analyzed! 🎯</h3>
+                        <h3 className="text-xl font-bold text-[#171717] mb-1">Resume Analyzed! 🎯</h3>
                         <p className="font-mono text-xs text-emerald-300/80 uppercase tracking-widest">Take AI-proctored assessments to earn verified badges and start ranking.</p>
                       </div>
                       <button 
                         onClick={() => setActiveTab('Certificates')}
-                        className="shrink-0 bg-white hover:bg-[#E8E8EA] text-slate-950 font-mono text-xs font-bold uppercase tracking-widest px-6 py-3 rounded-xl transition-transform hover:scale-105 shadow-lg shadow-emerald-500/20"
+                        className="shrink-0 bg-white hover:bg-[#E5E7EB] text-slate-950 font-mono text-xs font-bold uppercase tracking-widest px-6 py-3 rounded-xl transition-transform hover:scale-105 shadow-lg shadow-emerald-500/20"
                       >
                         Take First Assessment
                       </button>
@@ -907,10 +907,10 @@ const tabVariants = {
                     {/* Radar Chart Component */}
                     <motion.div 
                       whileHover={{ y: -5 }}
-                      className="bg-[#111113] border border-[#2A2A2D] rounded-3xl p-8 transition-all shadow-sm hover:shadow-lg hover:border-[#3A3A3D]"
+                      className="bg-white border border-[#E5E7EB] rounded-3xl p-8 transition-all shadow-sm hover:shadow-lg hover:border-[#D4D4D8]"
                     >
-                      <h3 className="font-sans tracking-tight font-bold text-white mb-1">Core Competencies</h3>
-                      <p className="font-mono text-[9px] uppercase tracking-widest text-[#A0A0A3] mb-6">Radar Analysis</p>
+                      <h3 className="font-sans tracking-tight font-bold text-[#171717] mb-1">Core Competencies</h3>
+                      <p className="font-mono text-[9px] uppercase tracking-widest text-[#737373] mb-6">Radar Analysis</p>
                       <div className="h-[300px]">
                         {analytics?.radar && analytics.radar.length > 0 ? (
                           <ResponsiveContainer width="100%" height="100%">
@@ -927,7 +927,7 @@ const tabVariants = {
                           </ResponsiveContainer>
                         ) : (
                           <div className="h-full flex items-center justify-center">
-                            <p className="font-mono text-xs text-[#6A6A6D] uppercase tracking-widest">Complete tests to unlock radar</p>
+                            <p className="font-mono text-xs text-[#737373] uppercase tracking-widest">Complete tests to unlock radar</p>
                           </div>
                         )}
                       </div>
@@ -935,10 +935,10 @@ const tabVariants = {
 
                     <motion.div 
                       whileHover={{ y: -5 }}
-                      className="bg-[#111113] border border-[#2A2A2D] rounded-3xl p-8 transition-all shadow-sm hover:shadow-lg hover:border-[#3A3A3D] flex flex-col"
+                      className="bg-white border border-[#E5E7EB] rounded-3xl p-8 transition-all shadow-sm hover:shadow-lg hover:border-[#D4D4D8] flex flex-col"
                     >
-                      <h3 className="font-sans tracking-tight font-bold text-white mb-1">Performance Trend</h3>
-                      <p className="font-mono text-[9px] uppercase tracking-widest text-[#A0A0A3] mb-6">Last 5 Assessments</p>
+                      <h3 className="font-sans tracking-tight font-bold text-[#171717] mb-1">Performance Trend</h3>
+                      <p className="font-mono text-[9px] uppercase tracking-widest text-[#737373] mb-6">Last 5 Assessments</p>
                       <div className="flex-1 min-h-[300px]">
                         {analytics?.trends && analytics.trends.length > 0 ? (
                           <ResponsiveContainer width="100%" height="100%">
@@ -955,7 +955,7 @@ const tabVariants = {
                           </ResponsiveContainer>
                         ) : (
                           <div className="h-full flex items-center justify-center">
-                            <p className="font-mono text-xs text-[#6A6A6D] uppercase tracking-widest">Not enough data points</p>
+                            <p className="font-mono text-xs text-[#737373] uppercase tracking-widest">Not enough data points</p>
                           </div>
                         )}
                       </div>
@@ -970,23 +970,23 @@ const tabVariants = {
         {/* Activity Tab */}
         {activeTab === 'Activity' && (
           <motion.div key="activity" variants={tabVariants} initial="hidden" animate="show" exit="exit" className="max-w-5xl mx-auto px-8 py-10 space-y-8">
-            <h2 className="font-sans tracking-tight text-2xl font-bold text-white tracking-tight drop-shadow-md">Activity</h2>
+            <h2 className="font-sans tracking-tight text-2xl font-bold text-[#171717] tracking-tight drop-shadow-md">Activity</h2>
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               <div className="col-span-1">
                 <ActivityStreakWidget attempts={attempts} />
               </div>
               <div className="col-span-1 lg:col-span-2">
-                <div className="bg-[#111113] border border-[#2A2A2D] rounded-3xl p-6 shadow-sm hover:shadow-lg transition-all duration-300 h-full group">
+                <div className="bg-white border border-[#E5E7EB] rounded-3xl p-6 shadow-sm hover:shadow-lg transition-all duration-300 h-full group">
                   <div className="absolute -top-20 -right-20 w-40 h-40 bg-white/20 rounded-full blur-3xl group-hover:bg-white/30 transition-colors duration-500 pointer-events-none" />
-                  <h3 className="font-sans tracking-tight text-lg font-bold text-white mb-1">Recent Assessments</h3>
-                  <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#A0A0A3] mb-6">Your test history</p>
+                  <h3 className="font-sans tracking-tight text-lg font-bold text-[#171717] mb-1">Recent Assessments</h3>
+                  <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#737373] mb-6">Your test history</p>
                   
                   <div className="space-y-4 relative z-10">
                     {attempts.length > 0 ? attempts.map((attempt, i) => (
-                      <div key={i} className="flex justify-between items-center p-4 bg-[#141415] rounded-2xl border border-[#2A2A2D] hover:bg-[#1E1E21] transition-colors">
+                      <div key={i} className="flex justify-between items-center p-4 bg-white rounded-2xl border border-[#E5E7EB] hover:bg-[#F0F2F5] transition-colors">
                         <div>
-                          <h4 className="font-sans tracking-tight font-bold text-white text-sm tracking-tight">{attempt.test?.title || 'Assessment'}</h4>
-                          <div className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#A0A0A3] mt-1">
+                          <h4 className="font-sans tracking-tight font-bold text-[#171717] text-sm tracking-tight">{attempt.test?.title || 'Assessment'}</h4>
+                          <div className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#737373] mt-1">
                             {new Date(attempt.started_at).toLocaleDateString()} • {attempt.status}
                           </div>
                         </div>
@@ -999,9 +999,9 @@ const tabVariants = {
                         </div>
                       </div>
                     )) : (
-                      <div className="flex-1 flex flex-col justify-center items-center py-12 bg-[#141415] rounded-2xl border border-dashed border-[#3A3A3D] h-full">
+                      <div className="flex-1 flex flex-col justify-center items-center py-12 bg-white rounded-2xl border border-dashed border-[#D4D4D8] h-full">
                         <span className="text-3xl mb-3 opacity-50">📝</span>
-                        <p className="font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-[#A0A0A3]">No assessments taken yet.</p>
+                        <p className="font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-[#737373]">No assessments taken yet.</p>
                       </div>
                     )}
                   </div>
@@ -1016,8 +1016,8 @@ const tabVariants = {
           <motion.div key="skill-insights" variants={tabVariants} initial="hidden" animate="show" exit="exit" className="max-w-5xl mx-auto px-8 py-10 space-y-6">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="font-sans tracking-tight text-2xl font-bold text-white tracking-tight drop-shadow-md">Skill Insights</h2>
-                <p className="font-mono text-[9px] text-[#A0A0A3] font-bold uppercase tracking-[0.25em] mt-1">AI-Powered Gap Analysis & Learning Roadmap</p>
+                <h2 className="font-sans tracking-tight text-2xl font-bold text-[#171717] tracking-tight drop-shadow-md">Skill Insights</h2>
+                <p className="font-mono text-[9px] text-[#737373] font-bold uppercase tracking-[0.25em] mt-1">AI-Powered Gap Analysis & Learning Roadmap</p>
               </div>
             </div>
             <ErrorBoundary>
@@ -1029,7 +1029,7 @@ const tabVariants = {
         {/* Feed Tab */}
         {activeTab === 'Feed' && (
           <motion.div key="feed" variants={tabVariants} initial="hidden" animate="show" exit="exit" className="max-w-5xl mx-auto px-8 py-10 space-y-8">
-            <h2 className="font-sans tracking-tight text-2xl font-bold text-white">Network Feed</h2>
+            <h2 className="font-sans tracking-tight text-2xl font-bold text-[#171717]">Network Feed</h2>
             <FeedWidget />
           </motion.div>
         )}
@@ -1037,7 +1037,7 @@ const tabVariants = {
         {/* Explore Network Tab */}
         {activeTab === 'Explore Network' && (
           <motion.div key="explore" variants={tabVariants} initial="hidden" animate="show" exit="exit" className="max-w-5xl mx-auto px-8 py-10">
-            <h2 className="font-sans tracking-tight text-2xl font-bold text-white">Explore Network</h2>
+            <h2 className="font-sans tracking-tight text-2xl font-bold text-[#171717]">Explore Network</h2>
             <NetworkDiscoveryWidget />
           </motion.div>
         )}
@@ -1064,14 +1064,14 @@ const tabVariants = {
 
           return (
             <motion.div key="jobs" variants={tabVariants} initial="hidden" animate="show" exit="exit" className="max-w-5xl mx-auto px-6 lg:px-8 py-10 space-y-8">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#2A2A2D] pb-6">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E5E7EB] pb-6">
                 <div>
                   <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-emerald-400 font-bold mb-1 flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                     Algorithmic Talent-Role Matching
                   </div>
-                  <h2 className="font-sans tracking-tight text-3xl font-bold text-white tracking-tight">Score-Qualified Job Matches</h2>
-                  <p className="font-sans tracking-tight text-sm text-[#A0A0A3] mt-1 max-w-xl">
+                  <h2 className="font-sans tracking-tight text-3xl font-bold text-[#171717] tracking-tight">Score-Qualified Job Matches</h2>
+                  <p className="font-sans tracking-tight text-sm text-[#737373] mt-1 max-w-xl">
                     Roles unlock automatically when your verified test scores meet company requirements. Apply directly with your score proof.
                   </p>
                 </div>
@@ -1079,7 +1079,7 @@ const tabVariants = {
                 <div className="flex flex-wrap items-center gap-3">
                   <button
                     onClick={() => setActiveTab('Resume')}
-                    className="px-4 py-2 bg-[#1E1E21] hover:bg-[#2A2A2D] text-white font-mono text-[11px] font-bold uppercase tracking-widest rounded-xl border border-[#2A2A2D] transition-all flex items-center gap-2"
+                    className="px-4 py-2 bg-[#F0F2F5] hover:bg-[#E5E7EB] text-[#171717] font-mono text-[11px] font-bold uppercase tracking-widest rounded-xl border border-[#E5E7EB] transition-all flex items-center gap-2"
                   >
                     <span>📄</span> Match from Resume
                   </button>
@@ -1088,9 +1088,9 @@ const tabVariants = {
 
               {/* Status Metric Pills */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                <div className="p-4 rounded-2xl bg-[#141415] border border-[#2A2A2D]">
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-[#A0A0A3] block">Active Listings</span>
-                  <span className="font-sans text-2xl font-bold text-white mt-1 block">{jobs.length}</span>
+                <div className="p-4 rounded-2xl bg-white border border-[#E5E7EB]">
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-[#737373] block">Active Listings</span>
+                  <span className="font-sans text-2xl font-bold text-[#171717] mt-1 block">{jobs.length}</span>
                 </div>
                 <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
                   <span className="font-mono text-[10px] uppercase tracking-widest text-emerald-400 block">Eligible to Apply</span>
@@ -1112,8 +1112,8 @@ const tabVariants = {
                   onClick={() => setJobFilter('all')}
                   className={`px-4 py-2 rounded-xl font-mono text-xs uppercase tracking-wider transition-all font-bold ${
                     jobFilter === 'all'
-                      ? 'bg-white text-[#0A0A0B] shadow-md'
-                      : 'bg-[#141415] border border-[#2A2A2D] text-[#A0A0A3] hover:text-white'
+                      ? 'bg-[#171717] text-white shadow-md'
+                      : 'bg-white border border-[#E5E7EB] text-[#737373] hover:text-[#171717]'
                   }`}
                 >
                   All Roles ({jobs.length})
@@ -1143,7 +1143,7 @@ const tabVariants = {
                     onClick={() => setJobFilter('applied')}
                     className={`px-4 py-2 rounded-xl font-mono text-xs uppercase tracking-wider transition-all font-bold flex items-center gap-1.5 ${
                       jobFilter === 'applied'
-                        ? 'bg-purple-600 text-white shadow-md'
+                        ? 'bg-purple-600 text-[#171717] shadow-md'
                         : 'bg-purple-500/10 text-purple-300 border border-purple-500/30 hover:bg-purple-500/20'
                     }`}
                   >
@@ -1164,16 +1164,16 @@ const tabVariants = {
                     return (
                       <div
                         key={job.id}
-                        className={`border rounded-3xl p-6 sm:p-8 bg-[#141415] transition-all relative overflow-hidden group ${
+                        className={`border rounded-3xl p-6 sm:p-8 bg-white transition-all relative overflow-hidden group ${
                           isEligible
                             ? 'border-emerald-500/50 shadow-lg shadow-emerald-500/5'
-                            : 'border-[#2A2A2D] hover:border-[#3A3A3D]'
+                            : 'border-[#E5E7EB] hover:border-[#D4D4D8]'
                         }`}
                       >
                         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                           <div className="space-y-3 flex-1">
                             <div className="flex flex-wrap items-center gap-3">
-                              <span className="font-mono text-xs font-bold text-[#A0A0A3] bg-[#1E1E21] px-3 py-1 rounded-full border border-[#2A2A2D]">
+                              <span className="font-mono text-xs font-bold text-[#737373] bg-[#F0F2F5] px-3 py-1 rounded-full border border-[#E5E7EB]">
                                 {job.company_name}
                               </span>
                               {hasApplied ? (
@@ -1194,18 +1194,18 @@ const tabVariants = {
                               </span>
                             </div>
 
-                            <h3 className="font-sans text-2xl font-bold text-white group-hover:text-emerald-400 transition-colors">
+                            <h3 className="font-sans text-2xl font-bold text-[#171717] group-hover:text-emerald-400 transition-colors">
                               {job.role_title}
                             </h3>
 
-                            <div className="flex flex-wrap gap-2 text-xs font-mono text-[#A0A0A3]">
+                            <div className="flex flex-wrap gap-2 text-xs font-mono text-[#737373]">
                               {job.location && (
-                                <span className="bg-[#1E1E21] border border-[#2A2A2D] px-2.5 py-1 rounded-lg text-[#D4D4D8]">
+                                <span className="bg-[#F0F2F5] border border-[#E5E7EB] px-2.5 py-1 rounded-lg text-[#404040]">
                                   📍 {job.location}
                                 </span>
                               )}
                               {job.salary_range && (
-                                <span className="bg-[#1E1E21] border border-[#2A2A2D] px-2.5 py-1 rounded-lg text-[#D4D4D8]">
+                                <span className="bg-[#F0F2F5] border border-[#E5E7EB] px-2.5 py-1 rounded-lg text-[#404040]">
                                   💰 {job.salary_range}
                                 </span>
                               )}
@@ -1225,7 +1225,7 @@ const tabVariants = {
                                     <div className="text-[10px] font-mono uppercase tracking-widest font-bold text-emerald-400">
                                       Competency Met ({elig?.candidate_score}% / {minScoreReq}% threshold)
                                     </div>
-                                    <div className="text-xs text-white/90 mt-0.5">
+                                    <div className="text-xs text-[#262626] mt-0.5">
                                       You meet all requirements! Your verified score gives you top priority with the hiring manager.
                                     </div>
                                   </div>
@@ -1236,7 +1236,7 @@ const tabVariants = {
                                   <div className="text-[10px] font-mono uppercase tracking-widest font-bold text-rose-400">
                                     Score Below Minimum ({elig?.candidate_score}% &lt; {minScoreReq}%)
                                   </div>
-                                  <div className="text-xs text-white/90 mt-0.5">
+                                  <div className="text-xs text-[#262626] mt-0.5">
                                     Retake the assessment to raise your score above {minScoreReq}% and unlock this position.
                                   </div>
                                 </div>
@@ -1245,7 +1245,7 @@ const tabVariants = {
                                   <div className="text-[10px] font-mono uppercase tracking-widest font-bold text-amber-400">
                                     Skill Proof Required ({elig?.completed_tests_count || 0}/{elig?.total_required_tests || job.required_tests?.length || 1} Completed)
                                   </div>
-                                  <div className="text-xs text-white/90 mt-0.5">
+                                  <div className="text-xs text-[#262626] mt-0.5">
                                     Complete {elig?.missing_tests?.[0]?.title || 'required assessment'} ({elig?.missing_tests?.[0]?.duration_minutes || 30} mins) to qualify.
                                   </div>
                                 </div>
@@ -1254,7 +1254,7 @@ const tabVariants = {
 
                             {/* Required Tests Pills */}
                             <div className="space-y-1.5 pt-1">
-                              <span className="text-[10px] font-mono uppercase tracking-widest text-[#6A6A6D]">Required Assessments:</span>
+                              <span className="text-[10px] font-mono uppercase tracking-widest text-[#737373]">Required Assessments:</span>
                               <div className="flex flex-wrap gap-2">
                                 {job.required_tests?.map((test: any) => {
                                   const completed = elig?.completed_tests?.find((c: any) => c.id === test.id);
@@ -1264,7 +1264,7 @@ const tabVariants = {
                                       className={`px-3 py-1 font-mono text-[10px] uppercase tracking-wider rounded-xl border flex items-center gap-1.5 ${
                                         completed?.passed
                                           ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40 font-bold'
-                                          : 'bg-[#1E1E21] text-[#A0A0A3] border-[#2A2A2D]'
+                                          : 'bg-[#F0F2F5] text-[#737373] border-[#E5E7EB]'
                                       }`}
                                     >
                                       <span>{completed?.passed ? '✓' : '○'}</span>
@@ -1290,21 +1290,21 @@ const tabVariants = {
                               <button
                                 onClick={() => handleApplyJob(job.id)}
                                 disabled={applyingJobId === job.id}
-                                className="w-full px-5 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-[#0A0A0B] font-mono text-xs uppercase tracking-widest rounded-xl font-bold transition-all shadow-lg hover:shadow-emerald-500/20 disabled:opacity-50"
+                                className="w-full px-5 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-[#171717] font-mono text-xs uppercase tracking-widest rounded-xl font-bold transition-all shadow-lg hover:shadow-emerald-500/20 disabled:opacity-50"
                               >
                                 {applyingJobId === job.id ? 'Applying...' : `Apply (${elig?.candidate_score}%)`}
                               </button>
                             ) : elig?.missing_tests && elig.missing_tests.length > 0 ? (
                               <button
                                 onClick={() => handleStartTest(elig.missing_tests[0].id)}
-                                className="w-full px-5 py-3.5 bg-white hover:bg-emerald-400 hover:text-[#0A0A0B] text-[#0A0A0B] font-mono text-xs uppercase tracking-widest rounded-xl font-bold transition-all shadow-lg flex items-center justify-center gap-2"
+                                className="w-full px-5 py-3.5 bg-white hover:bg-emerald-400 hover:text-[#171717] text-[#171717] font-mono text-xs uppercase tracking-widest rounded-xl font-bold transition-all shadow-lg flex items-center justify-center gap-2"
                               >
                                 <span>⚡</span> Take Assessment
                               </button>
                             ) : (
                               <button
                                 onClick={() => navigate(`/jobs/${job.id}`)}
-                                className="w-full px-5 py-3.5 bg-[#1E1E21] hover:bg-white/20 text-white font-mono text-xs uppercase tracking-widest rounded-xl font-bold transition-all border border-[#2A2A2D]"
+                                className="w-full px-5 py-3.5 bg-[#F0F2F5] hover:bg-white/20 text-[#171717] font-mono text-xs uppercase tracking-widest rounded-xl font-bold transition-all border border-[#E5E7EB]"
                               >
                                 View Role
                               </button>
@@ -1316,14 +1316,14 @@ const tabVariants = {
                                 setSelectedPracticeJob(job);
                                 setIsPracticeModalOpen(true);
                               }}
-                              className="w-full px-4 py-2.5 bg-[#1E1E21] hover:bg-emerald-500/10 hover:border-emerald-500/40 text-emerald-400 font-mono text-xs uppercase tracking-wider rounded-xl font-bold transition-all border border-[#2A2A2D] flex items-center justify-center gap-2 group shadow-sm hover:scale-[1.01]"
+                              className="w-full px-4 py-2.5 bg-[#F0F2F5] hover:bg-emerald-500/10 hover:border-emerald-500/40 text-emerald-400 font-mono text-xs uppercase tracking-wider rounded-xl font-bold transition-all border border-[#E5E7EB] flex items-center justify-center gap-2 group shadow-sm hover:scale-[1.01]"
                             >
                               <span className="group-hover:scale-110 transition-transform">🎯</span> Take Practice Assignment
                             </button>
 
                             <button
                               onClick={() => navigate(`/jobs/${job.id}`)}
-                              className="w-full px-4 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#A0A0A3] hover:text-white transition-colors text-center"
+                              className="w-full px-4 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#737373] hover:text-[#171717] transition-colors text-center"
                             >
                               Details & AI Prep &rarr;
                             </button>
@@ -1333,10 +1333,10 @@ const tabVariants = {
                     );
                   })
                 ) : (
-                  <div className="text-center py-20 flex flex-col items-center justify-center h-full border border-dashed border-[#3A3A3D] rounded-3xl bg-[#141415]">
+                  <div className="text-center py-20 flex flex-col items-center justify-center h-full border border-dashed border-[#D4D4D8] rounded-3xl bg-white">
                     <span className="text-4xl opacity-50 block mb-4">💼</span>
-                    <h3 className="font-sans tracking-tight text-lg font-bold text-white mb-2">No Matching Roles Found</h3>
-                    <p className="font-mono text-xs uppercase tracking-widest text-[#A0A0A3] max-w-sm">
+                    <h3 className="font-sans tracking-tight text-lg font-bold text-[#171717] mb-2">No Matching Roles Found</h3>
+                    <p className="font-mono text-xs uppercase tracking-widest text-[#737373] max-w-sm">
                       {jobFilter === 'eligible' 
                         ? 'Complete assessments in the Certificates or Resume tab to unlock matching jobs!' 
                         : 'Check back soon for new postings from verified companies.'}
@@ -1351,14 +1351,14 @@ const tabVariants = {
         {/* Interviews Tab */}
         {activeTab === 'Interviews' && (
           <motion.div key="interviews" variants={tabVariants} initial="hidden" animate="show" exit="exit" className="max-w-5xl mx-auto px-8 py-10 space-y-8">
-            <h2 className="font-sans tracking-tight text-2xl font-bold text-white tracking-tight">Upcoming Interviews</h2>
-            <div className="bg-[#111113] border border-[#2A2A2D] rounded-3xl p-8 shadow-sm min-h-[400px]">
+            <h2 className="font-sans tracking-tight text-2xl font-bold text-[#171717] tracking-tight">Upcoming Interviews</h2>
+            <div className="bg-white border border-[#E5E7EB] rounded-3xl p-8 shadow-sm min-h-[400px]">
               {invites.length > 0 ? (
                 <div className="space-y-4">
                   {invites.map((invite, i) => (
-                    <div key={i} className="flex flex-col md:flex-row md:justify-between md:items-center border border-[#2A2A2D] rounded-2xl p-6 bg-[#141415] hover:border-brand-primary/50 transition-all gap-4 group">
+                    <div key={i} className="flex flex-col md:flex-row md:justify-between md:items-center border border-[#E5E7EB] rounded-2xl p-6 bg-white hover:border-brand-primary/50 transition-all gap-4 group">
                       <div className="flex gap-6 items-center">
-                        <div className="w-16 h-16 rounded-xl bg-[#1E1E21] text-white flex flex-col items-center justify-center leading-none border border-[#3A3A3D]">
+                        <div className="w-16 h-16 rounded-xl bg-[#F0F2F5] text-[#171717] flex flex-col items-center justify-center leading-none border border-[#D4D4D8]">
                           <span className="font-mono text-[10px] uppercase tracking-widest opacity-70">
                             {new Date(invite.proposed_time).toLocaleDateString(undefined, { month: 'short' })}
                           </span>
@@ -1367,12 +1367,12 @@ const tabVariants = {
                           </span>
                         </div>
                         <div>
-                          <h3 className="font-sans tracking-tight text-xl font-bold text-white group-hover:text-brand-primary transition-colors">{invite.recruiter_company || 'Tech Company'}</h3>
-                          <p className="font-mono text-[10px] text-white/80 uppercase tracking-widest mt-1 mb-1">{invite.job_role || 'Open Role'}</p>
-                          <p className="font-mono text-[9px] text-[#A0A0A3] uppercase tracking-widest">
+                          <h3 className="font-sans tracking-tight text-xl font-bold text-[#171717] group-hover:text-brand-primary transition-colors">{invite.recruiter_company || 'Tech Company'}</h3>
+                          <p className="font-mono text-[10px] text-[#404040] uppercase tracking-widest mt-1 mb-1">{invite.job_role || 'Open Role'}</p>
+                          <p className="font-mono text-[9px] text-[#737373] uppercase tracking-widest">
                             Time: {new Date(invite.proposed_time).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
                           </p>
-                          <div className="mt-2 inline-block px-3 py-1 rounded-lg font-mono text-[9px] uppercase tracking-widest font-bold border border-[#2A2A2D] bg-[#141415]">
+                          <div className="mt-2 inline-block px-3 py-1 rounded-lg font-mono text-[9px] uppercase tracking-widest font-bold border border-[#E5E7EB] bg-white">
                             Status: <span className={invite.status === 'accepted' ? 'text-brand-primary' : invite.status === 'declined' ? 'text-red-400' : 'text-gold'}>{invite.status}</span>
                           </div>
                         </div>
@@ -1389,7 +1389,7 @@ const tabVariants = {
                                 setInvites(res.data.results || res.data);
                               } catch(e) { toast.error('Failed to accept'); }
                             }}
-                            className="flex-1 bg-white text-white px-4 py-2.5 rounded-lg font-mono text-[10px] uppercase tracking-widest font-bold hover:bg-brand-secondary transition-colors"
+                            className="flex-1 bg-white text-[#171717] px-4 py-2.5 rounded-lg font-mono text-[10px] uppercase tracking-widest font-bold hover:bg-brand-secondary transition-colors"
                           >
                             Accept
                           </button>
@@ -1402,7 +1402,7 @@ const tabVariants = {
                                 setInvites(res.data.results || res.data);
                               } catch(e) { toast.error('Failed to decline'); }
                             }}
-                            className="flex-1 border border-[#3A3A3D] text-[#D4D4D8] px-4 py-2.5 rounded-lg font-mono text-[10px] uppercase tracking-widest hover:text-white hover:border-white transition-colors"
+                            className="flex-1 border border-[#D4D4D8] text-[#404040] px-4 py-2.5 rounded-lg font-mono text-[10px] uppercase tracking-widest hover:text-[#171717] hover:border-white transition-colors"
                           >
                             Decline
                           </button>
@@ -1412,10 +1412,10 @@ const tabVariants = {
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-20 flex flex-col items-center justify-center h-full border border-dashed border-[#3A3A3D] rounded-2xl bg-[#141415]">
+                <div className="text-center py-20 flex flex-col items-center justify-center h-full border border-dashed border-[#D4D4D8] rounded-2xl bg-white">
                   <span className="text-4xl opacity-50 block mb-4">🗓️</span>
-                  <h3 className="font-sans tracking-tight text-lg font-bold text-white mb-2">No Upcoming Interviews</h3>
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-[#A0A0A3]">When a recruiter invites you, it will appear here.</p>
+                  <h3 className="font-sans tracking-tight text-lg font-bold text-[#171717] mb-2">No Upcoming Interviews</h3>
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-[#737373]">When a recruiter invites you, it will appear here.</p>
                 </div>
               )}
             </div>
@@ -1425,32 +1425,32 @@ const tabVariants = {
         {/* Certificates Tab */}
         {activeTab === 'Certificates' && (
           <motion.div key="certificates" variants={tabVariants} initial="hidden" animate="show" exit="exit" className="max-w-5xl mx-auto px-8 py-10 space-y-8">
-            <h2 className="font-sans tracking-tight text-2xl font-bold text-white tracking-tight">Assessments & Badges</h2>
-            <div className="bg-[#111113] border border-[#2A2A2D] rounded-3xl p-8 shadow-sm">
+            <h2 className="font-sans tracking-tight text-2xl font-bold text-[#171717] tracking-tight">Assessments & Badges</h2>
+            <div className="bg-white border border-[#E5E7EB] rounded-3xl p-8 shadow-sm">
               <h2 className="font-mono text-[10px] text-brand-primary uppercase tracking-[0.3em] mb-6 font-bold">Badge Showcase</h2>
               
               {allBadges.length === 0 ? (
-                <div className="text-center py-12 bg-[#141415] rounded-2xl border border-dashed border-[#3A3A3D]">
+                <div className="text-center py-12 bg-white rounded-2xl border border-dashed border-[#D4D4D8]">
                   <span className="text-4xl mb-4 block opacity-50">🏅</span>
-                  <h3 className="font-sans tracking-tight text-lg font-bold text-white mb-2">No badges earned yet</h3>
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-[#A0A0A3]">Complete a core skill assessment below to earn your first verified credential.</p>
+                  <h3 className="font-sans tracking-tight text-lg font-bold text-[#171717] mb-2">No badges earned yet</h3>
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-[#737373]">Complete a core skill assessment below to earn your first verified credential.</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                   {allBadges.map((badge) => (
-                    <div key={badge.id} className="group relative bg-[#141415] rounded-3xl p-6 border border-[#2A2A2D] shadow-sm hover:shadow-xl hover:border-[#3A3A3D] transition-all duration-300">
+                    <div key={badge.id} className="group relative bg-white rounded-3xl p-6 border border-[#E5E7EB] shadow-sm hover:shadow-xl hover:border-[#D4D4D8] transition-all duration-300">
                       <div className="absolute inset-0 bg-gradient-to-br from-brand-primary/10 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity" />
                       <div className="relative flex flex-col items-center text-center">
                         <div className="mb-4 transform group-hover:scale-110 transition-transform duration-500">
                           <BadgeIcon level={(badge.badge_level?.toLowerCase() || 'bronze') as BadgeLevel} size={120} />
                         </div>
-                        <h4 className="font-sans tracking-tight font-bold text-white text-sm mb-1">{badge.skill_category?.name || 'General Skill'}</h4>
-                        <div className="font-mono text-[9px] uppercase tracking-widest text-brand-primary mb-4 font-bold bg-[#1E1E21] border border-brand-primary/20 px-3 py-1 rounded-full">
+                        <h4 className="font-sans tracking-tight font-bold text-[#171717] text-sm mb-1">{badge.skill_category?.name || 'General Skill'}</h4>
+                        <div className="font-mono text-[9px] uppercase tracking-widest text-brand-primary mb-4 font-bold bg-[#F0F2F5] border border-brand-primary/20 px-3 py-1 rounded-full">
                           Verified
                         </div>
-                        <div className="text-xs text-[#A0A0A3] font-mono uppercase tracking-widest mb-1">Score</div>
-                        <div className="font-sans tracking-tight text-2xl font-bold text-white mb-3">{badge.overall_score || 0}/100</div>
-                        <p className="text-[10px] font-mono text-[#6A6A6D] uppercase tracking-wider">
+                        <div className="text-xs text-[#737373] font-mono uppercase tracking-widest mb-1">Score</div>
+                        <div className="font-sans tracking-tight text-2xl font-bold text-[#171717] mb-3">{badge.overall_score || 0}/100</div>
+                        <p className="text-[10px] font-mono text-[#737373] uppercase tracking-wider">
                           Earned {new Date(badge.issued_at).toLocaleDateString()}
                         </p>
                       </div>
@@ -1460,17 +1460,17 @@ const tabVariants = {
               )}
             </div>
 
-            <div className="bg-[#111113] border border-[#2A2A2D] rounded-3xl p-8 shadow-sm">
+            <div className="bg-white border border-[#E5E7EB] rounded-3xl p-8 shadow-sm">
               <h2 className="font-mono text-[10px] text-brand-primary uppercase tracking-[0.3em] mb-4 font-bold">Core Competency Ledger</h2>
               {categories.map((category) => (
                 <div key={category.id} className="mb-10 last:mb-0">
                   <div className="flex items-center gap-3 mb-6">
-                    <span className="text-2xl bg-[#1E1E21] p-2 rounded-xl border border-[#3A3A3D] shadow-inner">
+                    <span className="text-2xl bg-[#F0F2F5] p-2 rounded-xl border border-[#D4D4D8] shadow-inner">
                       {CATEGORY_ICONS[category.name] || '⌨'}
                     </span>
                     <div>
-                      <h3 className="font-sans tracking-tight text-xl font-bold text-white leading-none">{category.name}</h3>
-                      <p className="font-mono text-[10px] uppercase tracking-widest text-[#A0A0A3] mt-1">{category.description}</p>
+                      <h3 className="font-sans tracking-tight text-xl font-bold text-[#171717] leading-none">{category.name}</h3>
+                      <p className="font-mono text-[10px] uppercase tracking-widest text-[#737373] mt-1">{category.description}</p>
                     </div>
                   </div>
                   <div className="flex flex-col gap-3">
@@ -1484,18 +1484,18 @@ const tabVariants = {
                             if (!passed) handleStartTest(test.id);
                           }}
                           className={`flex w-full text-left flex-col sm:flex-row sm:items-center justify-between p-5 rounded-2xl border transition-all duration-300 group hover:-translate-y-0.5 ${
-                          passed ? 'bg-[#1E1E21] border-brand-primary/30 cursor-default' : 'bg-[#141415] border-[#2A2A2D] hover:bg-[#1E1E21] hover:border-[#3A3A3D] cursor-pointer'
+                          passed ? 'bg-[#F0F2F5] border-brand-primary/30 cursor-default' : 'bg-white border-[#E5E7EB] hover:bg-[#F0F2F5] hover:border-[#D4D4D8] cursor-pointer'
                         }`}>
                           <div className="flex items-center gap-5">
-                            <div className="w-12 h-12 rounded-xl bg-[#1E1E21] text-white flex items-center justify-center font-bold text-lg shadow-sm border border-[#3A3A3D]">
+                            <div className="w-12 h-12 rounded-xl bg-[#F0F2F5] text-[#171717] flex items-center justify-center font-bold text-lg shadow-sm border border-[#D4D4D8]">
                               {test.title[0]}
                             </div>
                             <div>
                               <div className="flex items-center gap-2">
-                                <h4 className="font-sans tracking-tight font-bold text-white group-hover:text-brand-primary transition-colors text-lg">{test.title}</h4>
+                                <h4 className="font-sans tracking-tight font-bold text-[#171717] group-hover:text-brand-primary transition-colors text-lg">{test.title}</h4>
                                 {passed && <span className="text-brand-primary" title="Verified">✓</span>}
                               </div>
-                              <p className="font-mono text-[9px] text-[#A0A0A3] uppercase tracking-widest mt-1">
+                              <p className="font-mono text-[9px] text-[#737373] uppercase tracking-widest mt-1">
                                 {test.duration_minutes} MIN • {test.difficulty}
                               </p>
                             </div>
@@ -1507,7 +1507,7 @@ const tabVariants = {
                                 <span className="bg-white/20 text-brand-primary px-3 py-1.5 rounded-lg font-mono text-[9px] uppercase tracking-widest font-bold border border-brand-primary/30">Score: {attempts.find(a => a.test?.title === test.title && a.status === 'completed')?.score?.overall_score || 0}%</span>
                               </div>
                             ) : (
-                              <span className="text-brand-primary font-mono text-[9px] uppercase tracking-widest font-bold opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-2 bg-[#1E1E21] px-4 py-2 rounded-lg border border-brand-primary/20">
+                              <span className="text-brand-primary font-mono text-[9px] uppercase tracking-widest font-bold opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-2 bg-[#F0F2F5] px-4 py-2 rounded-lg border border-brand-primary/20">
                                 Verify Now <span>→</span>
                               </span>
                             )}
@@ -1525,14 +1525,14 @@ const tabVariants = {
         {/* Resume Tab */}
         {activeTab === 'Resume' && (
           <motion.div key="resume" variants={tabVariants} initial="hidden" animate="show" exit="exit" className="max-w-5xl mx-auto px-6 lg:px-8 py-10 space-y-8">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#2A2A2D] pb-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E5E7EB] pb-6">
               <div>
                 <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-emerald-400 font-bold mb-1 flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                   Neural Competency Engine
                 </div>
-                <h2 className="font-sans tracking-tight text-3xl font-bold text-white tracking-tight">Executive Resume Dossier</h2>
-                <p className="font-sans tracking-tight text-sm text-[#A0A0A3] mt-1 max-w-xl">
+                <h2 className="font-sans tracking-tight text-3xl font-bold text-[#171717] tracking-tight">Executive Resume Dossier</h2>
+                <p className="font-sans tracking-tight text-sm text-[#737373] mt-1 max-w-xl">
                   Upload your CV to automatically benchmark your skills against verified proctored assessments.
                 </p>
               </div>
@@ -1543,7 +1543,7 @@ const tabVariants = {
                     <button
                       onClick={handleReparseResume}
                       disabled={isReparsing}
-                      className="px-4 py-2 bg-white hover:bg-[#E8E8EA] text-[#0A0A0B] font-mono text-[11px] font-bold uppercase tracking-widest rounded-xl transition-all  flex items-center gap-2 disabled:opacity-50"
+                      className="px-4 py-2 bg-[#171717] hover:bg-[#262626] text-white font-mono text-[11px] font-bold uppercase tracking-widest rounded-xl transition-all  flex items-center gap-2 disabled:opacity-50"
                     >
                       <span className={isReparsing ? 'animate-spin' : ''}>🔄</span>
                       {isReparsing ? 'Analyzing...' : 'Re-Analyze with AI'}
@@ -1554,7 +1554,7 @@ const tabVariants = {
                       href={resume.file.startsWith('http') ? resume.file : `${api.defaults.baseURL?.replace('/api', '') || ''}${resume.file}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-4 py-2 bg-[#1E1E21] hover:bg-white/15 text-white font-mono text-[11px] font-bold uppercase tracking-widest rounded-xl border border-[#2A2A2D] transition-colors flex items-center gap-2"
+                      className="px-4 py-2 bg-[#F0F2F5] hover:bg-white/15 text-[#171717] font-mono text-[11px] font-bold uppercase tracking-widest rounded-xl border border-[#E5E7EB] transition-colors flex items-center gap-2"
                     >
                       <span>👁️</span> Preview Document
                     </a>
@@ -1571,7 +1571,7 @@ const tabVariants = {
 
             <div id="tests-section" className="space-y-8">
               {!resume ? (
-                <div className="bg-[#141415]  p-8 lg:p-12 rounded-3xl border border-[#2A2A2D] ">
+                <div className="bg-white  p-8 lg:p-12 rounded-3xl border border-[#E5E7EB] ">
                   <div className="max-w-2xl mx-auto">
                     <ResumeUploader 
                       onUploadSuccess={handleResumeUploadSuccess}
@@ -1579,21 +1579,21 @@ const tabVariants = {
                       subtitle="PDF OR DOCX • MAX 5MB • PROCESSED BY GROQ AI"
                       buttonText="SELECT RESUME FILE"
                     />
-                    <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 text-center border-t border-[#2A2A2D] pt-6">
-                      <div className="p-3.5 rounded-2xl bg-[#141415] border border-[#1E1E21]">
+                    <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 text-center border-t border-[#E5E7EB] pt-6">
+                      <div className="p-3.5 rounded-2xl bg-white border border-[#E5E7EB]">
                         <div className="text-2xl mb-1">⚡</div>
-                        <div className="font-sans tracking-tight font-bold text-sm text-white">Instant AI Extraction</div>
-                        <div className="font-mono text-[9px] text-[#6A6A6D] uppercase mt-0.5">Top skills parsed in seconds</div>
+                        <div className="font-sans tracking-tight font-bold text-sm text-[#171717]">Instant AI Extraction</div>
+                        <div className="font-mono text-[9px] text-[#737373] uppercase mt-0.5">Top skills parsed in seconds</div>
                       </div>
-                      <div className="p-3.5 rounded-2xl bg-[#141415] border border-[#1E1E21]">
+                      <div className="p-3.5 rounded-2xl bg-white border border-[#E5E7EB]">
                         <div className="text-2xl mb-1">🎯</div>
-                        <div className="font-sans tracking-tight font-bold text-sm text-white">Assessment Mapping</div>
-                        <div className="font-mono text-[9px] text-[#6A6A6D] uppercase mt-0.5">Tests matched to your stack</div>
+                        <div className="font-sans tracking-tight font-bold text-sm text-[#171717]">Assessment Mapping</div>
+                        <div className="font-mono text-[9px] text-[#737373] uppercase mt-0.5">Tests matched to your stack</div>
                       </div>
-                      <div className="p-3.5 rounded-2xl bg-[#141415] border border-[#1E1E21]">
+                      <div className="p-3.5 rounded-2xl bg-white border border-[#E5E7EB]">
                         <div className="text-2xl mb-1">🛡️</div>
-                        <div className="font-sans tracking-tight font-bold text-sm text-white">Verified Proof</div>
-                        <div className="font-mono text-[9px] text-[#6A6A6D] uppercase mt-0.5">Showcase verified skill scores</div>
+                        <div className="font-sans tracking-tight font-bold text-sm text-[#171717]">Verified Proof</div>
+                        <div className="font-mono text-[9px] text-[#737373] uppercase mt-0.5">Showcase verified skill scores</div>
                       </div>
                     </div>
                   </div>
@@ -1601,17 +1601,17 @@ const tabVariants = {
               ) : (
                 <div className="space-y-6">
                   {/* Resume Overview Card */}
-                  <div className="bg-[#141415]  border border-[#2A2A2D] rounded-3xl p-8 shadow-xl relative overflow-hidden">
+                  <div className="bg-white  border border-[#E5E7EB] rounded-3xl p-8 shadow-xl relative overflow-hidden">
                     <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
                     
-                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-6 border-b border-[#2A2A2D] relative z-10">
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-6 border-b border-[#E5E7EB] relative z-10">
                       <div className="flex gap-4 items-center">
-                        <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-500/20 to-brand-primary/20 border border-[#3A3A3D] flex items-center justify-center text-3xl shadow-lg">
+                        <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-500/20 to-brand-primary/20 border border-[#D4D4D8] flex items-center justify-center text-3xl shadow-lg">
                           📄
                         </div>
                         <div>
                           <div className="flex flex-wrap items-center gap-3">
-                            <h3 className="font-sans tracking-tight text-xl text-white font-bold leading-tight">Active Resume Record</h3>
+                            <h3 className="font-sans tracking-tight text-xl text-[#171717] font-bold leading-tight">Active Resume Record</h3>
                             <span className={`inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider px-3 py-1 rounded-full border font-bold ${
                               resume.parsing_status === 'completed' ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30 ' :
                               resume.parsing_status === 'failed' ? 'bg-rose-500/15 text-rose-400 border-rose-500/30' : 
@@ -1625,7 +1625,7 @@ const tabVariants = {
                                'Analysis Interrupted'}
                             </span>
                           </div>
-                          <p className="font-mono text-[10px] text-[#A0A0A3] uppercase tracking-widest mt-1">
+                          <p className="font-mono text-[10px] text-[#737373] uppercase tracking-widest mt-1">
                             Uploaded on {new Date(resume.uploaded_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                           </p>
                         </div>
@@ -1637,7 +1637,7 @@ const tabVariants = {
                             href={resume.file.startsWith('http') ? resume.file : `${api.defaults.baseURL?.replace('/api', '') || ''}${resume.file}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="px-4 py-2 bg-[#1E1E21] hover:bg-white/20 text-white font-mono text-xs font-bold uppercase tracking-wider rounded-xl border border-[#2A2A2D] transition-all flex items-center gap-2 shadow-sm hover:scale-[1.02]"
+                            className="px-4 py-2 bg-[#F0F2F5] hover:bg-white/20 text-[#171717] font-mono text-xs font-bold uppercase tracking-wider rounded-xl border border-[#E5E7EB] transition-all flex items-center gap-2 shadow-sm hover:scale-[1.02]"
                           >
                             <span>👁️</span> Preview PDF
                           </a>
@@ -1653,20 +1653,20 @@ const tabVariants = {
 
                     {/* Failed Recovery Banner */}
                     {resume.parsing_status === 'failed' && (
-                      <div className="mt-6 p-5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-white">
+                      <div className="mt-6 p-5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-[#171717]">
                         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                           <div>
                             <h4 className="font-sans tracking-tight font-bold text-base text-amber-300 flex items-center gap-2">
                               <span>⚡</span> AI Skills Extraction Ready to Re-Run
                             </h4>
-                            <p className="font-mono text-[11px] text-[#D4D4D8] mt-1 max-w-xl">
+                            <p className="font-mono text-[11px] text-[#404040] mt-1 max-w-xl">
                               Our AI parser can extract skills from this file immediately, or you can drop in a clean updated copy below.
                             </p>
                           </div>
                           <button
                             onClick={handleReparseResume}
                             disabled={isReparsing}
-                            className="shrink-0 px-6 py-2.5 bg-white hover:bg-[#E8E8EA] text-[#0A0A0B] font-mono text-xs font-bold uppercase tracking-widest rounded-xl transition-all shadow-lg hover:scale-105 disabled:opacity-50 flex items-center gap-2"
+                            className="shrink-0 px-6 py-2.5 bg-[#171717] hover:bg-[#262626] text-white font-mono text-xs font-bold uppercase tracking-widest rounded-xl transition-all shadow-lg hover:scale-105 disabled:opacity-50 flex items-center gap-2"
                           >
                             <span className={isReparsing ? 'animate-spin' : ''}>🔄</span>
                             {isReparsing ? 'Analyzing...' : 'Re-Analyze with AI'}
@@ -1677,11 +1677,11 @@ const tabVariants = {
 
                     {/* Extracted Skills Section */}
                     {resume.parsing_status === 'completed' && resume.extracted_skills && (
-                      <div className="mt-6 pt-6 border-t border-[#2A2A2D]">
+                      <div className="mt-6 pt-6 border-t border-[#E5E7EB]">
                         <div className="flex items-center justify-between mb-4">
                           <div>
-                            <h4 className="font-sans tracking-tight text-lg font-bold text-white">Extracted Technical Competencies</h4>
-                            <p className="font-mono text-[10px] text-[#A0A0A3] uppercase tracking-widest mt-0.5">
+                            <h4 className="font-sans tracking-tight text-lg font-bold text-[#171717]">Extracted Technical Competencies</h4>
+                            <p className="font-mono text-[10px] text-[#737373] uppercase tracking-widest mt-0.5">
                               {resume.extracted_skills.length} Hard Skills Identified by Neural AI
                             </p>
                           </div>
@@ -1695,7 +1695,7 @@ const tabVariants = {
                               key={i} 
                               onClick={() => setActiveTab('Certificates')}
                               title={`Take assessment for ${skill}`}
-                              className="font-mono text-xs font-bold tracking-wide px-3.5 py-1.5 bg-[#141415] hover:bg-[#1E1E21] border border-[#2A2A2D] hover:border-emerald-500/50 text-white rounded-xl shadow-sm transition-all duration-300 hover:scale-105 flex items-center gap-2 group cursor-pointer"
+                              className="font-mono text-xs font-bold tracking-wide px-3.5 py-1.5 bg-white hover:bg-[#F0F2F5] border border-[#E5E7EB] hover:border-emerald-500/50 text-[#171717] rounded-xl shadow-sm transition-all duration-300 hover:scale-105 flex items-center gap-2 group cursor-pointer"
                             >
                               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 group-hover:scale-125 transition-transform" />
                               {skill}
@@ -1708,15 +1708,15 @@ const tabVariants = {
 
                   {/* AI Suggested Assessments */}
                   {suggestedTests.length > 0 && (
-                    <div className="bg-[#141415]  border border-[#2A2A2D] rounded-3xl p-8 shadow-xl">
+                    <div className="bg-white  border border-[#E5E7EB] rounded-3xl p-8 shadow-xl">
                       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-6">
                         <div>
                           <div className="font-mono text-[10px] uppercase tracking-widest text-emerald-400 font-bold mb-1">
                             Recommended Next Steps
                           </div>
-                          <h3 className="font-sans tracking-tight text-2xl font-bold text-white">AI-Matched Skill Assessments</h3>
+                          <h3 className="font-sans tracking-tight text-2xl font-bold text-[#171717]">AI-Matched Skill Assessments</h3>
                         </div>
-                        <span className="font-mono text-xs text-[#A0A0A3]">
+                        <span className="font-mono text-xs text-[#737373]">
                           {suggestedTests.length} Tests Ready
                         </span>
                       </div>
@@ -1729,10 +1729,10 @@ const tabVariants = {
                               e.preventDefault();
                               handleStartTest(st.id);
                             }}
-                            className="text-left flex items-center justify-between p-5 bg-[#141415] hover:bg-[#1E1E21] rounded-2xl border border-[#2A2A2D] hover:border-emerald-500/40 transition-all duration-300 group cursor-pointer shadow-sm hover:shadow-lg hover:scale-[1.01]"
+                            className="text-left flex items-center justify-between p-5 bg-white hover:bg-[#F0F2F5] rounded-2xl border border-[#E5E7EB] hover:border-emerald-500/40 transition-all duration-300 group cursor-pointer shadow-sm hover:shadow-lg hover:scale-[1.01]"
                           >
                             <div className="flex items-center gap-4">
-                              <span className="text-3xl bg-[#1E1E21] p-3 rounded-2xl border border-[#3A3A3D] group-hover:scale-110 transition-transform">
+                              <span className="text-3xl bg-[#F0F2F5] p-3 rounded-2xl border border-[#D4D4D8] group-hover:scale-110 transition-transform">
                                 {CATEGORY_ICONS[st.test_type] || '🧠'}
                               </span>
                               <div>
@@ -1744,10 +1744,10 @@ const tabVariants = {
                                     </span>
                                   )}
                                 </div>
-                                <h4 className="font-sans tracking-tight font-bold text-white text-base group-hover:text-emerald-300 transition-colors">
+                                <h4 className="font-sans tracking-tight font-bold text-[#171717] text-base group-hover:text-emerald-300 transition-colors">
                                   {st.title}
                                 </h4>
-                                <div className="font-mono text-[10px] text-[#A0A0A3] mt-1.5 flex flex-wrap items-center gap-2">
+                                <div className="font-mono text-[10px] text-[#737373] mt-1.5 flex flex-wrap items-center gap-2">
                                   <span>⏱ {st.duration_minutes} Mins</span>
                                   <span>•</span>
                                   {st.unlocked_jobs_count && st.unlocked_jobs_count > 0 ? (
@@ -1761,7 +1761,7 @@ const tabVariants = {
                               </div>
                             </div>
                             <div className="flex items-center pl-4">
-                              <span className="px-4 py-2 rounded-xl bg-[#1E1E21] group-hover:bg-emerald-500 group-hover:text-[#0A0A0B] text-white font-mono text-[11px] font-bold uppercase tracking-wider transition-all duration-300 shadow-sm flex items-center gap-1.5 shrink-0">
+                              <span className="px-4 py-2 rounded-xl bg-[#F0F2F5] group-hover:bg-emerald-500 group-hover:text-[#171717] text-white font-mono text-[11px] font-bold uppercase tracking-wider transition-all duration-300 shadow-sm flex items-center gap-1.5 shrink-0">
                                 {st.is_completed ? 'Retake' : 'Take Test'} <span>&rarr;</span>
                               </span>
                             </div>
@@ -1772,9 +1772,9 @@ const tabVariants = {
                   )}
 
                   {/* Replace Resume Card */}
-                  <div className="bg-[#111113] border border-[#2A2A2D] rounded-3xl p-8 hover:border-[#3A3A3D] transition-all">
-                    <h4 className="font-sans tracking-tight text-lg font-bold text-white mb-2">Update or Replace Resume</h4>
-                    <p className="font-mono text-[10px] text-[#A0A0A3] uppercase tracking-widest mb-6">
+                  <div className="bg-white border border-[#E5E7EB] rounded-3xl p-8 hover:border-[#D4D4D8] transition-all">
+                    <h4 className="font-sans tracking-tight text-lg font-bold text-[#171717] mb-2">Update or Replace Resume</h4>
+                    <p className="font-mono text-[10px] text-[#737373] uppercase tracking-widest mb-6">
                       Upload an updated version to re-sync your profile and refresh skill matches
                     </p>
                     <ResumeUploader 
@@ -1810,29 +1810,29 @@ const tabVariants = {
         {/* Settings Tab */}
         {activeTab === 'Settings' && (
           <motion.div key="settings" variants={tabVariants} initial="hidden" animate="show" exit="exit" className="max-w-5xl mx-auto px-8 py-10 space-y-8">
-            <h2 className="font-sans tracking-tight text-3xl font-bold text-white tracking-tight mb-2">Settings</h2>
+            <h2 className="font-sans tracking-tight text-3xl font-bold text-[#171717] tracking-tight mb-2">Settings</h2>
             
-            <div className="p-8 bg-[#111113] border border-[#2A2A2D] rounded-3xl shadow-sm relative overflow-hidden group">
+            <div className="p-8 bg-white border border-[#E5E7EB] rounded-3xl shadow-sm relative overflow-hidden group">
               <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-transparent pointer-events-none" />
               
-              <h3 className="font-sans tracking-tight text-xl font-bold text-white mb-6 relative z-10 flex items-center gap-3">
-                <span className="p-2 bg-[#1E1E21] border border-[#3A3A3D] text-white rounded-xl shadow-md">⚙️</span>
+              <h3 className="font-sans tracking-tight text-xl font-bold text-[#171717] mb-6 relative z-10 flex items-center gap-3">
+                <span className="p-2 bg-[#F0F2F5] border border-[#D4D4D8] text-[#171717] rounded-xl shadow-md">⚙️</span>
                 Account Preferences
               </h3>
               
               <div className="space-y-3 relative z-10">
-                <div className="flex items-center justify-between p-5 border border-[#2A2A2D] bg-[#141415] hover:bg-[#1E1E21] rounded-2xl shadow-sm hover:border-[#3A3A3D] transition-all duration-300 group/row">
+                <div className="flex items-center justify-between p-5 border border-[#E5E7EB] bg-white hover:bg-[#F0F2F5] rounded-2xl shadow-sm hover:border-[#D4D4D8] transition-all duration-300 group/row">
                   <div>
-                    <h4 className="font-bold text-white text-sm group-hover/row:text-brand-primary transition-colors">Email Notifications</h4>
-                    <p className="font-mono text-[10px] text-[#A0A0A3] uppercase tracking-widest mt-1">Receive updates about jobs and connections.</p>
+                    <h4 className="font-bold text-[#171717] text-sm group-hover/row:text-brand-primary transition-colors">Email Notifications</h4>
+                    <p className="font-mono text-[10px] text-[#737373] uppercase tracking-widest mt-1">Receive updates about jobs and connections.</p>
                   </div>
                   <PremiumToggle checked={true} onChange={() => {}} />
                 </div>
                 
-                <div className="flex items-center justify-between p-5 border border-[#2A2A2D] bg-[#141415] hover:bg-[#1E1E21] rounded-2xl shadow-sm hover:border-[#3A3A3D] transition-all duration-300 group/row">
+                <div className="flex items-center justify-between p-5 border border-[#E5E7EB] bg-white hover:bg-[#F0F2F5] rounded-2xl shadow-sm hover:border-[#D4D4D8] transition-all duration-300 group/row">
                   <div>
-                    <h4 className="font-bold text-white text-sm group-hover/row:text-brand-primary transition-colors">Profile Visibility</h4>
-                    <p className="font-mono text-[10px] text-[#A0A0A3] uppercase tracking-widest mt-1">Make your profile discoverable by recruiters.</p>
+                    <h4 className="font-bold text-[#171717] text-sm group-hover/row:text-brand-primary transition-colors">Profile Visibility</h4>
+                    <p className="font-mono text-[10px] text-[#737373] uppercase tracking-widest mt-1">Make your profile discoverable by recruiters.</p>
                   </div>
                   <PremiumToggle checked={true} onChange={() => {}} />
                 </div>

@@ -70,14 +70,14 @@ export function OAuthCallbackPage() {
   }, [provider, searchParams, navigate, login]);
 
   return (
-    <div className="min-h-screen bg-[#0A0A0B] flex items-center justify-center px-6">
+    <div className="min-h-screen bg-[#F5F5F5] flex items-center justify-center px-6">
       {error ? (
-        <div className="max-w-md w-full bg-[#141415] border border-[#2A2A2D] rounded-2xl p-8 text-center space-y-4">
-          <h1 className="text-xl font-semibold text-white">Sign-in Failed</h1>
-          <p className="text-sm text-[#A0A0A3]">{error}</p>
+        <div className="max-w-md w-full bg-white border border-[#E5E7EB] rounded-2xl p-8 text-center space-y-4 shadow-sm">
+          <h1 className="text-xl font-semibold text-[#171717]">Sign-in Failed</h1>
+          <p className="text-sm text-[#737373]">{error}</p>
           <button
             onClick={() => navigate('/login', { replace: true })}
-            className="mt-2 px-5 py-2.5 bg-white hover:bg-[#E8E8EA] text-[#0A0A0B] rounded-lg text-sm font-medium transition-colors"
+            className="mt-2 px-5 py-2.5 bg-[#171717] hover:bg-[#262626] text-white rounded-lg text-sm font-medium transition-colors"
           >
             Back to Sign In
           </button>
