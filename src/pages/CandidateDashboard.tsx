@@ -1126,62 +1126,64 @@ const tabVariants = {
                 </div>
               </div>
 
-              {/* Status Metric Pills */}
+              {/* Clean Minimal Material 3 Metric Row */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                <div className="p-4 rounded-2xl bg-white border border-[#E5E7EB]">
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-[#737373] block">Active Listings</span>
+                <div className="p-5 rounded-2xl bg-white border border-[#E5E7EB] shadow-[0_2px_8px_-2px_rgba(0,0,0,0.04)]">
+                  <span className="text-[12px] font-medium text-[#737373] block">Active Listings</span>
                   <span className="font-sans text-2xl font-bold text-[#171717] mt-1 block">{jobs.length}</span>
                 </div>
-                <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-emerald-400 block">Eligible to Apply</span>
-                  <span className="font-sans text-2xl font-bold text-emerald-300 mt-1 block">{eligibleCount}</span>
+                <div className="p-5 rounded-2xl bg-white border border-[#E5E7EB] shadow-[0_2px_8px_-2px_rgba(0,0,0,0.04)]">
+                  <span className="text-[12px] font-medium text-[#737373] block">Eligible to Apply</span>
+                  <span className="font-sans text-2xl font-bold text-[#43A047] mt-1 block">{eligibleCount}</span>
                 </div>
-                <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20">
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-amber-400 block">Assessment Needed</span>
-                  <span className="font-sans text-2xl font-bold text-amber-300 mt-1 block">{testRequiredCount}</span>
+                <div className="p-5 rounded-2xl bg-white border border-[#E5E7EB] shadow-[0_2px_8px_-2px_rgba(0,0,0,0.04)]">
+                  <span className="text-[12px] font-medium text-[#737373] block">Assessment Needed</span>
+                  <span className="font-sans text-2xl font-bold text-[#171717] mt-1 block">{testRequiredCount}</span>
                 </div>
-                <div className="p-4 rounded-2xl bg-purple-500/10 border border-purple-500/20">
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-purple-400 block">Applied</span>
-                  <span className="font-sans text-2xl font-bold text-purple-300 mt-1 block">{appliedCount}</span>
+                <div className="p-5 rounded-2xl bg-white border border-[#E5E7EB] shadow-[0_2px_8px_-2px_rgba(0,0,0,0.04)]">
+                  <span className="text-[12px] font-medium text-[#737373] block">Applied</span>
+                  <span className="font-sans text-2xl font-bold text-[#171717] mt-1 block">{appliedCount}</span>
                 </div>
               </div>
 
-              {/* Filter tabs */}
-              <div className="flex flex-wrap gap-2 pt-2">
+              {/* Clean Minimal Filter Tabs */}
+              <div className="inline-flex flex-wrap gap-1.5 p-1.5 bg-white border border-[#E5E7EB] rounded-xl shadow-xs">
                 <button
                   onClick={() => setJobFilter('all')}
-                  className={`px-4 py-2 rounded-xl font-mono text-xs uppercase tracking-wider transition-all font-bold ${
+                  className={`px-3.5 py-1.5 rounded-lg text-[12.5px] font-medium transition-all ${
                     jobFilter === 'all'
-                      ? 'bg-[#171717] text-white shadow-md'
-                      : 'bg-white border border-[#E5E7EB] text-[#737373] hover:text-[#171717]'
+                      ? 'bg-[#171717] text-white shadow-xs'
+                      : 'text-[#525252] hover:text-[#171717] hover:bg-[#F5F5F5]'
                   }`}
                 >
                   All Roles ({jobs.length})
                 </button>
                 <button
                   onClick={() => setJobFilter('eligible')}
-                  className={`px-4 py-2 rounded-xl font-mono text-xs uppercase tracking-wider transition-all font-bold flex items-center gap-1.5 ${
+                  className={`px-3.5 py-1.5 rounded-lg text-[12.5px] font-medium transition-all flex items-center gap-1.5 ${
                     jobFilter === 'eligible'
-                      ? 'bg-emerald-600 text-white shadow-md'
-                      : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20'
+                      ? 'bg-[#171717] text-white shadow-xs'
+                      : 'text-[#525252] hover:text-[#171717] hover:bg-[#F5F5F5]'
                   }`}
                 >
-                  <span>🟢</span> Score Qualified ({eligibleCount})
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#43A047]" />
+                  Score Qualified ({eligibleCount})
                 </button>
                 <button
                   onClick={() => setJobFilter('test_required')}
-                  className={`px-4 py-2 rounded-xl font-mono text-xs uppercase tracking-wider transition-all font-bold flex items-center gap-1.5 ${
+                  className={`px-3.5 py-1.5 rounded-lg text-[12.5px] font-medium transition-all flex items-center gap-1.5 ${
                     jobFilter === 'test_required'
-                      ? 'bg-amber-600 text-white shadow-md'
-                      : 'bg-amber-500/10 text-amber-300 border border-amber-500/30 hover:bg-amber-500/20'
+                      ? 'bg-[#171717] text-white shadow-xs'
+                      : 'text-[#525252] hover:text-[#171717] hover:bg-[#F5F5F5]'
                   }`}
                 >
-                  <span>🟡</span> Assessment Needed ({testRequiredCount})
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#A3A3A3]" />
+                  Assessment Needed ({testRequiredCount})
                 </button>
                 {appliedCount > 0 && (
                   <button
                     onClick={() => setJobFilter('applied')}
-                    className={`px-4 py-2 rounded-xl font-mono text-xs uppercase tracking-wider transition-all font-bold flex items-center gap-1.5 ${
+                    className={`px-3.5 py-1.5 rounded-lg text-[12.5px] font-medium transition-all flex items-center gap-1.5 ${
                       jobFilter === 'applied'
                         ? 'bg-purple-600 text-[#171717] shadow-md'
                         : 'bg-purple-500/10 text-purple-300 border border-purple-500/30 hover:bg-purple-500/20'
