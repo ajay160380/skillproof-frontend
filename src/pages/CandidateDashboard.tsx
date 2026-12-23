@@ -1737,18 +1737,43 @@ const tabVariants = {
                               key={i} 
                               onClick={() => setActiveTab('Certificates')}
                               title={`Take assessment for ${skill}`}
-                              className="font-mono text-xs font-bold tracking-wide px-3.5 py-1.5 bg-white hover:bg-[#F0F2F5] border border-[#E5E7EB] hover:border-emerald-500/50 text-[#171717] rounded-xl shadow-sm transition-all duration-300 hover:scale-105 flex items-center gap-2 group cursor-pointer"
+                              className="font-mono text-xs font-bold tracking-wide px-3.5 py-1.5 bg-white hover:bg-[#F0F2F5] border border-[#E5E7EB] hover:border-[#171717] text-[#171717] rounded-xl shadow-xs transition-all flex items-center gap-2 group cursor-pointer"
                             >
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 group-hover:scale-125 transition-transform" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#43A047]" />
                               {skill}
                             </button>
                           ))}
+                        </div>
+
+                        {/* Direct Next-Step Action Banner */}
+                        <div className="mt-5 pt-5 border-t border-[#F0F2F5] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                          <p className="text-[13px] text-[#525252]">
+                            {suggestedTests.length > 0
+                              ? `${suggestedTests.length} assessment${suggestedTests.length === 1 ? '' : 's'} matched your resume skills — start verifying to unlock badges & jobs.`
+                              : 'Verify your extracted skills with official assessments to earn badges and unlock jobs.'}
+                          </p>
+                          <button
+                            onClick={() => {
+                              const el = document.getElementById('resume-suggested-tests');
+                              if (el) {
+                                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                              } else {
+                                setActiveTab('Certificates');
+                              }
+                            }}
+                            className="shrink-0 px-4 py-2 rounded-xl bg-[#171717] hover:bg-[#262626] text-white text-[12.5px] font-semibold transition-colors shadow-xs"
+                          >
+                            Start Skill Test &rarr;
+                          </button>
                         </div>
                       </div>
                     )}
                   </div>
 
-                  {/* AI Suggested Assessments */}
+                  {/* Anchor for smooth scroll to recommended tests */}
+                  <div id="resume-suggested-tests" />
+
+                  {/* AI Suggested Assessments — Immediately after extracted skills */}
                   {suggestedTests.length > 0 && (
                     <div className="bg-white  border border-[#E5E7EB] rounded-3xl p-8 shadow-xl">
                       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-6">
