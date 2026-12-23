@@ -15,6 +15,7 @@ import toast from 'react-hot-toast';
 
 import { ActivityStreakWidget, RecentJobMatchesWidget, UpcomingInterviewsWidget, PortfolioWidget } from '../components/dashboard/DashboardWidgets';
 import { SkillInsights } from '../components/dashboard/SkillInsights';
+import { SettingsPanel } from '../components/dashboard/SettingsPanel';
 import { FeedWidget, NetworkDiscoveryWidget, FollowersWidget } from '../components/network/NetworkWidgets';
 import { ProfileView } from '../components/profile/ProfileView';
 import { ErrorBoundary } from '../components/ErrorBoundary';
@@ -1824,35 +1825,8 @@ const tabVariants = {
 
         {/* Settings Tab */}
         {activeTab === 'Settings' && (
-          <motion.div key="settings" variants={tabVariants} initial="hidden" animate="show" exit="exit" className="max-w-5xl mx-auto px-8 py-10 space-y-8">
-            <h2 className="font-sans tracking-tight text-3xl font-bold text-[#171717] tracking-tight mb-2">Settings</h2>
-            
-            <div className="p-8 bg-white border border-[#E5E7EB] rounded-3xl shadow-sm relative overflow-hidden group">
-              <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-transparent pointer-events-none" />
-              
-              <h3 className="font-sans tracking-tight text-xl font-bold text-[#171717] mb-6 relative z-10 flex items-center gap-3">
-                <span className="p-2 bg-[#F0F2F5] border border-[#D4D4D8] text-[#171717] rounded-xl shadow-md">⚙️</span>
-                Account Preferences
-              </h3>
-              
-              <div className="space-y-3 relative z-10">
-                <div className="flex items-center justify-between p-5 border border-[#E5E7EB] bg-white hover:bg-[#F0F2F5] rounded-2xl shadow-sm hover:border-[#D4D4D8] transition-all duration-300 group/row">
-                  <div>
-                    <h4 className="font-bold text-[#171717] text-sm group-hover/row:text-brand-primary transition-colors">Email Notifications</h4>
-                    <p className="font-mono text-[10px] text-[#737373] uppercase tracking-widest mt-1">Receive updates about jobs and connections.</p>
-                  </div>
-                  <PremiumToggle checked={true} onChange={() => {}} />
-                </div>
-                
-                <div className="flex items-center justify-between p-5 border border-[#E5E7EB] bg-white hover:bg-[#F0F2F5] rounded-2xl shadow-sm hover:border-[#D4D4D8] transition-all duration-300 group/row">
-                  <div>
-                    <h4 className="font-bold text-[#171717] text-sm group-hover/row:text-brand-primary transition-colors">Profile Visibility</h4>
-                    <p className="font-mono text-[10px] text-[#737373] uppercase tracking-widest mt-1">Make your profile discoverable by recruiters.</p>
-                  </div>
-                  <PremiumToggle checked={true} onChange={() => {}} />
-                </div>
-              </div>
-            </div>
+          <motion.div key="settings" variants={tabVariants} initial="hidden" animate="show" exit="exit">
+            <SettingsPanel />
           </motion.div>
         )}
 
