@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { api } from '../services/api';
+import { OAuthButtons } from '../components/OAuthButtons';
 import toast from 'react-hot-toast';
 
 export function RegisterPage() {
@@ -77,6 +78,11 @@ export function RegisterPage() {
           <p className="text-[#7A7A7D] text-[15px] mt-2">
             Get started with verified skill assessments.
           </p>
+        </div>
+
+        {/* Social Login */}
+        <div className="mb-4">
+          <OAuthButtons />
         </div>
 
         {/* Role Toggle */}

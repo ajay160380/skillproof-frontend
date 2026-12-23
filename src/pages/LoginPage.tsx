@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { api } from '../services/api';
 import { useAuthStore } from '../store/authStore';
+import { OAuthButtons } from '../components/OAuthButtons';
 import toast from 'react-hot-toast';
 
 export function LoginPage() {
@@ -64,6 +65,11 @@ export function LoginPage() {
           <p className="text-[#7A7A7D] text-[15px] mt-2">
             Welcome back. Enter your credentials to continue.
           </p>
+        </div>
+
+        {/* Social Login */}
+        <div className="mb-4">
+          <OAuthButtons />
         </div>
 
         {/* Form */}
