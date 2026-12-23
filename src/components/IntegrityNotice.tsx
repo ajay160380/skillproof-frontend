@@ -1,18 +1,20 @@
+import { ShieldAlert } from 'lucide-react';
+
 export function IntegrityNotice() {
   return (
-    <div className="mb-6 p-4 bg-[#1E1E21] border border-amber-500/30 rounded-2xl shadow-lg flex items-start gap-3.5">
-      <div className="mt-1 flex items-center justify-center shrink-0">
-        <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span>
+    <div className="mb-4 p-4 bg-rose-50 border border-rose-200 rounded-2xl flex items-start gap-3">
+      <div className="w-8 h-8 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 mt-0.5">
+        <ShieldAlert className="w-4 h-4" />
       </div>
       <div>
-        <h3 className="font-mono text-xs uppercase tracking-wider text-amber-400 font-bold mb-1 flex items-center gap-2">
-          <span>🛡️</span> Authenticity Monitoring Active
+        <h3 className="font-mono text-[10px] uppercase tracking-wider text-rose-700 font-bold mb-1">
+          Fairness & Integrity Policy
         </h3>
-        <p className="font-mono text-xs text-[#A0A0A3] leading-relaxed">
-          This assessment is actively monitored by SkillProof AI. Tab switching, copy-pasting full code, and suspicious activities are logged and factored into your verified rating.
+        <p className="font-sans text-xs text-rose-900/85 leading-relaxed">
+          Camera, screen share, and fullscreen monitoring are active. Any cheating attempt will result in{' '}
+          <strong>permanent account suspension</strong>.
         </p>
       </div>
     </div>
   );
 }
-

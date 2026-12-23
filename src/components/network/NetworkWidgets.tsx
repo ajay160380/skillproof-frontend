@@ -113,9 +113,9 @@ export const NetworkDiscoveryWidget = () => {
             placeholder="Search by name, company, or headline..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full pl-12 pr-24 py-4 bg-white border border-[#E5E7EB] rounded-xl focus:ring-2 focus:ring-brand-primary/50 focus:border-brand-primary outline-none text-[#171717] font-sans tracking-tight placeholder-white/30 transition-all"
+            className="w-full pl-12 pr-28 py-3.5 bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl focus:bg-white focus:border-[#171717] outline-none text-[#171717] text-sm placeholder:text-[#A3A3A3] transition-all"
           />
-          <button type="submit" className="absolute inset-y-2 right-2 bg-[#F0F2F5] text-[#171717] px-6 rounded-lg font-mono text-[10px] uppercase font-bold tracking-widest hover:bg-white/20 transition-colors">
+          <button type="submit" className="absolute inset-y-2 right-2 bg-[#171717] text-white px-5 rounded-lg text-xs font-semibold hover:bg-[#262626] transition-colors">
             Search
           </button>
         </form>
@@ -136,19 +136,23 @@ export const NetworkDiscoveryWidget = () => {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {users.map((user) => (
-            <motion.div key={user.id} variants={itemVariants} className="bg-white border border-[#E5E7EB] rounded-3xl p-6 flex flex-col justify-between hover:border-[#D4D4D8] hover:shadow-lg transition-all group">
-              <div>
+            <motion.div key={user.id} variants={itemVariants} className="bg-white border border-[#E5E7EB] rounded-2xl p-5 flex flex-col justify-between shadow-[0_2px_8px_-2px_rgba(0,0,0,0.04)] hover:shadow-md hover:border-[#D4D4D8] transition-all group">
+              <div
+                className="cursor-pointer"
+                onClick={() => navigate(`/profile/${user.username}`)}
+                title={`View ${user.full_name || user.username}'s profile`}
+              >
                 <div className="flex justify-between items-start mb-4">
-                  <div className="w-14 h-14 rounded-full bg-[#F0F2F5] flex items-center justify-center border border-[#D4D4D8] text-xl font-sans tracking-tight text-[#171717] font-bold">
+                  <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-[#171717] to-[#404040] text-white flex items-center justify-center text-lg font-bold shadow-xs">
                     {(user.full_name || user.username)[0].toUpperCase()}
                   </div>
-                  <div className="bg-white border border-[#E5E7EB] rounded-full px-3 py-1 flex items-center gap-1.5 shadow-sm">
-                    <span className="w-1.5 h-1.5 bg-brand-primary rounded-full"></span>
-                    <span className="font-mono text-[8px] uppercase tracking-widest text-[#404040] font-bold">{user.role}</span>
+                  <div className="bg-[#FAFAFA] border border-[#E5E7EB] rounded-full px-2.5 py-1 flex items-center gap-1.5">
+                    <span className={`w-1.5 h-1.5 rounded-full ${user.role === 'recruiter' ? 'bg-[#171717]' : 'bg-[#43A047]'}`}></span>
+                    <span className="text-[10px] uppercase tracking-wider text-[#525252] font-semibold">{user.role}</span>
                   </div>
                 </div>
-                <h3 className="font-sans tracking-tight text-lg font-bold text-[#171717] mb-1 group-hover:text-brand-primary transition-colors">{user.full_name || user.username}</h3>
-                <p className="text-xs text-[#737373] font-mono tracking-wide">{user.headline || 'Open to opportunities'}</p>
+                <h3 className="text-[16px] font-bold text-[#171717] mb-1 group-hover:underline">{user.full_name || user.username}</h3>
+                <p className="text-[12.5px] text-[#737373] leading-snug line-clamp-2">{user.headline || 'Open to opportunities'}</p>
               </div>
               
               <div className="mt-8">

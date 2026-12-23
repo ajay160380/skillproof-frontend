@@ -45,18 +45,19 @@ export function PublicProfile() {
   }
 
   return (
-    <div className="flex-1 pt-6 w-full">
-      {isRecruiter && (
-        <div className="max-w-5xl mx-auto px-4 mb-4">
-          <Link to="/recruiter" className="font-mono text-[10px] uppercase font-bold tracking-widest text-data hover:text-[#0A0A0B] transition-colors">
-            &larr; Back to Dashboard
-          </Link>
-        </div>
-      )}
-      
-      <ProfileView 
-        profile={profile} 
-        isOwnProfile={Boolean(user && (String(user.id) === String(profile.id) || (user.username && user.username === profile.username)))} 
+    <div className="min-h-screen bg-[#F5F5F5] flex-1 pt-6 w-full">
+      <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 mb-2">
+        <Link
+          to={isRecruiter ? '/recruiter' : '/dashboard?tab=Explore+Network'}
+          className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#525252] hover:text-[#171717] transition-colors"
+        >
+          &larr; Back to {isRecruiter ? 'Recruiter Dashboard' : 'Explore Network'}
+        </Link>
+      </div>
+
+      <ProfileView
+        profile={profile}
+        isOwnProfile={Boolean(user && (String(user.id) === String(profile.id) || (user.username && user.username === profile.username)))}
       />
     </div>
   );

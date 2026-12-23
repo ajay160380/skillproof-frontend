@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { CheckCircle2, AlertTriangle, XCircle, ArrowLeft, ShieldAlert } from 'lucide-react';
 import { api } from '../services/api';
 import { ProcessingState } from '../components/ProcessingState';
-import { AnimatedCounter } from '../components/AnimatedCounter';
 
 export function ScoreReveal() {
   const { id } = useParams<{ id: string }>();
@@ -11,44 +11,41 @@ export function ScoreReveal() {
   const [status, setStatus] = useState<string>('pending');
   const [attempt, setAttempt] = useState<any>(null);
   const [error, setError] = useState<string | null>(null);
-  const [revealPhase, setRevealPhase] = useState<'processing' | 'decoding' | 'stamped'>('processing');
+  const [loadingScore, setLoadingScore] = useState(true);
 
   useEffect(() => {
     let pollInterval: any;
 
     const pollStatus = async () => {
       try {
-        // First check status (lightweight)
         const statusRes = await api.get(`/assessments/${id}/status/`);
         setStatus(statusRes.data.status);
-        
+
         if (statusRes.data.status === 'completed') {
           clearInterval(pollInterval);
-          
-          // NOW fetch full attempt detail with score
           const detailRes = await api.get(`/assessments/${id}/`);
           setAttempt(detailRes.data);
-          
-          // Begin reveal sequence
-          setRevealPhase('decoding');
-          setTimeout(() => {
-            setRevealPhase('stamped');
-          }, 800);
+          setLoadingScore(false);
         } else if (statusRes.data.status === 'failed') {
           clearInterval(pollInterval);
-          const failureMsg = statusRes.data.message || (statusRes.data.failure_reason === 'runner_unavailable'
-            ? 'Automated code evaluation is temporarily unavailable.'
-            : 'The evaluation engine was unable to process your submission.');
+          const failureMsg =
+            statusRes.data.message ||
+            (statusRes.data.failure_reason === 'runner_unavailable'
+              ? 'Automated code evaluation is temporarily unavailable.'
+              : 'The evaluation engine was unable to process your submission.');
           setError(failureMsg);
+          setLoadingScore(false);
         }
       } catch (err: any) {
         console.error('Score polling error:', err);
         if (err.response?.status === 401) {
           setError('Your session has expired. Please log in again.');
           clearInterval(pollInterval);
+          setLoadingScore(false);
         } else if (err.response?.status === 404) {
           setError('This test attempt was not found.');
           clearInterval(pollInterval);
+          setLoadingScore(false);
         }
       }
     };
@@ -59,189 +56,182 @@ export function ScoreReveal() {
     return () => clearInterval(pollInterval);
   }, [id]);
 
-  if (error) {
+  if (error || status === 'failed') {
     return (
-      <div className="flex-1 flex flex-col items-center justify-center p-8">
-        <div className="border border-seal/30 rounded-lg p-12 max-w-lg text-center">
-          <div className="font-sans tracking-tight text-3xl mb-4 text-seal">Verification Failed</div>
-          <p className="font-mono text-xs text-data mb-6">{error}</p>
+      <div className="flex-1 min-h-[calc(100vh-80px)] bg-[#F5F5F5] flex items-center justify-center p-6">
+        <div className="bg-white border border-[#E5E7EB] shadow-sm rounded-2xl p-8 max-w-md w-full text-center">
+          <div className="w-11 h-11 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center mx-auto mb-3">
+            <XCircle className="w-6 h-6" />
+          </div>
+          <h1 className="text-xl font-bold text-[#171717] mb-1.5">Evaluation Failed</h1>
+          <p className="text-sm text-[#525252] mb-6 leading-relaxed">
+            {error || 'Unable to process your submission. Please try again.'}
+          </p>
           <button
             onClick={() => navigate('/dashboard')}
-            className="px-6 py-3 bg-[#0A0A0B] text-vellum font-mono text-xs uppercase tracking-widest hover:opacity-80 transition-colors rounded-md"
+            className="w-full py-2.5 px-4 bg-[#171717] hover:bg-[#262626] text-white text-xs font-semibold uppercase tracking-wider rounded-xl transition-colors"
           >
-            Return to Dashboard
+            Back to Dashboard
           </button>
         </div>
       </div>
     );
   }
 
-  if (status === 'failed') {
+  if (loadingScore) {
     return (
-      <div className="flex-1 flex flex-col items-center justify-center p-8">
-        <div className="border border-seal/30 rounded-lg p-12 max-w-lg text-center">
-          <div className="font-sans tracking-tight text-3xl mb-4 text-seal">Verification Failed</div>
-          <p className="font-mono text-xs text-data mb-6">The AI engine was unable to process your submission. Please try again.</p>
-          <button
-            onClick={() => navigate('/dashboard')}
-            className="px-6 py-3 bg-[#0A0A0B] text-vellum font-mono text-xs uppercase tracking-widest hover:opacity-80 transition-colors rounded-md"
-          >
-            Return to Dashboard
-          </button>
+      <div className="flex-1 min-h-[calc(100vh-80px)] bg-[#F5F5F5] p-6 flex items-center justify-center">
+        <div className="max-w-md w-full">
+          <ProcessingState label="ANALYZING TEST RESULTS..." />
         </div>
-      </div>
-    );
-  }
-
-  if (revealPhase === 'processing') {
-    return (
-      <div className="flex-1 p-8 max-w-4xl mx-auto flex flex-col pt-32">
-        <ProcessingState label="ANALYZING TEST RESULTS..." />
       </div>
     );
   }
 
   const score = attempt?.score;
-  const overallScore = score?.overall_score || 0;
+  const overallScore = Number(score?.overall_score ?? 0);
+  const subScores = Object.entries(score?.sub_scores || {});
   const cheatingFlags = score?.cheating_flags;
   const isHighSuspicion = cheatingFlags?.ai_suspicion_level === 'high';
-  const isLowSuspicion = cheatingFlags?.ai_suspicion_level === 'low';
-  
-  let stampColor = "text-verification";
-  let stampText = "Cryptographically Verified";
-  if (overallScore < 30) {
-    stampColor = "text-red-600";
-    stampText = "Verification Failed";
-  } else if (overallScore < 60) {
-    stampColor = "text-blue-600";
-    stampText = "Partial Verification";
-  }
+  const passed = overallScore >= 60;
+  const partial = overallScore >= 30 && overallScore < 60;
+
+  const accentColor = passed ? '#16a34a' : partial ? '#d97706' : '#e11d48';
+  const statusLabel = passed ? 'Passed' : partial ? 'Needs Work' : 'Not Passed';
+  const statusClass = passed
+    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+    : partial
+    ? 'bg-amber-50 text-amber-700 border-amber-200'
+    : 'bg-rose-50 text-rose-700 border-rose-200';
+
+  const radius = 34;
+  const circumference = 2 * Math.PI * radius;
+  const offset = circumference - (Math.max(0, Math.min(100, overallScore)) / 100) * circumference;
+
+  const dateStr = attempt?.completed_at
+    ? new Date(attempt.completed_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+    : new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
 
   return (
-    <div className="flex-1 p-8 flex items-center justify-center bg-vellum">
-      <div className="max-w-2xl w-full border border-structure  shadow-ink/10 relative overflow-hidden bg-vellum rounded-lg text-[#0A0A0B]">
-        
-        {/* Header */}
-        <div className="p-8 border-b border-structure bg-structure/10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-          <div>
-            <div className="font-mono text-[10px] text-data uppercase tracking-widest mb-1 flex items-center gap-2">
-              Assessment Complete
-              {cheatingFlags && (
-                <span className={`px-2 py-0.5 rounded text-[9px] font-bold ${isHighSuspicion ? 'bg-red-500/10 text-red-500 border border-red-500/20' : isLowSuspicion ? 'bg-amber-500/10 text-amber-500 border border-amber-500/20' : 'bg-verification/10 text-verification border border-verification/20'}`}>
-                  {isHighSuspicion ? 'Integrity Flagged' : isLowSuspicion ? 'Integrity Reviewed' : 'Integrity Clean'}
-                </span>
-              )}
+    <div className="flex-1 min-h-[calc(100vh-80px)] bg-[#F5F5F5] px-4 py-8 flex items-center justify-center">
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3 }}
+        className="w-full max-w-lg bg-white border border-[#E5E7EB] rounded-2xl shadow-sm overflow-hidden"
+      >
+        {/* Compact Header */}
+        <div className="px-6 py-4 border-b border-[#F0F0F0] flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 mb-1">
+              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase border ${statusClass}`}>
+                {passed ? <CheckCircle2 className="w-3 h-3" /> : partial ? <AlertTriangle className="w-3 h-3" /> : <XCircle className="w-3 h-3" />}
+                {statusLabel}
+              </span>
+              <span className="font-mono text-[10px] text-[#737373]">#{id} · {dateStr}</span>
             </div>
-            <h1 className="font-sans tracking-tight text-2xl">{attempt?.test?.title || 'Official AI Evaluation'}</h1>
-          </div>
-          <div className="font-mono text-[10px] text-data text-left md:text-right">
-            <div>ID: {id}</div>
-            <div>TIMESTAMP: {attempt?.completed_at ? new Date(attempt.completed_at).toISOString().split('T')[0] : new Date().toISOString().split('T')[0]}</div>
+            <h1 className="text-base font-bold text-[#171717] truncate">
+              {attempt?.test?.title || 'Assessment Result'}
+            </h1>
           </div>
         </div>
 
-        {/* The Document Body */}
-        <div className="p-8 relative min-h-[400px]">
-          
-          <AnimatePresence>
-            {revealPhase === 'stamped' && score && (
-              <motion.div 
-                initial={{ scale: 3, opacity: 0, rotate: -15 }}
-                animate={{ scale: 1, opacity: 1, rotate: -5 }}
-                transition={{ type: "spring", damping: 12, stiffness: 200 }}
-                className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none mix-blend-multiply ${stampColor}`}
-              >
-                {/* SVG Cryptographic Stamp */}
-                <svg width="300" height="300" viewBox="0 0 300 300" className="opacity-90">
-                  <circle cx="150" cy="150" r="140" fill="none" stroke="currentColor" strokeWidth="8" strokeDasharray="10 10" />
-                  <circle cx="150" cy="150" r="120" fill="none" stroke="currentColor" strokeWidth="4" />
-                  <path id="curve" d="M 50,150 A 100,100 0 1,1 250,150 A 100,100 0 1,1 50,150" fill="transparent" />
-                  <text className="font-mono text-2xl font-bold uppercase tracking-[0.5em]" fill="currentColor">
-                    <textPath href="#curve" startOffset="50%" textAnchor="middle">
-                      {stampText}
-                    </textPath>
-                  </text>
-                  <text x="150" y="160" textAnchor="middle" className="font-sans tracking-tight text-[80px]" fill="currentColor">
-                    {score?.overall_score}
-                  </text>
-                  <text x="150" y="195" textAnchor="middle" className="font-mono text-sm uppercase font-bold tracking-widest" fill="currentColor">
-                    Score
-                  </text>
-                </svg>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          {/* Decoding Effect & Final Data */}
-          <div className="space-y-6 relative z-0">
-            {score ? (
-              <>
-                <div className="grid grid-cols-3 gap-4">
-                  {Object.entries(score?.sub_scores || {}).map(([key, val]) => (
-                    <div key={key} className="border border-structure p-4 rounded-md bg-white/40">
-                      <div className="font-mono text-[10px] text-data uppercase tracking-widest mb-1">{key.replace(/_/g, ' ')}</div>
-                      <div className="font-sans tracking-tight text-2xl font-bold">
-                        {revealPhase === 'stamped' ? Number(val) : <AnimatedCounter target={Number(val)} duration={3} />}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* AI Auditor Feedback & Proctor Audit Warning */}
-                <div className="border border-structure p-6 rounded-md bg-white/60 ">
-                  <div className="font-mono text-[10px] text-data uppercase tracking-widest mb-3 border-b border-structure pb-2 font-bold flex items-center justify-between">
-                    <span>AI Auditor Feedback & Audit Trail</span>
-                    {score?.ai_feedback_text?.includes('PROCTOR') && (
-                      <span className="text-red-600 font-bold bg-red-50 border border-red-200 px-2 py-0.5 rounded text-[9px]">
-                        VIOLATIONS DETECTED
-                      </span>
-                    )}
-                  </div>
-                  
-                  <div className="font-mono text-xs text-[#0A0A0B] leading-relaxed space-y-3">
-                    <p>{score?.ai_feedback_text}</p>
-                  </div>
-                </div>
-
-                {isHighSuspicion && (
-                  <div className="border border-red-500/30 p-4 rounded-md bg-red-500/5">
-                    <div className="font-mono text-xs text-red-600 font-bold uppercase tracking-widest mb-2 flex items-center gap-2">
-                      <span>⚠️</span> Integrity Consideration Factor
-                    </div>
-                    <div className="font-mono text-xs text-red-800/80 leading-relaxed">
-                      Your submission showed signs of compromised integrity (e.g., pasting a full solution, reading from a script, or extensive tab switching). This has been factored into your verified score.
-                    </div>
-                  </div>
-                )}
-              </>
-            ) : (
-              <div className="text-center py-12">
-                <div className="font-mono text-xs text-data uppercase tracking-widest">Loading score data...</div>
+        {/* Body */}
+        <div className="p-6 space-y-5">
+          {/* Clean Horizontal Score Summary (no overlapping stamp) */}
+          <div className="flex items-center gap-5 p-4 rounded-xl bg-[#FAFAFA] border border-[#EBEBEB]">
+            <div className="relative w-20 h-20 shrink-0">
+              <svg className="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r={radius} fill="none" stroke="#E5E7EB" strokeWidth="6" />
+                <circle
+                  cx="40"
+                  cy="40"
+                  r={radius}
+                  fill="none"
+                  stroke={accentColor}
+                  strokeWidth="6"
+                  strokeLinecap="round"
+                  strokeDasharray={circumference}
+                  strokeDashoffset={offset}
+                  className="transition-all duration-700"
+                />
+              </svg>
+              <div className="absolute inset-0 flex flex-col items-center justify-center">
+                <span className="text-xl font-bold text-[#171717] leading-none">{overallScore}</span>
+                <span className="font-mono text-[9px] text-[#737373] mt-0.5">/ 100</span>
               </div>
-            )}
+            </div>
+
+            <div className="min-w-0">
+              <div className="text-sm font-bold text-[#171717]">
+                {passed
+                  ? 'Skill Verified'
+                  : partial
+                  ? 'Almost There — Keep Practicing'
+                  : 'Score Below Passing Threshold'}
+              </div>
+              <p className="text-xs text-[#525252] mt-1 leading-relaxed">
+                {passed
+                  ? 'A verified badge has been issued or upgraded on your profile.'
+                  : 'Score 60 or above to earn a verified skill badge.'}
+              </p>
+            </div>
           </div>
 
+          {/* Compact Labeled Sub-Scores */}
+          {subScores.length > 0 && (
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              {subScores.map(([key, val]) => (
+                <div
+                  key={key}
+                  className="px-3.5 py-2.5 rounded-xl bg-white border border-[#E5E7EB]"
+                >
+                  <div className="font-mono text-[9px] font-semibold uppercase tracking-wider text-[#737373] truncate">
+                    {key.replace(/_/g, ' ')}
+                  </div>
+                  <div className="text-lg font-bold text-[#171717] mt-0.5">
+                    {String(val)}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Clean Feedback Box */}
+          {score?.ai_feedback_text && (
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#EBEBEB]">
+              <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#737373] mb-1.5">
+                Evaluation Feedback
+              </div>
+              <p className="text-xs text-[#404040] leading-relaxed whitespace-pre-line">
+                {score.ai_feedback_text}
+              </p>
+            </div>
+          )}
+
+          {/* Subtle Integrity Warning */}
+          {isHighSuspicion && (
+            <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 flex items-start gap-2.5">
+              <ShieldAlert className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+              <div className="text-[11px] text-rose-900 leading-relaxed">
+                <strong className="font-semibold text-rose-700">Integrity Flag:</strong> Suspicious
+                activity was logged during this session and factored into your score.
+              </div>
+            </div>
+          )}
         </div>
 
-        {/* Footer Actions */}
-        <AnimatePresence>
-          {revealPhase === 'stamped' && (
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1 }}
-              className="p-8 border-t border-structure bg-structure/10 flex justify-end gap-4"
-            >
-              <Link 
-                to="/dashboard"
-                className="px-6 py-3 border border-structure text-[#0A0A0B] font-mono text-xs uppercase tracking-widest hover:bg-structure/30 transition-colors rounded-md"
-              >
-                Return to Dossier
-              </Link>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+        {/* Footer */}
+        <div className="px-6 py-3.5 bg-[#FAFAFA] border-t border-[#F0F0F0] flex items-center justify-end">
+          <Link
+            to="/dashboard"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#171717] hover:bg-[#262626] text-white font-mono text-xs font-semibold uppercase tracking-wider transition-colors"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            Back to Dashboard
+          </Link>
+        </div>
+      </motion.div>
     </div>
   );
 }

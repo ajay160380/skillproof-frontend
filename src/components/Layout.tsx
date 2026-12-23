@@ -13,6 +13,7 @@ export function Layout() {
   const isDashboardRoute = location.pathname.startsWith('/dashboard') || location.pathname.startsWith('/recruiter');
   const isLandingRoute = location.pathname === '/';
   const isAuthRoute = location.pathname === '/login' || location.pathname === '/register';
+  const isTestRoute = location.pathname.startsWith('/test/');
 
   const handleLogout = () => {
     logout();
@@ -20,18 +21,19 @@ export function Layout() {
   };
 
   return (
-    <div className={`min-h-screen flex flex-col font-sans bg-[#0A0A0B] text-white overflow-x-hidden ${isDashboardRoute ? 'h-screen overflow-hidden' : ''}`}>
+    <div className={`min-h-screen flex flex-col font-sans bg-[#F5F5F5] text-[#171717] overflow-x-hidden ${isDashboardRoute ? 'h-screen overflow-hidden' : ''}`}>
       {!isDashboardRoute && <div className="fixed inset-0 hidden pointer-events-none z-0"></div>}
       
       {/* Interactive Bubble Menu Header */}
-      {(!isDashboardRoute && !isLandingRoute && !isAuthRoute) && (
+      {(!isDashboardRoute && !isLandingRoute && !isAuthRoute && !isTestRoute) && (
       <BubbleMenu 
         className="mt-6 mx-6 top-6 z-50 relative"
         position="sticky"
-        menuBg="rgba(15, 23, 42, 0.7)"
+        menuBg="rgba(255, 255, 255, 0.94)"
+        menuContentColor="#171717"
         logo={
           <Link to={isAuthenticated ? (user?.role === 'recruiter' ? '/recruiter' : '/dashboard') : '/'} className="outline-none">
-            <Logo theme="light" />
+            <Logo theme="dark" />
           </Link>
         }
         items={
@@ -101,7 +103,7 @@ export function Layout() {
         <Outlet />
       </main>
 
-      {isAuthenticated && <AIAssistantWidget />}
+      {isAuthenticated && !isTestRoute && <AIAssistantWidget />}
 
       {/* Expanded Structural Footer — only on public pages */}
       {!isAuthenticated && !isLoading && !isAuthRoute && (

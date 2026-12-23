@@ -16,6 +16,8 @@ import {
   Globe,
   MapPin,
   Building2,
+  Moon,
+  Sun,
 } from 'lucide-react';
 
 const GithubIcon = () => (
@@ -85,7 +87,26 @@ export const SettingsPanel: React.FC = () => {
     error?: string;
   }>({ checking: false });
   const [prefs, setPrefs] = useState(loadPrefs);
+  const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('skillproof_theme') === 'dark' || document.documentElement.classList.contains('dark');
+    } catch {
+      return false;
+    }
+  });
   const [copiedUrl, setCopiedUrl] = useState(false);
+
+  const handleToggleDarkMode = () => {
+    const next = !isDarkMode;
+    setIsDarkMode(next);
+    document.documentElement.classList.toggle('dark', next);
+    try {
+      localStorage.setItem('skillproof_theme', next ? 'dark' : 'light');
+    } catch {
+      // ignore storage errors
+    }
+    toast.success(`${next ? 'Dark' : 'Light'} mode enabled`);
+  };
 
   // Sync latest user details from backend on mount
   useEffect(() => {
@@ -551,7 +572,39 @@ export const SettingsPanel: React.FC = () => {
         </div>
       </form>
 
-      {/* 3. Account Preferences */}
+      {/* 3. Appearance & Theme */}
+      <div className={cardClass}>
+        <div className="flex items-center gap-3.5 pb-5 mb-5 border-b border-[#F0F2F5]">
+          <div className={iconBadgeClass}>
+            {isDarkMode ? <Moon size={18} /> : <Sun size={18} />}
+          </div>
+          <div>
+            <h3 className="text-base font-bold text-[#171717]">Appearance</h3>
+            <p className="text-xs text-[#737373]">Switch the entire SkillProof interface between Light and Dark mode.</p>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between gap-4 p-4 border border-[#E5E7EB] bg-[#FAFAFA] hover:bg-[#F5F5F5] rounded-xl transition-colors">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-lg bg-white border border-[#E5E7EB] flex items-center justify-center text-[#171717]">
+              {isDarkMode ? <Moon size={16} /> : <Sun size={16} />}
+            </div>
+            <div>
+              <h4 className="font-semibold text-[#171717] text-[13.5px]">
+                {isDarkMode ? 'Dark Mode' : 'Light Mode'}
+              </h4>
+              <p className="text-[12px] text-[#737373] mt-0.5">
+                {isDarkMode
+                  ? 'Deep charcoal obsidian theme active across all pages.'
+                  : 'Clean minimal Material 3 light theme active across all pages.'}
+              </p>
+            </div>
+          </div>
+          <PremiumToggle checked={isDarkMode} onChange={handleToggleDarkMode} />
+        </div>
+      </div>
+
+      {/* 4. Account Preferences */}
       <div className={cardClass}>
         <div className="flex items-center gap-3.5 pb-5 mb-5 border-b border-[#F0F2F5]">
           <div className={iconBadgeClass}>

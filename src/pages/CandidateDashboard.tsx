@@ -24,6 +24,7 @@ import { MessagesView } from './MessagesView';
 import { SkeletonLoader } from '../components/SkeletonLoader';
 import {
   LogOut,
+  CheckCircle2,
   LayoutDashboard,
   Brain,
   Flame,
@@ -920,17 +921,24 @@ const tabVariants = {
                 </motion.div>
                 
                 {allBadges.length === 0 && (
-                  <div className="max-w-5xl mx-auto px-8 mb-8">
-                    <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-2xl p-6 flex flex-col md:flex-row items-center justify-between gap-6 ">
-                      <div>
-                        <h3 className="text-xl font-bold text-[#171717] mb-1">Resume Analyzed! 🎯</h3>
-                        <p className="font-mono text-xs text-emerald-300/80 uppercase tracking-widest">Take AI-proctored assessments to earn verified badges and start ranking.</p>
+                  <div className="max-w-5xl mx-auto px-8 mb-6">
+                    <div className="bg-white border border-[#E5E7EB] rounded-2xl px-5 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+                      <div className="flex items-center gap-3.5 min-w-0">
+                        <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+                          <CheckCircle2 className="w-5 h-5" />
+                        </div>
+                        <div className="min-w-0">
+                          <h3 className="text-sm font-bold text-[#171717]">Resume Analyzed</h3>
+                          <p className="text-xs text-[#525252] mt-0.5">
+                            Take your first verified assessment to unlock badges and start ranking.
+                          </p>
+                        </div>
                       </div>
-                      <button 
+                      <button
                         onClick={() => setActiveTab('Certificates')}
-                        className="shrink-0 bg-white hover:bg-[#E5E7EB] text-slate-950 font-mono text-xs font-bold uppercase tracking-widest px-6 py-3 rounded-xl transition-transform hover:scale-105 shadow-lg shadow-emerald-500/20"
+                        className="shrink-0 bg-[#171717] hover:bg-[#262626] text-white font-mono text-[11px] font-semibold uppercase tracking-wider px-5 py-2.5 rounded-xl transition-colors"
                       >
-                        Take First Assessment
+                        Start Assessment →
                       </button>
                     </div>
                   </div>
@@ -943,63 +951,143 @@ const tabVariants = {
                     <div className="col-span-1 md:col-span-2 lg:col-span-1"><UpcomingInterviewsWidget invites={invites} /></div>
                   </motion.div>
                   
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
-                    {/* Radar Chart Component */}
-                    <motion.div 
-                      whileHover={{ y: -5 }}
-                      className="bg-white border border-[#E5E7EB] rounded-3xl p-8 transition-all shadow-sm hover:shadow-lg hover:border-[#D4D4D8]"
-                    >
-                      <h3 className="font-sans tracking-tight font-bold text-[#171717] mb-1">Core Competencies</h3>
-                      <p className="font-mono text-[9px] uppercase tracking-widest text-[#737373] mb-6">Radar Analysis</p>
-                      <div className="h-[300px]">
-                        {analytics?.radar && analytics.radar.length > 0 ? (
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+                    {/* Core Competencies Card */}
+                    <div className="bg-white border border-[#E5E7EB] rounded-2xl p-6 shadow-sm">
+                      <div className="flex items-center justify-between mb-4">
+                        <div>
+                          <h3 className="font-sans tracking-tight font-bold text-[#171717] text-base">Core Competencies</h3>
+                          <p className="font-mono text-[10px] uppercase tracking-wider text-[#737373]">Skill Breakdown</p>
+                        </div>
+                        <span className="font-mono text-[10px] text-[#737373] bg-[#F5F5F5] border border-[#E5E7EB] px-2.5 py-1 rounded-full">
+                          {analytics?.radar?.length || 0} skills
+                        </span>
+                      </div>
+                      <div className="h-[260px]">
+                        {analytics?.radar && analytics.radar.length >= 3 ? (
                           <ResponsiveContainer width="100%" height="100%">
-                            <RadarChart data={analytics.radar} margin={{ top: 20, right: 30, bottom: 20, left: 30 }}>
-                              <PolarGrid stroke="rgba(255,255,255,0.1)" />
-                              <PolarAngleAxis dataKey="category" tick={{ fill: 'rgba(255,255,255,0.6)', fontSize: 10, fontFamily: 'monospace' }} />
-                              <PolarRadiusAxis tick={{ fill: 'rgba(255,255,255,0.3)', fontSize: 9 }} axisLine={false} />
-                              <Radar name="Score" dataKey="score" stroke="#10b981" fill="#10b981" fillOpacity={0.3} />
-                              <RechartsTooltip 
-                                contentStyle={{ backgroundColor: '#0f172a', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px', color: '#fff' }}
-                                itemStyle={{ color: '#10b981', fontWeight: 'bold' }}
+                            <RadarChart data={analytics.radar} margin={{ top: 16, right: 24, bottom: 16, left: 24 }}>
+                              <PolarGrid stroke="#E5E7EB" />
+                              <PolarAngleAxis
+                                dataKey="subject"
+                                tick={{ fill: '#525252', fontSize: 11, fontFamily: 'monospace' }}
+                              />
+                              <PolarRadiusAxis
+                                domain={[0, 100]}
+                                tick={{ fill: '#9CA3AF', fontSize: 9 }}
+                                axisLine={false}
+                              />
+                              <Radar name="Score" dataKey="score" stroke="#16a34a" strokeWidth={2} fill="#16a34a" fillOpacity={0.18} />
+                              <RechartsTooltip
+                                contentStyle={{
+                                  backgroundColor: '#FFFFFF',
+                                  border: '1px solid #E5E7EB',
+                                  borderRadius: '10px',
+                                  color: '#171717',
+                                  fontSize: '12px',
+                                  boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
+                                }}
+                                itemStyle={{ color: '#16a34a', fontWeight: 'bold' }}
                               />
                             </RadarChart>
                           </ResponsiveContainer>
+                        ) : analytics?.radar && analytics.radar.length > 0 ? (
+                          <div className="h-full flex flex-col justify-center space-y-4">
+                            {analytics.radar.map((item: any, idx: number) => {
+                              const label = item.subject || item.category || `Skill ${idx + 1}`;
+                              const val = Number(item.score ?? 0);
+                              return (
+                                <div key={idx} className="space-y-1.5">
+                                  <div className="flex items-center justify-between text-xs">
+                                    <span className="font-semibold text-[#171717]">{label}</span>
+                                    <span className="font-mono font-bold text-emerald-700">{val} / 100</span>
+                                  </div>
+                                  <div className="h-2.5 w-full rounded-full bg-[#F3F4F6] overflow-hidden">
+                                    <div
+                                      className="h-full rounded-full transition-all duration-700"
+                                      style={{
+                                        width: `${Math.max(val, 3)}%`,
+                                        backgroundColor: val >= 60 ? '#16a34a' : val >= 30 ? '#d97706' : '#e11d48',
+                                      }}
+                                    />
+                                  </div>
+                                </div>
+                              );
+                            })}
+                            <p className="font-mono text-[10px] text-[#737373] pt-2">
+                              Complete {Math.max(0, 3 - analytics.radar.length)} more skill test(s) to unlock the full radar chart.
+                            </p>
+                          </div>
                         ) : (
-                          <div className="h-full flex items-center justify-center">
-                            <p className="font-mono text-xs text-[#737373] uppercase tracking-widest">Complete tests to unlock radar</p>
+                          <div className="h-full flex flex-col items-center justify-center text-center border border-dashed border-[#E5E7EB] rounded-xl bg-[#FAFAFA] p-6">
+                            <p className="text-sm font-semibold text-[#171717]">No verified skills yet</p>
+                            <p className="text-xs text-[#737373] mt-1">Complete an assessment to visualize your competencies.</p>
                           </div>
                         )}
                       </div>
-                    </motion.div>
+                    </div>
 
-                    <motion.div 
-                      whileHover={{ y: -5 }}
-                      className="bg-white border border-[#E5E7EB] rounded-3xl p-8 transition-all shadow-sm hover:shadow-lg hover:border-[#D4D4D8] flex flex-col"
-                    >
-                      <h3 className="font-sans tracking-tight font-bold text-[#171717] mb-1">Performance Trend</h3>
-                      <p className="font-mono text-[9px] uppercase tracking-widest text-[#737373] mb-6">Last 5 Assessments</p>
-                      <div className="flex-1 min-h-[300px]">
+                    {/* Performance Trend Card */}
+                    <div className="bg-white border border-[#E5E7EB] rounded-2xl p-6 shadow-sm flex flex-col">
+                      <div className="flex items-center justify-between mb-4">
+                        <div>
+                          <h3 className="font-sans tracking-tight font-bold text-[#171717] text-base">Performance Trend</h3>
+                          <p className="font-mono text-[10px] uppercase tracking-wider text-[#737373]">Score History</p>
+                        </div>
+                        <span className="font-mono text-[10px] text-[#737373] bg-[#F5F5F5] border border-[#E5E7EB] px-2.5 py-1 rounded-full">
+                          {analytics?.total_tests || 0} completed
+                        </span>
+                      </div>
+                      <div className="h-[260px]">
                         {analytics?.trends && analytics.trends.length > 0 ? (
                           <ResponsiveContainer width="100%" height="100%">
-                            <LineChart data={analytics.trends}>
-                              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />
-                              <XAxis dataKey="date" stroke="rgba(255,255,255,0.3)" fontSize={10} fontFamily="monospace" tickLine={false} axisLine={false} />
-                              <YAxis stroke="rgba(255,255,255,0.3)" fontSize={10} fontFamily="monospace" tickLine={false} axisLine={false} domain={[0, 100]} />
-                              <RechartsTooltip 
-                                contentStyle={{ backgroundColor: '#0f172a', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px', color: '#fff' }}
-                                itemStyle={{ color: '#10b981', fontWeight: 'bold' }}
+                            <LineChart data={analytics.trends} margin={{ top: 12, right: 16, bottom: 8, left: -12 }}>
+                              <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" vertical={false} />
+                              <XAxis
+                                dataKey="date"
+                                stroke="#737373"
+                                fontSize={10}
+                                fontFamily="monospace"
+                                tickLine={false}
+                                axisLine={{ stroke: '#E5E7EB' }}
                               />
-                              <Line type="monotone" dataKey="score" stroke="#10b981" strokeWidth={3} dot={{ r: 4, fill: '#10b981', strokeWidth: 0 }} activeDot={{ r: 6, fill: '#0f172a', stroke: '#10b981', strokeWidth: 2 }} />
+                              <YAxis
+                                stroke="#737373"
+                                fontSize={10}
+                                fontFamily="monospace"
+                                tickLine={false}
+                                axisLine={false}
+                                domain={[0, 100]}
+                              />
+                              <RechartsTooltip
+                                contentStyle={{
+                                  backgroundColor: '#FFFFFF',
+                                  border: '1px solid #E5E7EB',
+                                  borderRadius: '10px',
+                                  color: '#171717',
+                                  fontSize: '12px',
+                                  boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
+                                }}
+                                itemStyle={{ color: '#16a34a', fontWeight: 'bold' }}
+                              />
+                              <Line
+                                type="monotone"
+                                dataKey="score"
+                                stroke="#16a34a"
+                                strokeWidth={2.5}
+                                dot={{ r: 5, fill: '#16a34a', stroke: '#FFFFFF', strokeWidth: 2 }}
+                                activeDot={{ r: 7, fill: '#16a34a', stroke: '#DCFCE7', strokeWidth: 4 }}
+                              />
                             </LineChart>
                           </ResponsiveContainer>
                         ) : (
-                          <div className="h-full flex items-center justify-center">
-                            <p className="font-mono text-xs text-[#737373] uppercase tracking-widest">Not enough data points</p>
+                          <div className="h-full flex flex-col items-center justify-center text-center border border-dashed border-[#E5E7EB] rounded-xl bg-[#FAFAFA] p-6">
+                            <p className="text-sm font-semibold text-[#171717]">No trend data yet</p>
+                            <p className="text-xs text-[#737373] mt-1">Your score progression appears here after completed tests.</p>
                           </div>
                         )}
                       </div>
-                    </motion.div>
+                    </div>
                   </div>
                 </div>
               </>
@@ -1796,42 +1884,40 @@ const tabVariants = {
                               e.preventDefault();
                               handleStartTest(st.id);
                             }}
-                            className="text-left flex items-center justify-between p-5 bg-white hover:bg-[#F0F2F5] rounded-2xl border border-[#E5E7EB] hover:border-emerald-500/40 transition-all duration-300 group cursor-pointer shadow-sm hover:shadow-lg hover:scale-[1.01]"
+                            className="text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 bg-[#FAFAFA] hover:bg-white rounded-2xl border border-[#E5E7EB] hover:border-[#171717] transition-all duration-200 group cursor-pointer shadow-xs hover:shadow-md overflow-hidden"
                           >
-                            <div className="flex items-center gap-4">
-                              <span className="text-3xl bg-[#F0F2F5] p-3 rounded-2xl border border-[#D4D4D8] group-hover:scale-110 transition-transform">
-                                {CATEGORY_ICONS[st.test_type] || '🧠'}
-                              </span>
-                              <div>
-                                <div className="font-mono text-[9px] uppercase tracking-widest text-emerald-400 font-bold mb-1 flex items-center gap-2">
-                                  <span>{st.category} • {st.difficulty || 'Intermediate'}</span>
+                            <div className="flex items-start gap-3.5 min-w-0 flex-1">
+                              <div className="w-11 h-11 rounded-xl bg-gradient-to-tr from-[#171717] to-[#404040] text-white flex items-center justify-center shrink-0 shadow-sm">
+                                <Brain size={19} strokeWidth={2} />
+                              </div>
+                              <div className="min-w-0 flex-1">
+                                <div className="text-[11px] uppercase tracking-wider text-[#43A047] font-semibold mb-0.5 flex flex-wrap items-center gap-2">
+                                  <span>{st.category} · {st.difficulty || 'Medium'}</span>
                                   {st.is_completed && (
-                                    <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold text-[9px]">
-                                      ✓ Verified ({st.user_score}%)
+                                    <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-[#43A047] border border-emerald-200 font-semibold text-[10px]">
+                                      Verified ({st.user_score}%)
                                     </span>
                                   )}
                                 </div>
-                                <h4 className="font-sans tracking-tight font-bold text-[#171717] text-base group-hover:text-emerald-300 transition-colors">
+                                <h4 className="font-semibold text-[#171717] text-[15px] leading-snug">
                                   {st.title}
                                 </h4>
-                                <div className="font-mono text-[10px] text-[#737373] mt-1.5 flex flex-wrap items-center gap-2">
-                                  <span>⏱ {st.duration_minutes} Mins</span>
-                                  <span>•</span>
+                                <div className="text-[12px] text-[#737373] mt-1 flex flex-wrap items-center gap-2">
+                                  <span>{st.duration_minutes} mins</span>
+                                  <span>·</span>
                                   {st.unlocked_jobs_count && st.unlocked_jobs_count > 0 ? (
-                                    <span className="text-amber-400 font-bold">
-                                      🎯 Unlocks {st.unlocked_jobs_count} Role{st.unlocked_jobs_count > 1 ? 's' : ''} in Jobs Tab
+                                    <span className="text-[#43A047] font-medium">
+                                      Unlocks {st.unlocked_jobs_count} role{st.unlocked_jobs_count > 1 ? 's' : ''}
                                     </span>
                                   ) : (
-                                    <span className="text-emerald-400/80">Proctored Proof</span>
+                                    <span>Official Assessment</span>
                                   )}
                                 </div>
                               </div>
                             </div>
-                            <div className="flex items-center pl-4">
-                              <span className="px-4 py-2 rounded-xl bg-[#F0F2F5] group-hover:bg-emerald-500 group-hover:text-[#171717] text-white font-mono text-[11px] font-bold uppercase tracking-wider transition-all duration-300 shadow-sm flex items-center gap-1.5 shrink-0">
-                                {st.is_completed ? 'Retake' : 'Take Test'} <span>&rarr;</span>
-                              </span>
-                            </div>
+                            <span className="px-4 py-2 rounded-xl bg-[#171717] group-hover:bg-[#262626] text-white text-[12px] font-semibold transition-colors shadow-xs flex items-center justify-center gap-1.5 shrink-0 self-start sm:self-center">
+                              {st.is_completed ? 'Retake' : 'Take Test'} <span>&rarr;</span>
+                            </span>
                           </div>
                         ))}
                       </div>

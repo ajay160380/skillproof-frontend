@@ -5,6 +5,18 @@ import { MotionConfig } from 'framer-motion'
 import './index.css'
 import App from './App.tsx'
 
+// Apply saved theme immediately to avoid flash
+try {
+  const savedTheme = localStorage.getItem('skillproof_theme');
+  if (savedTheme === 'dark') {
+    document.documentElement.classList.add('dark');
+  } else {
+    document.documentElement.classList.remove('dark');
+  }
+} catch {
+  // ignore storage errors
+}
+
 // Pre-warm backend immediately to minimize cold start latency
 try {
   const base = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';

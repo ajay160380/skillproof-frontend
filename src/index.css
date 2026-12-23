@@ -231,3 +231,43 @@ code, pre, .font-mono {
   animation: biometric-scan 2.8s ease-in-out infinite;
 }
 
+/* Global Dark Mode Theme (toggled via html.dark in Settings) */
+html.dark {
+  color-scheme: dark;
+  --color-ink: #0A0A0B;
+  --color-platinum: #141415;
+  --color-structure: #2A2A2D;
+  --color-vellum: #FFFFFF;
+  --color-data: #A1A1AA;
+  --color-brand-primary: #FFFFFF;
+  --color-brand-secondary: #D4D4D8;
+  --color-brand-tertiary: #A1A1AA;
+}
+
+html.dark body {
+  background-color: #0A0A0B;
+  color: #F4F4F5;
+}
+
+html.dark .bg-\[\#F5F5F5\] { background-color: #0A0A0B !important; }
+html.dark .bg-\[\#FAFAFA\] { background-color: #18181B !important; }
+html.dark .bg-\[\#F0F2F5\] { background-color: #1E1E21 !important; }
+html.dark .bg-white { background-color: #141415 !important; }
+html.dark .border-\[\#E5E7EB\] { border-color: #2A2A2D !important; }
+html.dark .border-\[\#F0F2F5\] { border-color: #232326 !important; }
+html.dark .border-\[\#D4D4D8\] { border-color: #3F3F46 !important; }
+html.dark .text-\[\#171717\] { color: #F4F4F5 !important; }
+html.dark .text-\[\#262626\] { color: #E4E4E7 !important; }
+html.dark .text-\[\#404040\] { color: #D4D4D8 !important; }
+html.dark .text-\[\#525252\] { color: #A1A1AA !important; }
+html.dark .text-\[\#737373\] { color: #A1A1AA !important; }
+html.dark .hover\:bg-\[\#F5F5F5\]:hover { background-color: #1E1E21 !important; }
+html.dark .hover\:bg-\[\#F0F2F5\]:hover { background-color: #27272A !important; }
+html.dark .hover\:bg-\[\#FAFAFA\]:hover { background-color: #1E1E21 !important; }
+html.dark .hover\:text-\[\#171717\]:hover { color: #FFFFFF !important; }
+html.dark .bg-emerald-50 { background-color: rgba(16, 185, 129, 0.14) !important; }
+html.dark .bg-\[\#F0F7F4\] { background-color: rgba(16, 185, 129, 0.10) !important; }
+html.dark .border-\[\#D1E7DD\] { border-color: rgba(16, 185, 129, 0.28) !important; }
+html.dark ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); }
+html.dark ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.3); }
+

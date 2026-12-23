@@ -191,18 +191,18 @@ export function CommunicationTest({ onSubmit }: CommunicationTestProps) {
       {/* AI Proctor Active Ribbon */}
       <div className="mb-6 px-4 py-2 bg-emerald-500/10 border border-emerald-500/30 rounded-full flex items-center gap-3 shadow-sm">
         <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-        <span className="font-mono text-xs uppercase font-bold text-emerald-400 tracking-wider">
+        <span className="font-mono text-xs uppercase font-bold text-emerald-700 tracking-wider">
           AI Proctor Active • Real-Time Face Anchor & Cadence Monitored
         </span>
       </div>
 
-      <h2 className="font-sans tracking-tight text-3xl md:text-4xl font-bold text-white mb-3">Introduce Yourself</h2>
-      <p className="font-mono text-xs text-[#A0A0A3] max-w-lg mb-8 leading-relaxed">
+      <h2 className="font-sans tracking-tight text-3xl md:text-4xl font-bold text-[#171717] mb-3">Introduce Yourself</h2>
+      <p className="font-mono text-xs text-[#737373] max-w-lg mb-8 leading-relaxed">
         Provide a 1-minute oral response covering your background, your tech stack, and a complex technical problem you solved recently.
       </p>
 
       {/* Live Video Proctoring Viewport with High-Tech Face Tracking HUD */}
-      <div className="relative w-full max-w-lg aspect-video bg-[#0A0A0B] rounded-3xl overflow-hidden border-2 border-emerald-500/50 shadow-[0_0_50px_rgba(16,185,129,0.18)] mb-8 flex items-center justify-center group">
+      <div className="relative w-full max-w-lg aspect-video bg-[#F5F5F5] rounded-3xl overflow-hidden border-2 border-emerald-500/50 shadow-[0_0_50px_rgba(16,185,129,0.18)] mb-8 flex items-center justify-center group">
         <video 
           ref={videoRef} 
           autoPlay 
@@ -232,10 +232,10 @@ export function CommunicationTest({ onSubmit }: CommunicationTestProps) {
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <div className="relative w-48 h-56 rounded-2xl border-2 border-dashed border-emerald-400/80 flex flex-col justify-between p-2.5 shadow-[0_0_25px_rgba(16,185,129,0.25)] transition-all duration-300">
             {/* Corner Ticks on Face Box */}
-            <span className="absolute -top-1.5 -left-1.5 text-emerald-400 text-sm font-mono leading-none">⌜</span>
-            <span className="absolute -top-1.5 -right-1.5 text-emerald-400 text-sm font-mono leading-none">⌝</span>
-            <span className="absolute -bottom-1.5 -left-1.5 text-emerald-400 text-sm font-mono leading-none">⌞</span>
-            <span className="absolute -bottom-1.5 -right-1.5 text-emerald-400 text-sm font-mono leading-none">⌟</span>
+            <span className="absolute -top-1.5 -left-1.5 text-emerald-700 text-sm font-mono leading-none">⌜</span>
+            <span className="absolute -top-1.5 -right-1.5 text-emerald-700 text-sm font-mono leading-none">⌝</span>
+            <span className="absolute -bottom-1.5 -left-1.5 text-emerald-700 text-sm font-mono leading-none">⌞</span>
+            <span className="absolute -bottom-1.5 -right-1.5 text-emerald-700 text-sm font-mono leading-none">⌟</span>
             
             {/* Top Status Tag on Face Box */}
             <div className="mx-auto bg-black/80 backdrop-blur-md px-3 py-1 rounded-full border border-emerald-500/60 flex items-center gap-1.5 shadow-md">
@@ -264,13 +264,13 @@ export function CommunicationTest({ onSubmit }: CommunicationTestProps) {
 
         {/* Top Overlay HUD Bar */}
         <div className="absolute top-3 left-4 right-4 flex justify-between items-center pointer-events-none">
-          <div className="flex items-center gap-2 bg-black/75 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10 font-mono text-[10px] text-emerald-400 font-bold uppercase tracking-wider shadow-md">
+          <div className="flex items-center gap-2 bg-black/75 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10 font-mono text-[10px] text-emerald-700 font-bold uppercase tracking-wider shadow-md">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <span>AI PROCTOR • {fps} FPS</span>
           </div>
 
           {/* Real-time Audio EQ Visualizer */}
-          <div className="flex items-center gap-2 bg-black/75 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10 font-mono text-[9px] text-[#A0A0A3] uppercase tracking-wider shadow-md">
+          <div className="flex items-center gap-2 bg-black/75 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10 font-mono text-[9px] text-[#737373] uppercase tracking-wider shadow-md">
             <span>MIC:</span>
             <div className="flex items-end gap-0.5 h-3.5">
               {[0.4, 0.7, 1.0, 0.8, 0.5].map((scale, i) => {
@@ -284,7 +284,7 @@ export function CommunicationTest({ onSubmit }: CommunicationTestProps) {
                 );
               })}
             </div>
-            <span className={audioLevel > 15 ? 'text-emerald-400 font-bold' : 'text-[#71717A]'}>
+            <span className={audioLevel > 15 ? 'text-emerald-700 font-bold' : 'text-[#71717A]'}>
               {audioLevel > 15 ? 'ACTIVE' : 'READY'}
             </span>
           </div>
@@ -302,9 +302,9 @@ export function CommunicationTest({ onSubmit }: CommunicationTestProps) {
 
         {prepCountdown !== null && (
           <div className="absolute inset-0 bg-black/85 backdrop-blur-sm flex flex-col items-center justify-center text-white z-20">
-            <span className="font-mono text-xs text-amber-400 uppercase tracking-widest mb-2 font-bold">RAPID PREPARATION TIMER</span>
-            <span className="font-sans tracking-tight text-7xl font-extrabold text-emerald-400 animate-pulse">{prepCountdown}s</span>
-            <span className="font-mono text-[10px] text-[#A0A0A3] uppercase tracking-wider mt-3">Recording starts automatically</span>
+            <span className="font-mono text-xs text-amber-700 uppercase tracking-widest mb-2 font-bold">RAPID PREPARATION TIMER</span>
+            <span className="font-sans tracking-tight text-7xl font-extrabold text-emerald-700 animate-pulse">{prepCountdown}s</span>
+            <span className="font-mono text-[10px] text-[#737373] uppercase tracking-wider mt-3">Recording starts automatically</span>
           </div>
         )}
       </div>
@@ -319,7 +319,7 @@ export function CommunicationTest({ onSubmit }: CommunicationTestProps) {
             </span>
           </div>
         ) : audioBlob ? (
-          <div className="font-mono text-emerald-400 text-xs uppercase tracking-widest border border-emerald-500/40 px-6 py-2.5 rounded-full bg-emerald-500/10 font-bold shadow-md">
+          <div className="font-mono text-emerald-700 text-xs uppercase tracking-widest border border-emerald-500/40 px-6 py-2.5 rounded-full bg-emerald-500/10 font-bold shadow-md">
             ✓ Audio & Biometric Proctoring Captured
           </div>
         ) : null}
@@ -350,7 +350,7 @@ export function CommunicationTest({ onSubmit }: CommunicationTestProps) {
           <>
             <button 
               onClick={() => setAudioBlob(null)}
-              className="border border-[#3A3A3D] text-[#D4D4D8] hover:text-white px-8 py-4 font-mono text-xs uppercase tracking-widest hover:bg-[#1E1E21] transition-all rounded-xl font-bold cursor-pointer"
+              className="border border-[#D4D4D8] text-[#404040] hover:text-[#171717] px-8 py-4 font-mono text-xs uppercase tracking-widest hover:bg-[#F0F2F5] transition-all rounded-xl font-bold cursor-pointer"
             >
               Re-Record
             </button>

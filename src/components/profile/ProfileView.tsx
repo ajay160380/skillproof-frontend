@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { useAuthStore } from '../../store/authStore';
 import { ShareMenu } from './ShareMenu';
+import { LinkedInSections } from './LinkedInSections';
 
 const GithubIcon = ({ size = 24, className = "" }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
@@ -252,11 +253,20 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
     switch (activeTab) {
       case 'activity':
         return (
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-6">
-            <div className="max-w-2xl mx-auto mt-8">
-              <h2 className="font-sans tracking-tight text-2xl font-bold text-[#171717] mb-6">Recent Activity</h2>
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-4 space-y-5">
+            <div className="bg-white border border-[#E5E7EB] rounded-2xl p-6 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.05)]">
+              <h2 className="text-[17px] font-bold text-[#171717] tracking-tight mb-4">Activity & Posts</h2>
               <FeedWidget authorId={profile.id} hidePostInput={!isOwnProfile} />
             </div>
+            <LinkedInSections
+              userId={profile.id}
+              isOwnProfile={isOwnProfile}
+              bio={profile.bio}
+              onEditAbout={() => {
+                setEditData(profile);
+                setIsEditing(true);
+              }}
+            />
           </motion.div>
         );
       case 'skills':
@@ -440,47 +450,63 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         );
       case 'about':
         return (
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-6 bg-white border border-[#E5E7EB] rounded-3xl p-8 shadow-sm">
-            <h3 className="font-sans tracking-tight text-xl font-bold text-[#171717] mb-6 flex items-center gap-2">
-              <Users size={20} className="text-[#737373]" /> About Me
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-4 bg-white border border-[#E5E7EB] rounded-2xl p-6 shadow-sm">
+            <h3 className="text-[18px] font-bold text-[#171717] mb-4 flex items-center gap-2">
+              <Users size={18} className="text-[#737373]" /> About
             </h3>
-            <p className="font-sans tracking-tight text-white/90 whitespace-pre-wrap leading-relaxed text-lg">
-              {profile.bio || 'No bio provided.'}
+            <p className="text-[14.5px] text-[#404040] whitespace-pre-wrap leading-relaxed">
+              {profile.bio || 'No bio provided yet.'}
             </p>
           </motion.div>
         );
       case 'followers':
         return (
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {followers.length === 0 && <p className="font-mono text-xs uppercase tracking-widest text-[#737373] p-4 col-span-full text-center">No followers yet.</p>}
-            {followers.map(f => (
-              <div key={f.id} className="bg-white p-4 rounded-3xl border border-[#E5E7EB] flex items-center gap-4 shadow-sm hover:shadow-md transition-shadow hover:border-brand-primary/50">
-                <div className="w-12 h-12 rounded-full bg-[#F0F2F5] border border-[#D4D4D8] flex items-center justify-center font-sans tracking-tight font-bold text-[#171717] text-lg shadow-inner">
-                  {(f.follower_detail?.full_name || 'U')[0].toUpperCase()}
-                </div>
-                <div>
-                  <div className="font-sans tracking-tight font-bold text-[#171717]">{f.follower_detail?.full_name}</div>
-                  <div className="font-mono text-[9px] uppercase tracking-widest text-[#737373]">{f.follower_detail?.company_name || 'Candidate'}</div>
-                </div>
-              </div>
-            ))}
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {followers.length === 0 && <p className="text-xs uppercase tracking-widest text-[#737373] p-6 col-span-full text-center bg-white border border-dashed border-[#D4D4D8] rounded-2xl">No followers yet.</p>}
+            {followers.map(f => {
+              const targetUsername = f.follower_detail?.username;
+              return (
+                <button
+                  type="button"
+                  key={f.id}
+                  onClick={() => targetUsername && navigate(`/profile/${targetUsername}`)}
+                  className="text-left bg-white p-4 rounded-2xl border border-[#E5E7EB] flex items-center gap-3.5 shadow-xs hover:shadow-md hover:border-[#171717] transition-all cursor-pointer group"
+                >
+                  <div className="w-11 h-11 rounded-full bg-gradient-to-tr from-[#171717] to-[#404040] text-white flex items-center justify-center font-bold text-base shrink-0">
+                    {(f.follower_detail?.full_name || targetUsername || 'U')[0].toUpperCase()}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="font-semibold text-[14px] text-[#171717] truncate group-hover:underline">{f.follower_detail?.full_name || targetUsername}</div>
+                    <div className="text-[11px] uppercase tracking-wider text-[#737373] truncate">{f.follower_detail?.company_name || f.follower_detail?.role || 'Candidate'}</div>
+                  </div>
+                </button>
+              );
+            })}
           </motion.div>
         );
       case 'following':
         return (
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {following.length === 0 && <p className="font-mono text-xs uppercase tracking-widest text-[#737373] p-4 col-span-full text-center">Not following anyone yet.</p>}
-            {following.map(f => (
-              <div key={f.id} className="bg-white p-4 rounded-3xl border border-[#E5E7EB] flex items-center gap-4 shadow-sm hover:shadow-md transition-shadow hover:border-brand-primary/50">
-                <div className="w-12 h-12 rounded-full bg-[#F0F2F5] border border-[#D4D4D8] flex items-center justify-center font-sans tracking-tight font-bold text-[#171717] text-lg shadow-inner">
-                  {(f.following_detail?.full_name || 'U')[0].toUpperCase()}
-                </div>
-                <div>
-                  <div className="font-sans tracking-tight font-bold text-[#171717]">{f.following_detail?.full_name}</div>
-                  <div className="font-mono text-[9px] uppercase tracking-widest text-[#737373]">{f.following_detail?.company_name || 'Candidate'}</div>
-                </div>
-              </div>
-            ))}
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {following.length === 0 && <p className="text-xs uppercase tracking-widest text-[#737373] p-6 col-span-full text-center bg-white border border-dashed border-[#D4D4D8] rounded-2xl">Not following anyone yet.</p>}
+            {following.map(f => {
+              const targetUsername = f.following_detail?.username;
+              return (
+                <button
+                  type="button"
+                  key={f.id}
+                  onClick={() => targetUsername && navigate(`/profile/${targetUsername}`)}
+                  className="text-left bg-white p-4 rounded-2xl border border-[#E5E7EB] flex items-center gap-3.5 shadow-xs hover:shadow-md hover:border-[#171717] transition-all cursor-pointer group"
+                >
+                  <div className="w-11 h-11 rounded-full bg-gradient-to-tr from-[#171717] to-[#404040] text-white flex items-center justify-center font-bold text-base shrink-0">
+                    {(f.following_detail?.full_name || targetUsername || 'U')[0].toUpperCase()}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="font-semibold text-[14px] text-[#171717] truncate group-hover:underline">{f.following_detail?.full_name || targetUsername}</div>
+                    <div className="text-[11px] uppercase tracking-wider text-[#737373] truncate">{f.following_detail?.company_name || f.following_detail?.role || 'Candidate'}</div>
+                  </div>
+                </button>
+              );
+            })}
           </motion.div>
         );
     }
@@ -494,10 +520,10 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* MAIN COLUMN (8 cols) */}
         <div className="lg:col-span-8 space-y-5">
-          {/* LinkedIn-Style Hero Card */}
-          <div className="bg-white border border-[#E5E7EB] rounded-2xl overflow-hidden shadow-[0_2px_8px_-2px_rgba(0,0,0,0.05)]">
+          {/* LinkedIn-Style Hero Card (overflow-visible so Share dropdown never clips) */}
+          <div className="bg-white border border-[#E5E7EB] rounded-2xl shadow-[0_2px_8px_-2px_rgba(0,0,0,0.05)] relative z-20">
             {/* Cover Banner */}
-            <div className="h-44 md:h-48 w-full relative overflow-hidden group bg-gradient-to-r from-[#171717] via-[#262626] to-[#3f3f46]">
+            <div className="h-44 md:h-48 w-full rounded-t-2xl relative overflow-hidden group bg-gradient-to-r from-[#171717] via-[#262626] to-[#3f3f46]">
               {(profile.cover_image || coverFile) && (
                 <img
                   src={coverFile ? URL.createObjectURL(coverFile) : (profile.cover_image?.startsWith('http') ? profile.cover_image : `http://localhost:8000${profile.cover_image}`)}

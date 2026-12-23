@@ -43,13 +43,13 @@ export const ShareMenu: React.FC<ShareMenuProps> = ({ profileUrl, profileName })
   };
 
   return (
-    <div className="relative">
+    <div className="relative z-30">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="bg-white/80 text-[#0A0A0B] font-mono text-xs font-bold uppercase tracking-widest px-4 py-3.5 rounded-xl hover:bg-white transition-all shadow-md hover:shadow-lg border border-structure/30 flex items-center justify-center gap-2"
+        className="w-9 h-9 bg-white hover:bg-[#F5F5F5] text-[#171717] rounded-full transition-colors border border-[#E5E7EB] shadow-xs flex items-center justify-center cursor-pointer"
         title="Share Profile"
       >
-        <Share2 size={16} />
+        <Share2 size={15} />
       </button>
 
       <AnimatePresence>
@@ -63,10 +63,10 @@ export const ShareMenu: React.FC<ShareMenuProps> = ({ profileUrl, profileName })
               onClick={() => setIsOpen(false)}
             />
             <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 10 }}
+              initial={{ opacity: 0, scale: 0.96, y: 6 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              className="absolute right-0 top-full mt-2 w-56 bg-white rounded-xl shadow-xl border border-structure/20 overflow-hidden z-50"
+              exit={{ opacity: 0, scale: 0.96, y: 6 }}
+              className="absolute left-0 sm:left-auto sm:right-0 top-full mt-2 w-52 bg-white rounded-xl shadow-2xl border border-[#E5E7EB] overflow-hidden z-50"
             >
               <div className="p-2 flex flex-col gap-1">
                 <button
