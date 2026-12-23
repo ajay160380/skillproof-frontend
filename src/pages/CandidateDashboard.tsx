@@ -21,7 +21,23 @@ import { ErrorBoundary } from '../components/ErrorBoundary';
 import { PremiumToggle } from '../components/PremiumToggle';
 import { MessagesView } from './MessagesView';
 import { SkeletonLoader } from '../components/SkeletonLoader';
-import { LogOut } from 'lucide-react';
+import {
+  LogOut,
+  LayoutDashboard,
+  Brain,
+  Flame,
+  Newspaper,
+  Compass,
+  MessageSquare,
+  Briefcase,
+  Calendar,
+  Award,
+  FileText,
+  Shield,
+  User as UserIcon,
+  Settings as SettingsIcon,
+  Mail,
+} from 'lucide-react';
 import { getCachedCandidateData, setCachedCandidateData } from '../utils/dashboardCache';
 import { PracticeAssignmentModal } from '../components/PracticeAssignmentModal';
 
@@ -558,49 +574,44 @@ const tabVariants = {
     {
       category: 'OVERVIEW',
       items: [
-        { id: 'Dashboard', icon: '📊', label: 'Dashboard' },
-        { id: 'Skill Insights', icon: '🧠', label: 'Skill Insights' },
-        { id: 'Activity', icon: '🔥', label: 'Activity' },
+        { id: 'Dashboard', icon: LayoutDashboard, label: 'Dashboard' },
+        { id: 'Skill Insights', icon: Brain, label: 'Skill Insights' },
+        { id: 'Activity', icon: Flame, label: 'Activity' },
       ]
     },
     {
       category: 'NETWORK',
       items: [
-        { id: 'Feed', icon: '📰', label: 'Feed' },
-        { id: 'Explore Network', icon: '🔍', label: 'Explore Network' },
-        { id: 'Messages', icon: '💬', label: 'Messages', badge: totalUnreadMessages },
+        { id: 'Feed', icon: Newspaper, label: 'Feed' },
+        { id: 'Explore Network', icon: Compass, label: 'Explore Network' },
+        { id: 'Messages', icon: MessageSquare, label: 'Messages', badge: totalUnreadMessages },
       ]
     },
     {
       category: 'CAREER',
       items: [
-        { id: 'Jobs', icon: '💼', label: 'Jobs' },
-        { id: 'Interviews', icon: '🗓️', label: 'Interviews' },
+        { id: 'Jobs', icon: Briefcase, label: 'Jobs' },
+        { id: 'Interviews', icon: Calendar, label: 'Interviews' },
       ]
     },
     {
       category: 'CREDENTIALS',
       items: [
-        { id: 'Certificates', icon: '🏅', label: 'Assessments & Badges' },
-        { id: 'Resume', icon: '📄', label: 'Resume' },
+        { id: 'Certificates', icon: Award, label: 'Assessments & Badges' },
+        { id: 'Resume', icon: FileText, label: 'Resume' },
       ]
     },
     ...(Boolean(user && (['admin', 'superadmin', 'manager', 'auditor'].includes(user.role) || (user as any).is_staff || (user as any).is_superuser)) ? [{
       category: 'ADMINISTRATION',
       items: [
-        { id: 'AdminSuite', icon: '⚡', label: 'Operations & Admin Suite', path: '/admin' },
+        { id: 'AdminSuite', icon: Shield, label: 'Operations & Admin Suite', path: '/admin' },
       ]
     }] : []),
     {
-      category: 'PROFILE',
+      category: 'ACCOUNT PAGES',
       items: [
-        { id: 'Profile', icon: '👤', label: 'My Profile' },
-      ]
-    },
-    {
-      category: 'SYSTEM',
-      items: [
-        { id: 'Settings', icon: '⚙️', label: 'Settings' },
+        { id: 'Profile', icon: UserIcon, label: 'My Profile' },
+        { id: 'Settings', icon: SettingsIcon, label: 'Settings' },
       ]
     }
   ];
@@ -622,35 +633,29 @@ const tabVariants = {
         )}
       </AnimatePresence>
 
-      {/* Sidebar */}
-      <div className={`fixed inset-y-0 left-0 z-50 transform ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'} md:relative md:translate-x-0 transition-transform duration-300 w-72 bg-white border-r border-[#E5E7EB] flex flex-col h-full shrink-0  `}>
-        <div className="p-8 pb-6 flex justify-between items-center md:block">
-          <div className="flex items-center gap-3">
-             <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center  ">
-               <span className="font-sans tracking-tight text-[#171717] font-bold text-sm">S</span>
+      {/* Floating Material Dashboard 3 Sidebar */}
+      <div className={`fixed inset-y-0 left-0 z-50 transform ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'} md:relative md:translate-x-0 transition-transform duration-300 w-64 md:m-4 md:h-[calc(100vh-2rem)] md:rounded-2xl bg-white border border-[#E5E7EB] shadow-[0_2px_12px_-2px_rgba(0,0,0,0.06)] flex flex-col h-full shrink-0`}>
+        <div className="px-5 py-5 mb-1 border-b border-[#F0F2F5] flex justify-between items-center">
+          <div className="flex items-center gap-2.5">
+             <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-[#262626] to-[#404040] flex items-center justify-center shadow-sm">
+               <span className="font-sans text-white font-bold text-sm">S</span>
              </div>
-             <h3 className="font-sans tracking-tight text-2xl font-bold text-[#171717] tracking-tight">SkillProof</h3>
+             <h3 className="font-sans text-[17px] font-bold text-[#171717] tracking-tight">SkillProof</h3>
           </div>
-          <button onClick={() => setIsSidebarOpen(false)} className="md:hidden text-[#404040] hover:text-[#171717] p-2">
+          <button onClick={() => setIsSidebarOpen(false)} className="md:hidden text-[#525252] hover:text-[#171717] p-1.5 rounded-lg hover:bg-[#F5F5F5]">
             ✕
           </button>
         </div>
-        <div className="flex-1 overflow-y-auto px-4 py-2 space-y-8 scrollbar-hide">
+        <div className="flex-1 overflow-y-auto px-3 py-4 space-y-5 scrollbar-hide">
           {sidebarItems.map(group => (
             <div key={group.category}>
-              <h4 className="font-mono text-[10px] text-[#737373] font-bold uppercase tracking-[0.25em] mb-3 px-4">{group.category}</h4>
+              <h4 className="font-sans text-[10.5px] text-[#737373] font-bold uppercase tracking-[0.08em] mb-2 px-3">{group.category}</h4>
               <ul className="space-y-1">
                 {group.items.map(item => {
                   const isActive = activeTab === item.id;
+                  const IconComponent = item.icon;
                   return (
-                    <li key={item.id} className="relative px-2">
-                      {/* Active Indicator Glow */}
-                      {isActive && (
-                        <motion.div 
-                          layoutId="activeTabIndicatorCandidate" 
-                          className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-3/4 bg-white rounded-r-full " 
-                        />
-                      )}
+                    <li key={item.id}>
                       <button
                         onClick={() => {
                           if ((item as any).path) {
@@ -658,20 +663,20 @@ const tabVariants = {
                           } else {
                             setActiveTab(item.id);
                           }
-                          setIsSidebarOpen(false); // Close sidebar on mobile when navigating
+                          setIsSidebarOpen(false);
                         }}
-                        className={`w-full flex items-center gap-3.5 px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 group ${
+                        className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13.5px] transition-all duration-200 group ${
                           isActive
-                            ? 'bg-[#F0F2F5]  text-[#171717] border border-[#E5E7EB]' 
-                            : 'text-[#737373] hover:bg-white hover:text-[#171717]'
+                            ? 'bg-gradient-to-tr from-[#171717] to-[#404040] text-white font-semibold shadow-[0_4px_12px_-2px_rgba(23,23,23,0.35)]'
+                            : 'text-[#525252] hover:bg-[#F5F5F5] hover:text-[#171717] font-medium'
                         }`}
                       >
-                        <span className={`text-xl transition-all duration-300 ${isActive ? 'scale-110 drop-' : 'group-hover:scale-110 opacity-70 group-hover:opacity-100'}`}>
-                          {item.icon}
-                        </span>
-                        <span className={`tracking-wide ${isActive ? 'font-bold' : ''}`}>{item.label}</span>
+                        <IconComponent size={17} strokeWidth={isActive ? 2.2 : 1.8} className={isActive ? 'text-white' : 'text-[#737373] group-hover:text-[#171717]'} />
+                        <span className="truncate">{item.label}</span>
                         {(item as any).badge !== undefined && (item as any).badge > 0 && (
-                          <span className="ml-auto w-5 h-5 bg-[#EF4444] text-[#171717] text-[10px] font-bold rounded-full flex items-center justify-center shadow-sm">
+                          <span className={`ml-auto min-w-[20px] h-5 px-1.5 text-[10px] font-bold rounded-full flex items-center justify-center ${
+                            isActive ? 'bg-white text-[#171717]' : 'bg-[#E53935] text-white'
+                          }`}>
                             {(item as any).badge}
                           </span>
                         )}
@@ -685,23 +690,18 @@ const tabVariants = {
         </div>
         
         {/* User Profile Snippet */}
-        <div className="p-3.5 mx-4 mb-6 rounded-2xl bg-white border border-[#E5E7EB] flex items-center justify-between group hover:bg-[#F0F2F5] transition-all duration-300 relative overflow-hidden">
-          {/* Subtle hover gradient mask */}
-          <div className="absolute inset-0 hidden opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-          
+        <div className="p-3 mx-3 mb-3 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] flex items-center justify-between group hover:bg-[#F5F5F5] transition-colors">
           <div 
-            className="flex items-center gap-3 relative z-10 cursor-pointer flex-1 min-w-0" 
+            className="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0" 
             onClick={() => { setActiveTab('Profile'); setIsSidebarOpen(false); }}
             title="View Profile"
           >
-            <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-brand-primary to-emerald-400 p-[1.5px]  shrink-0">
-               <div className="w-full h-full bg-[#F5F5F5] rounded-full flex items-center justify-center text-[#171717] font-sans tracking-tight font-bold text-lg">
-                 {user?.email?.charAt(0).toUpperCase() || 'U'}
-               </div>
+            <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-[#262626] to-[#404040] flex items-center justify-center text-white font-semibold text-sm shrink-0 shadow-xs">
+              {user?.email?.charAt(0).toUpperCase() || 'U'}
             </div>
             <div className="truncate">
-              <div className="text-sm font-bold text-[#171717] truncate tracking-tight">{user?.email ? user.email.split('@')[0] : 'User'}</div>
-              <div className="text-[9.5px] font-mono font-bold text-emerald-400 uppercase tracking-widest mt-0.5">
+              <div className="text-[13px] font-semibold text-[#171717] truncate">{user?.email ? user.email.split('@')[0] : 'User'}</div>
+              <div className="text-[10px] font-medium text-[#43A047] uppercase tracking-wider">
                 {user?.role || 'Candidate'}
               </div>
             </div>
@@ -713,10 +713,10 @@ const tabVariants = {
               navigate('/');
               toast.success('Logged out successfully');
             }}
-            className="text-[#737373] hover:text-red-400 hover:bg-red-500/10 p-2 rounded-xl transition-all relative z-20 shrink-0 ml-1"
+            className="text-[#737373] hover:text-[#E53935] hover:bg-red-50 p-1.5 rounded-lg transition-colors shrink-0 ml-1"
             title="Log Out"
           >
-            <LogOut size={18} />
+            <LogOut size={16} />
           </button>
         </div>
       </div>
@@ -739,19 +739,34 @@ const tabVariants = {
 
         <div className="flex-1 overflow-y-auto relative p-0 scrollbar-hide">
         
-        {/* Messages Toggle (Fixed Floating Action Button) */}
-        <div className="fixed top-8 right-12 z-[100]">
-          <button 
-            onClick={() => setActiveTab('Messages')}
-            className="relative w-12 h-12 md:w-14 md:h-14 bg-[#F5F5F5] text-[#171717] hover:bg-[#F5F5F5]/90 rounded-full transition-transform hover:scale-105  border border-[#E5E7EB] flex items-center justify-center"
-          >
-            <span className="text-xl">✉️</span>
-            {totalUnreadMessages > 0 && (
-              <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#EF4444] text-[#171717] text-[11px] font-bold rounded-full border-2 border-ink flex items-center justify-center shadow-sm">
-                {totalUnreadMessages}
-              </span>
-            )}
-          </button>
+        {/* Material Dashboard 3 Top Breadcrumb Bar */}
+        <div className="hidden md:flex items-center justify-between px-8 lg:px-10 pt-5 pb-2">
+          <div className="flex items-center gap-2 text-[13px]">
+            <span className="text-[#737373]">Pages</span>
+            <span className="text-[#A3A3A3]">/</span>
+            <span className="text-[#171717] font-semibold">{activeTab}</span>
+          </div>
+          <div className="flex items-center gap-2.5">
+            <button
+              onClick={() => setActiveTab('Messages')}
+              className="relative w-9 h-9 bg-white hover:bg-[#FAFAFA] text-[#525252] hover:text-[#171717] rounded-lg border border-[#E5E7EB] shadow-xs flex items-center justify-center transition-colors"
+              title="Messages"
+            >
+              <Mail size={16} />
+              {totalUnreadMessages > 0 && (
+                <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 bg-[#E53935] text-white text-[9px] font-bold rounded-full flex items-center justify-center">
+                  {totalUnreadMessages}
+                </span>
+              )}
+            </button>
+            <button
+              onClick={() => setActiveTab('Profile')}
+              className="w-9 h-9 bg-white hover:bg-[#FAFAFA] text-[#525252] hover:text-[#171717] rounded-lg border border-[#E5E7EB] shadow-xs flex items-center justify-center transition-colors"
+              title="My Profile"
+            >
+              <UserIcon size={16} />
+            </button>
+          </div>
         </div>
 
         <AnimatePresence mode="wait">

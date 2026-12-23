@@ -254,7 +254,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         return (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-6">
             <div className="max-w-2xl mx-auto mt-8">
-              <h2 className="font-sans tracking-tight text-2xl font-bold text-white mb-6">Recent Activity</h2>
+              <h2 className="font-sans tracking-tight text-2xl font-bold text-[#171717] mb-6">Recent Activity</h2>
               <FeedWidget authorId={profile.id} hidePostInput={!isOwnProfile} />
             </div>
           </motion.div>
@@ -268,13 +268,13 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 return (
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     {displayBadges.map((badge: any, idx: number) => (
-                      <div key={idx} className="group relative bg-[#111113] rounded-3xl p-6 border border-[#2A2A2D] shadow-sm hover:border-[#3A3A3D] hover:-translate-y-1 transition-all duration-500 flex flex-col items-center gap-4 overflow-hidden">
+                      <div key={idx} className="group relative bg-white rounded-3xl p-6 border border-[#E5E7EB] shadow-sm hover:border-[#D4D4D8] hover:-translate-y-1 transition-all duration-500 flex flex-col items-center gap-4 overflow-hidden">
                         <div className="absolute inset-0 bg-gradient-to-br from-brand-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                         <div className="relative z-10">
                           <BadgeIcon level={badge.badge_level as BadgeLevel} size={80} />
                         </div>
                         <div className="text-center relative z-10">
-                          <div className="font-sans tracking-tight font-bold text-white text-lg">{badge.skill_category?.name || 'Skill Badge'}</div>
+                          <div className="font-sans tracking-tight font-bold text-[#171717] text-lg">{badge.skill_category?.name || 'Skill Badge'}</div>
                           <div className="font-mono text-[10px] text-brand-primary font-bold uppercase tracking-widest mt-2 bg-brand-primary/10 py-1 px-3 rounded-full inline-block border border-brand-primary/20">
                             Score: {badge.overall_score}/100 • {badge.badge_level}
                           </div>
@@ -285,8 +285,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 );
               } else {
                 return (
-                  <div className="text-center py-16 bg-[#111113] rounded-3xl border border-dashed border-[#3A3A3D]">
-                    <p className="font-mono text-xs uppercase tracking-widest text-[#A0A0A3]">No verified skills yet.</p>
+                  <div className="text-center py-16 bg-white rounded-3xl border border-dashed border-[#D4D4D8]">
+                    <p className="font-mono text-xs uppercase tracking-widest text-[#737373]">No verified skills yet.</p>
                   </div>
                 );
               }
@@ -297,11 +297,11 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         return (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-6">
             <div className="flex justify-between items-center mb-6">
-              <h3 className="font-sans tracking-tight text-xl font-bold text-white">Portfolio Projects</h3>
+              <h3 className="font-sans tracking-tight text-xl font-bold text-[#171717]">Portfolio Projects</h3>
               {isOwnProfile && !isAddingProject && (
                 <button 
                   onClick={() => setIsAddingProject(true)}
-                  className="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-[#0A0A0B] font-mono text-xs uppercase tracking-widest font-bold px-6 py-2.5 rounded-xl transition-all shadow-md active:scale-95 cursor-pointer"
+                  className="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-[#171717] font-mono text-xs uppercase tracking-widest font-bold px-6 py-2.5 rounded-xl transition-all shadow-md active:scale-95 cursor-pointer"
                 >
                   <Plus size={14} className="stroke-[3]" /> Add Project
                 </button>
@@ -314,28 +314,28 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   initial={{ opacity: 0, height: 0 }} 
                   animate={{ opacity: 1, height: 'auto' }} 
                   exit={{ opacity: 0, height: 0 }}
-                  className="mb-8 bg-[#111113] border border-[#2A2A2D] rounded-3xl p-6 shadow-sm overflow-hidden"
+                  className="mb-8 bg-white border border-[#E5E7EB] rounded-3xl p-6 shadow-sm overflow-hidden"
                 >
-                  <h4 className="font-sans tracking-tight font-bold text-lg text-white mb-4">New Project</h4>
+                  <h4 className="font-sans tracking-tight font-bold text-lg text-[#171717] mb-4">New Project</h4>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                     <div className="md:col-span-2">
-                      <label className="block font-mono text-[10px] uppercase tracking-widest text-[#A0A0A3] mb-1">Title</label>
-                      <input type="text" value={newProject.title || ''} onChange={e => setNewProject({...newProject, title: e.target.value})} className="w-full bg-[#141415] border border-[#2A2A2D] rounded-lg px-4 py-2 font-sans tracking-tight text-sm text-white focus:outline-none focus:border-brand-primary" />
+                      <label className="block font-mono text-[10px] uppercase tracking-widest text-[#737373] mb-1">Title</label>
+                      <input type="text" value={newProject.title || ''} onChange={e => setNewProject({...newProject, title: e.target.value})} className="w-full bg-white border border-[#E5E7EB] rounded-lg px-4 py-2 font-sans tracking-tight text-sm text-[#171717] focus:outline-none focus:border-brand-primary" />
                     </div>
                     <div className="md:col-span-2">
-                      <label className="block font-mono text-[10px] uppercase tracking-widest text-[#A0A0A3] mb-1">Description</label>
-                      <textarea value={newProject.description || ''} onChange={e => setNewProject({...newProject, description: e.target.value})} className="w-full bg-[#141415] border border-[#2A2A2D] rounded-lg px-4 py-2 font-sans tracking-tight text-sm text-white focus:outline-none focus:border-brand-primary min-h-[80px]" />
+                      <label className="block font-mono text-[10px] uppercase tracking-widest text-[#737373] mb-1">Description</label>
+                      <textarea value={newProject.description || ''} onChange={e => setNewProject({...newProject, description: e.target.value})} className="w-full bg-white border border-[#E5E7EB] rounded-lg px-4 py-2 font-sans tracking-tight text-sm text-[#171717] focus:outline-none focus:border-brand-primary min-h-[80px]" />
                     </div>
                     <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-widest text-[#A0A0A3] mb-1">Live URL (Optional)</label>
-                      <input type="text" value={newProject.project_url || ''} onChange={e => setNewProject({...newProject, project_url: e.target.value})} className="w-full bg-[#141415] border border-[#2A2A2D] rounded-lg px-4 py-2 font-sans tracking-tight text-sm text-white focus:outline-none focus:border-brand-primary" />
+                      <label className="block font-mono text-[10px] uppercase tracking-widest text-[#737373] mb-1">Live URL (Optional)</label>
+                      <input type="text" value={newProject.project_url || ''} onChange={e => setNewProject({...newProject, project_url: e.target.value})} className="w-full bg-white border border-[#E5E7EB] rounded-lg px-4 py-2 font-sans tracking-tight text-sm text-[#171717] focus:outline-none focus:border-brand-primary" />
                     </div>
                     <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-widest text-[#A0A0A3] mb-1">Repository URL (Optional)</label>
-                      <input type="text" value={newProject.repository_url || ''} onChange={e => setNewProject({...newProject, repository_url: e.target.value})} className="w-full bg-[#141415] border border-[#2A2A2D] rounded-lg px-4 py-2 font-sans tracking-tight text-sm text-white focus:outline-none focus:border-brand-primary" />
+                      <label className="block font-mono text-[10px] uppercase tracking-widest text-[#737373] mb-1">Repository URL (Optional)</label>
+                      <input type="text" value={newProject.repository_url || ''} onChange={e => setNewProject({...newProject, repository_url: e.target.value})} className="w-full bg-white border border-[#E5E7EB] rounded-lg px-4 py-2 font-sans tracking-tight text-sm text-[#171717] focus:outline-none focus:border-brand-primary" />
                     </div>
                     <div className="md:col-span-2">
-                      <label className="block font-mono text-[10px] uppercase tracking-widest text-[#A0A0A3] mb-1">Technologies Used</label>
+                      <label className="block font-mono text-[10px] uppercase tracking-widest text-[#737373] mb-1">Technologies Used</label>
                       <div className="flex gap-2">
                         <input 
                           type="text" 
@@ -349,7 +349,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                             }
                           }}
                           placeholder="e.g. React (Press Enter)" 
-                          className="w-full bg-[#141415] border border-[#2A2A2D] rounded-lg px-4 py-2 font-sans tracking-tight text-sm text-white focus:outline-none focus:border-brand-primary" 
+                          className="w-full bg-white border border-[#E5E7EB] rounded-lg px-4 py-2 font-sans tracking-tight text-sm text-[#171717] focus:outline-none focus:border-brand-primary" 
                         />
                         <button 
                           onClick={() => {
@@ -358,7 +358,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                               setTechInput('');
                             }
                           }}
-                          className="bg-[#1E1E21] text-white px-4 py-2 rounded-lg font-mono text-[10px] font-bold uppercase hover:bg-white/20 transition-colors"
+                          className="bg-[#F0F2F5] text-[#171717] px-4 py-2 rounded-lg font-mono text-[10px] font-bold uppercase hover:bg-white/20 transition-colors"
                         >
                           Add
                         </button>
@@ -377,9 +377,9 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                       </div>
                     </div>
                   </div>
-                  <div className="flex justify-end gap-3 mt-4 pt-4 border-t border-[#2A2A2D]">
-                    <button onClick={() => setIsAddingProject(false)} className="px-6 py-2.5 font-mono text-xs uppercase tracking-widest font-bold text-[#A0A0A3] hover:text-white transition-colors cursor-pointer">Cancel</button>
-                    <button onClick={handleSaveProject} disabled={!newProject.title || !newProject.description} className="bg-emerald-500 hover:bg-emerald-400 text-[#0A0A0B] font-mono text-xs uppercase tracking-widest font-bold px-6 py-2.5 rounded-xl transition-all shadow-md disabled:opacity-50 active:scale-95 cursor-pointer">
+                  <div className="flex justify-end gap-3 mt-4 pt-4 border-t border-[#E5E7EB]">
+                    <button onClick={() => setIsAddingProject(false)} className="px-6 py-2.5 font-mono text-xs uppercase tracking-widest font-bold text-[#737373] hover:text-[#171717] transition-colors cursor-pointer">Cancel</button>
+                    <button onClick={handleSaveProject} disabled={!newProject.title || !newProject.description} className="bg-emerald-500 hover:bg-emerald-400 text-[#171717] font-mono text-xs uppercase tracking-widest font-bold px-6 py-2.5 rounded-xl transition-all shadow-md disabled:opacity-50 active:scale-95 cursor-pointer">
                       Save Project
                     </button>
                   </div>
@@ -389,8 +389,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {projects.length === 0 && !isAddingProject && (
-                <div className="md:col-span-2 text-center py-16 bg-[#111113] rounded-3xl border border-dashed border-[#3A3A3D]">
-                  <p className="font-mono text-xs uppercase tracking-widest text-[#A0A0A3]">No projects added yet.</p>
+                <div className="md:col-span-2 text-center py-16 bg-white rounded-3xl border border-dashed border-[#D4D4D8]">
+                  <p className="font-mono text-xs uppercase tracking-widest text-[#737373]">No projects added yet.</p>
                 </div>
               )}
               {projects.map((proj) => (
@@ -398,37 +398,37 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   key={proj.id} 
-                  className="bg-[#111113] rounded-3xl p-6 border border-[#2A2A2D] shadow-sm hover:border-brand-primary/50 transition-all duration-300 flex flex-col group relative"
+                  className="bg-white rounded-3xl p-6 border border-[#E5E7EB] shadow-sm hover:border-brand-primary/50 transition-all duration-300 flex flex-col group relative"
                 >
                   {isOwnProfile && (
                     <button 
                       onClick={() => handleDeleteProject(proj.id)}
-                      className="absolute top-4 right-4 text-[#A0A0A3] hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                      className="absolute top-4 right-4 text-[#737373] hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
                     >
                       <Trash2 size={16} />
                     </button>
                   )}
-                  <h4 className="font-sans tracking-tight font-bold text-xl text-white pr-6 group-hover:text-brand-primary transition-colors">{proj.title}</h4>
-                  <p className="font-sans tracking-tight text-sm text-[#D4D4D8] mt-2 flex-1 whitespace-pre-wrap">{proj.description}</p>
+                  <h4 className="font-sans tracking-tight font-bold text-xl text-[#171717] pr-6 group-hover:text-brand-primary transition-colors">{proj.title}</h4>
+                  <p className="font-sans tracking-tight text-sm text-[#404040] mt-2 flex-1 whitespace-pre-wrap">{proj.description}</p>
                   
                   {proj.technologies_used?.length > 0 && (
                     <div className="flex flex-wrap gap-2 mt-4">
                       {proj.technologies_used.map((tech, idx) => (
-                        <span key={idx} className="bg-[#1E1E21] text-white font-mono text-[9px] px-2.5 py-1 rounded-lg uppercase tracking-wide font-bold">
+                        <span key={idx} className="bg-[#F0F2F5] text-[#171717] font-mono text-[9px] px-2.5 py-1 rounded-lg uppercase tracking-wide font-bold">
                           {tech}
                         </span>
                       ))}
                     </div>
                   )}
 
-                  <div className="flex items-center gap-4 mt-6 pt-4 border-t border-[#2A2A2D]">
+                  <div className="flex items-center gap-4 mt-6 pt-4 border-t border-[#E5E7EB]">
                     {proj.project_url && (
                       <a href={proj.project_url} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest font-bold text-brand-primary hover:text-brand-primary/80 transition-colors">
                         <LinkIcon size={12} /> Live Demo
                       </a>
                     )}
                     {proj.repository_url && (
-                      <a href={proj.repository_url} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest font-bold text-white hover:text-white/80 transition-colors">
+                      <a href={proj.repository_url} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest font-bold text-[#171717] hover:text-[#171717]/80 transition-colors">
                         <GithubIcon size={12} /> Repository
                       </a>
                     )}
@@ -440,9 +440,9 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         );
       case 'about':
         return (
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-6 bg-[#111113] border border-[#2A2A2D] rounded-3xl p-8 shadow-sm">
-            <h3 className="font-sans tracking-tight text-xl font-bold text-white mb-6 flex items-center gap-2">
-              <Users size={20} className="text-[#A0A0A3]" /> About Me
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-6 bg-white border border-[#E5E7EB] rounded-3xl p-8 shadow-sm">
+            <h3 className="font-sans tracking-tight text-xl font-bold text-[#171717] mb-6 flex items-center gap-2">
+              <Users size={20} className="text-[#737373]" /> About Me
             </h3>
             <p className="font-sans tracking-tight text-white/90 whitespace-pre-wrap leading-relaxed text-lg">
               {profile.bio || 'No bio provided.'}
@@ -452,15 +452,15 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       case 'followers':
         return (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {followers.length === 0 && <p className="font-mono text-xs uppercase tracking-widest text-[#A0A0A3] p-4 col-span-full text-center">No followers yet.</p>}
+            {followers.length === 0 && <p className="font-mono text-xs uppercase tracking-widest text-[#737373] p-4 col-span-full text-center">No followers yet.</p>}
             {followers.map(f => (
-              <div key={f.id} className="bg-[#111113] p-4 rounded-3xl border border-[#2A2A2D] flex items-center gap-4 shadow-sm hover:shadow-md transition-shadow hover:border-brand-primary/50">
-                <div className="w-12 h-12 rounded-full bg-[#1E1E21] border border-[#3A3A3D] flex items-center justify-center font-sans tracking-tight font-bold text-white text-lg shadow-inner">
+              <div key={f.id} className="bg-white p-4 rounded-3xl border border-[#E5E7EB] flex items-center gap-4 shadow-sm hover:shadow-md transition-shadow hover:border-brand-primary/50">
+                <div className="w-12 h-12 rounded-full bg-[#F0F2F5] border border-[#D4D4D8] flex items-center justify-center font-sans tracking-tight font-bold text-[#171717] text-lg shadow-inner">
                   {(f.follower_detail?.full_name || 'U')[0].toUpperCase()}
                 </div>
                 <div>
-                  <div className="font-sans tracking-tight font-bold text-white">{f.follower_detail?.full_name}</div>
-                  <div className="font-mono text-[9px] uppercase tracking-widest text-[#A0A0A3]">{f.follower_detail?.company_name || 'Candidate'}</div>
+                  <div className="font-sans tracking-tight font-bold text-[#171717]">{f.follower_detail?.full_name}</div>
+                  <div className="font-mono text-[9px] uppercase tracking-widest text-[#737373]">{f.follower_detail?.company_name || 'Candidate'}</div>
                 </div>
               </div>
             ))}
@@ -469,15 +469,15 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       case 'following':
         return (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {following.length === 0 && <p className="font-mono text-xs uppercase tracking-widest text-[#A0A0A3] p-4 col-span-full text-center">Not following anyone yet.</p>}
+            {following.length === 0 && <p className="font-mono text-xs uppercase tracking-widest text-[#737373] p-4 col-span-full text-center">Not following anyone yet.</p>}
             {following.map(f => (
-              <div key={f.id} className="bg-[#111113] p-4 rounded-3xl border border-[#2A2A2D] flex items-center gap-4 shadow-sm hover:shadow-md transition-shadow hover:border-brand-primary/50">
-                <div className="w-12 h-12 rounded-full bg-[#1E1E21] border border-[#3A3A3D] flex items-center justify-center font-sans tracking-tight font-bold text-white text-lg shadow-inner">
+              <div key={f.id} className="bg-white p-4 rounded-3xl border border-[#E5E7EB] flex items-center gap-4 shadow-sm hover:shadow-md transition-shadow hover:border-brand-primary/50">
+                <div className="w-12 h-12 rounded-full bg-[#F0F2F5] border border-[#D4D4D8] flex items-center justify-center font-sans tracking-tight font-bold text-[#171717] text-lg shadow-inner">
                   {(f.following_detail?.full_name || 'U')[0].toUpperCase()}
                 </div>
                 <div>
-                  <div className="font-sans tracking-tight font-bold text-white">{f.following_detail?.full_name}</div>
-                  <div className="font-mono text-[9px] uppercase tracking-widest text-[#A0A0A3]">{f.following_detail?.company_name || 'Candidate'}</div>
+                  <div className="font-sans tracking-tight font-bold text-[#171717]">{f.following_detail?.full_name}</div>
+                  <div className="font-mono text-[9px] uppercase tracking-widest text-[#737373]">{f.following_detail?.company_name || 'Candidate'}</div>
                 </div>
               </div>
             ))}
@@ -527,11 +527,11 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       </div>
 
       {/* Identity Block - Glassmorphism */}
-      <div className="relative px-6 md:px-12 pb-8 pt-8 bg-[#111113] border border-[#2A2A2D] rounded-[2.5rem] mx-4 md:mx-10 -mt-24 shadow-sm mb-12">
+      <div className="relative px-6 md:px-12 pb-8 pt-8 bg-white border border-[#E5E7EB] rounded-[2.5rem] mx-4 md:mx-10 -mt-24 shadow-sm mb-12">
         <div className="flex flex-col md:flex-row gap-8 items-start md:items-center">
           {/* Avatar */}
           <div className="relative -mt-24 group z-10">
-            <div className="w-36 h-36 md:w-44 md:h-44 rounded-full border-8 border-black/40  bg-[#141415] flex items-center justify-center font-sans tracking-tight font-bold text-white text-6xl overflow-hidden shrink-0 shadow-xl ring-2 ring-white/10">
+            <div className="w-36 h-36 md:w-44 md:h-44 rounded-full border-8 border-black/40  bg-white flex items-center justify-center font-sans tracking-tight font-bold text-[#171717] text-6xl overflow-hidden shrink-0 shadow-xl ring-2 ring-white/10">
               {(profile.avatar_url || avatarFile) ? (
                 <img 
                   src={avatarFile ? URL.createObjectURL(avatarFile) : profile.avatar_url} 
@@ -546,7 +546,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               <>
                 <button 
                   onClick={() => avatarInputRef.current?.click()}
-                  className="absolute bottom-2 right-2 bg-emerald-500 hover:bg-emerald-400 text-[#0A0A0B] p-2.5 rounded-full shadow-xl transition-all opacity-0 group-hover:opacity-100 hover:scale-110 cursor-pointer"
+                  className="absolute bottom-2 right-2 bg-emerald-500 hover:bg-emerald-400 text-[#171717] p-2.5 rounded-full shadow-xl transition-all opacity-0 group-hover:opacity-100 hover:scale-110 cursor-pointer"
                 >
                   <Code size={18} />
                 </button>
@@ -562,36 +562,36 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           </div>
 
           <div className="flex-1">
-            <h1 className="font-sans tracking-tight text-4xl md:text-5xl font-bold text-white tracking-tight">{profile.full_name || profile.username || 'Candidate'}</h1>
-            <p className="font-sans tracking-tight text-xl md:text-2xl text-[#D4D4D8] mt-2 font-medium">{profile.headline || profile.company_name || 'Add a headline'}</p>
+            <h1 className="font-sans tracking-tight text-4xl md:text-5xl font-bold text-[#171717] tracking-tight">{profile.full_name || profile.username || 'Candidate'}</h1>
+            <p className="font-sans tracking-tight text-xl md:text-2xl text-[#404040] mt-2 font-medium">{profile.headline || profile.company_name || 'Add a headline'}</p>
             
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mt-4">
               {profile.location && (
-                <span className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-[#A0A0A3] font-bold">
+                <span className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-[#737373] font-bold">
                   <MapPin size={14} /> {profile.location}
                 </span>
               )}
               {profile.company_name && (
-                <span className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-[#A0A0A3] font-bold">
+                <span className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-[#737373] font-bold">
                   <Briefcase size={14} /> {profile.company_name}
                 </span>
               )}
             </div>
 
             {/* Social Links */}
-            <div className="flex items-center gap-4 mt-5 pt-5 border-t border-[#2A2A2D]">
+            <div className="flex items-center gap-4 mt-5 pt-5 border-t border-[#E5E7EB]">
               {profile.github_url && (
-                <a href={profile.github_url} target="_blank" rel="noreferrer" className="text-[#A0A0A3] hover:text-white transition-colors p-2 bg-[#141415] rounded-full hover:bg-[#1E1E21] shadow-sm border border-[#2A2A2D]">
+                <a href={profile.github_url} target="_blank" rel="noreferrer" className="text-[#737373] hover:text-[#171717] transition-colors p-2 bg-white rounded-full hover:bg-[#F0F2F5] shadow-sm border border-[#E5E7EB]">
                   <GithubIcon size={18} />
                 </a>
               )}
               {profile.linkedin_url && (
-                <a href={profile.linkedin_url} target="_blank" rel="noreferrer" className="text-[#A0A0A3] hover:text-[#0077b5] transition-colors p-2 bg-[#141415] rounded-full hover:bg-[#1E1E21] shadow-sm border border-[#2A2A2D]">
+                <a href={profile.linkedin_url} target="_blank" rel="noreferrer" className="text-[#737373] hover:text-[#0077b5] transition-colors p-2 bg-white rounded-full hover:bg-[#F0F2F5] shadow-sm border border-[#E5E7EB]">
                   <LinkedinIcon size={18} />
                 </a>
               )}
               {profile.website_url && (
-                <a href={profile.website_url} target="_blank" rel="noreferrer" className="text-[#A0A0A3] hover:text-brand-primary transition-colors p-2 bg-[#141415] rounded-full hover:bg-[#1E1E21] shadow-sm border border-[#2A2A2D]">
+                <a href={profile.website_url} target="_blank" rel="noreferrer" className="text-[#737373] hover:text-brand-primary transition-colors p-2 bg-white rounded-full hover:bg-[#F0F2F5] shadow-sm border border-[#E5E7EB]">
                   <Globe size={18} />
                 </a>
               )}
@@ -606,7 +606,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                     setEditData(profile);
                     setIsEditing(true);
                   }}
-                  className="flex-1 min-w-[130px] bg-[#1E1E21] text-white font-mono text-xs font-bold uppercase tracking-widest px-6 py-3.5 rounded-xl hover:bg-white/20 transition-all shadow-sm border border-[#3A3A3D] flex items-center justify-center gap-2"
+                  className="flex-1 min-w-[130px] bg-[#F0F2F5] text-[#171717] font-mono text-xs font-bold uppercase tracking-widest px-6 py-3.5 rounded-xl hover:bg-white/20 transition-all shadow-sm border border-[#D4D4D8] flex items-center justify-center gap-2"
                 >
                   Edit Profile
                 </button>
@@ -629,14 +629,14 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 <button 
                   onClick={toggleFollow}
                   className={`flex-1 font-mono text-xs font-bold uppercase tracking-widest px-8 py-3.5 rounded-xl transition-all shadow-sm flex items-center justify-center gap-2 ${
-                    isFollowing ? 'bg-[#1E1E21] text-white hover:bg-[#2A2A2D] border border-[#3A3A3D]' : 'bg-emerald-500 text-[#0A0A0B] hover:bg-emerald-400 font-bold border border-transparent'
+                    isFollowing ? 'bg-[#F0F2F5] text-white hover:bg-[#E5E7EB] border border-[#D4D4D8]' : 'bg-emerald-500 text-[#171717] hover:bg-emerald-400 font-bold border border-transparent'
                   }`}
                 >
                   <UserPlus size={16} /> {isFollowing ? 'Following' : 'Follow'}
                 </button>
                 <button
                   onClick={handleMessage}
-                  className="w-[52px] h-[52px] flex-shrink-0 bg-[#1E1E21] text-white hover:bg-white/20 border border-[#3A3A3D] font-mono text-xs font-bold uppercase tracking-widest rounded-xl transition-all shadow-sm flex items-center justify-center"
+                  className="w-[52px] h-[52px] flex-shrink-0 bg-[#F0F2F5] text-[#171717] hover:bg-white/20 border border-[#D4D4D8] font-mono text-xs font-bold uppercase tracking-widest rounded-xl transition-all shadow-sm flex items-center justify-center"
                   title="Message"
                 >
                   💬
@@ -644,15 +644,15 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 <ShareMenu profileUrl={`${window.location.origin}/profile/${profile.username || profile.id}`} profileName={profile.full_name || profile.username || 'Candidate'} />
               </div>
             )}
-            <div className="flex justify-between md:justify-center gap-6 px-4 py-2 bg-[#141415] rounded-xl border border-[#2A2A2D] mt-2">
+            <div className="flex justify-between md:justify-center gap-6 px-4 py-2 bg-white rounded-xl border border-[#E5E7EB] mt-2">
               <button onClick={() => setActiveTab('followers')} className="text-center group">
-                <div className="font-sans tracking-tight text-2xl font-bold text-white group-hover:text-brand-primary transition-colors">{followers.length}</div>
-                <div className="font-mono text-[9px] uppercase tracking-widest text-[#A0A0A3]">Followers</div>
+                <div className="font-sans tracking-tight text-2xl font-bold text-[#171717] group-hover:text-brand-primary transition-colors">{followers.length}</div>
+                <div className="font-mono text-[9px] uppercase tracking-widest text-[#737373]">Followers</div>
               </button>
-              <div className="w-px bg-[#1E1E21]"></div>
+              <div className="w-px bg-[#F0F2F5]"></div>
               <button onClick={() => setActiveTab('following')} className="text-center group">
-                <div className="font-sans tracking-tight text-2xl font-bold text-white group-hover:text-brand-primary transition-colors">{following.length}</div>
-                <div className="font-mono text-[9px] uppercase tracking-widest text-[#A0A0A3]">Following</div>
+                <div className="font-sans tracking-tight text-2xl font-bold text-[#171717] group-hover:text-brand-primary transition-colors">{following.length}</div>
+                <div className="font-mono text-[9px] uppercase tracking-widest text-[#737373]">Following</div>
               </button>
             </div>
           </div>
@@ -660,12 +660,12 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       </div>
 
       {/* Premium Tabs */}
-      <div className="flex items-center gap-2 mb-8 overflow-x-auto no-scrollbar p-1.5 bg-[#141415] rounded-2xl  border border-[#2A2A2D] w-max max-w-full">
+      <div className="flex items-center gap-2 mb-8 overflow-x-auto no-scrollbar p-1.5 bg-white rounded-2xl  border border-[#E5E7EB] w-max max-w-full">
         {tabs.map(tab => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id as any)}
-            className={`relative px-6 py-3 font-mono text-[10px] uppercase tracking-widest font-bold whitespace-nowrap transition-all rounded-xl z-10 ${activeTab === tab.id ? 'text-black' : 'text-[#D4D4D8] hover:text-white'}`}
+            className={`relative px-6 py-3 font-mono text-[10px] uppercase tracking-widest font-bold whitespace-nowrap transition-all rounded-xl z-10 ${activeTab === tab.id ? 'text-black' : 'text-[#404040] hover:text-[#171717]'}`}
           >
             {activeTab === tab.id && (
               <motion.div
@@ -706,55 +706,55 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative w-full max-w-2xl bg-[#0f0f11] rounded-[2rem]  overflow-hidden flex flex-col max-h-[90vh] border border-[#2A2A2D]"
+              className="relative w-full max-w-2xl bg-[#0f0f11] rounded-[2rem]  overflow-hidden flex flex-col max-h-[90vh] border border-[#E5E7EB]"
             >
-              <div className="p-6 border-b border-[#2A2A2D] flex justify-between items-center bg-[#141415]">
-                <h3 className="font-sans tracking-tight text-2xl font-bold text-white">Edit Profile</h3>
-                <button onClick={() => setIsEditing(false)} className="text-[#A0A0A3] hover:text-white text-xl p-2 rounded-full hover:bg-[#1E1E21] transition-colors">✕</button>
+              <div className="p-6 border-b border-[#E5E7EB] flex justify-between items-center bg-white">
+                <h3 className="font-sans tracking-tight text-2xl font-bold text-[#171717]">Edit Profile</h3>
+                <button onClick={() => setIsEditing(false)} className="text-[#737373] hover:text-[#171717] text-xl p-2 rounded-full hover:bg-[#F0F2F5] transition-colors">✕</button>
               </div>
               <div className="p-8 overflow-y-auto space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="md:col-span-2">
-                    <label className="block font-mono text-[10px] uppercase tracking-widest text-[#A0A0A3] mb-2 font-bold">Full Name</label>
-                    <input type="text" value={editData.full_name || ''} onChange={e => setEditData({...editData, full_name: e.target.value})} className="w-full bg-[#141415] border border-[#2A2A2D] rounded-xl px-4 py-3 font-sans tracking-tight text-base text-white focus:outline-none focus:border-brand-primary transition-colors" />
+                    <label className="block font-mono text-[10px] uppercase tracking-widest text-[#737373] mb-2 font-bold">Full Name</label>
+                    <input type="text" value={editData.full_name || ''} onChange={e => setEditData({...editData, full_name: e.target.value})} className="w-full bg-white border border-[#E5E7EB] rounded-xl px-4 py-3 font-sans tracking-tight text-base text-[#171717] focus:outline-none focus:border-brand-primary transition-colors" />
                   </div>
                   <div>
-                    <label className="block font-mono text-[10px] uppercase tracking-widest text-[#A0A0A3] mb-2 font-bold">Headline</label>
-                    <input type="text" value={editData.headline || ''} onChange={e => setEditData({...editData, headline: e.target.value})} placeholder="e.g. AI & Web Developer" className="w-full bg-[#141415] border border-[#2A2A2D] rounded-xl px-4 py-3 font-sans tracking-tight text-base text-white focus:outline-none focus:border-brand-primary transition-colors" />
+                    <label className="block font-mono text-[10px] uppercase tracking-widest text-[#737373] mb-2 font-bold">Headline</label>
+                    <input type="text" value={editData.headline || ''} onChange={e => setEditData({...editData, headline: e.target.value})} placeholder="e.g. AI & Web Developer" className="w-full bg-white border border-[#E5E7EB] rounded-xl px-4 py-3 font-sans tracking-tight text-base text-[#171717] focus:outline-none focus:border-brand-primary transition-colors" />
                   </div>
                   <div>
-                    <label className="block font-mono text-[10px] uppercase tracking-widest text-[#A0A0A3] mb-2 font-bold">Location</label>
-                    <input type="text" value={editData.location || ''} onChange={e => setEditData({...editData, location: e.target.value})} placeholder="e.g. Mumbai, India" className="w-full bg-[#141415] border border-[#2A2A2D] rounded-xl px-4 py-3 font-sans tracking-tight text-base text-white focus:outline-none focus:border-brand-primary transition-colors" />
+                    <label className="block font-mono text-[10px] uppercase tracking-widest text-[#737373] mb-2 font-bold">Location</label>
+                    <input type="text" value={editData.location || ''} onChange={e => setEditData({...editData, location: e.target.value})} placeholder="e.g. Mumbai, India" className="w-full bg-white border border-[#E5E7EB] rounded-xl px-4 py-3 font-sans tracking-tight text-base text-[#171717] focus:outline-none focus:border-brand-primary transition-colors" />
                   </div>
                   <div className="md:col-span-2">
-                    <label className="block font-mono text-[10px] uppercase tracking-widest text-[#A0A0A3] mb-2 font-bold">Company / University</label>
-                    <input type="text" value={editData.company_name || ''} onChange={e => setEditData({...editData, company_name: e.target.value})} className="w-full bg-[#141415] border border-[#2A2A2D] rounded-xl px-4 py-3 font-sans tracking-tight text-base text-white focus:outline-none focus:border-brand-primary transition-colors" />
+                    <label className="block font-mono text-[10px] uppercase tracking-widest text-[#737373] mb-2 font-bold">Company / University</label>
+                    <input type="text" value={editData.company_name || ''} onChange={e => setEditData({...editData, company_name: e.target.value})} className="w-full bg-white border border-[#E5E7EB] rounded-xl px-4 py-3 font-sans tracking-tight text-base text-[#171717] focus:outline-none focus:border-brand-primary transition-colors" />
                   </div>
                   <div className="md:col-span-2">
-                    <label className="block font-mono text-[10px] uppercase tracking-widest text-[#A0A0A3] mb-2 font-bold">About / Bio</label>
-                    <textarea value={editData.bio || ''} onChange={e => setEditData({...editData, bio: e.target.value})} className="w-full bg-[#141415] border border-[#2A2A2D] rounded-xl px-4 py-3 font-sans tracking-tight text-base text-white focus:outline-none focus:border-brand-primary transition-colors min-h-[120px]" />
+                    <label className="block font-mono text-[10px] uppercase tracking-widest text-[#737373] mb-2 font-bold">About / Bio</label>
+                    <textarea value={editData.bio || ''} onChange={e => setEditData({...editData, bio: e.target.value})} className="w-full bg-white border border-[#E5E7EB] rounded-xl px-4 py-3 font-sans tracking-tight text-base text-[#171717] focus:outline-none focus:border-brand-primary transition-colors min-h-[120px]" />
                   </div>
                   
-                  <div className="md:col-span-2 pt-4 border-t border-[#2A2A2D]">
-                    <h4 className="font-sans tracking-tight font-bold text-lg text-white mb-4">Social Links</h4>
+                  <div className="md:col-span-2 pt-4 border-t border-[#E5E7EB]">
+                    <h4 className="font-sans tracking-tight font-bold text-lg text-[#171717] mb-4">Social Links</h4>
                   </div>
                   <div>
-                    <label className="block font-mono text-[10px] uppercase tracking-widest text-[#A0A0A3] mb-2 font-bold flex items-center gap-1.5"><GithubIcon size={12}/> GitHub URL</label>
-                    <input type="url" value={editData.github_url || ''} onChange={e => setEditData({...editData, github_url: e.target.value})} placeholder="https://github.com/..." className="w-full bg-[#141415] border border-[#2A2A2D] rounded-xl px-4 py-3 font-sans tracking-tight text-base text-white focus:outline-none focus:border-brand-primary transition-colors" />
+                    <label className="block font-mono text-[10px] uppercase tracking-widest text-[#737373] mb-2 font-bold flex items-center gap-1.5"><GithubIcon size={12}/> GitHub URL</label>
+                    <input type="url" value={editData.github_url || ''} onChange={e => setEditData({...editData, github_url: e.target.value})} placeholder="https://github.com/..." className="w-full bg-white border border-[#E5E7EB] rounded-xl px-4 py-3 font-sans tracking-tight text-base text-[#171717] focus:outline-none focus:border-brand-primary transition-colors" />
                   </div>
                   <div>
-                    <label className="block font-mono text-[10px] uppercase tracking-widest text-[#A0A0A3] mb-2 font-bold flex items-center gap-1.5"><LinkedinIcon size={12}/> LinkedIn URL</label>
-                    <input type="url" value={editData.linkedin_url || ''} onChange={e => setEditData({...editData, linkedin_url: e.target.value})} placeholder="https://linkedin.com/in/..." className="w-full bg-[#141415] border border-[#2A2A2D] rounded-xl px-4 py-3 font-sans tracking-tight text-base text-white focus:outline-none focus:border-brand-primary transition-colors" />
+                    <label className="block font-mono text-[10px] uppercase tracking-widest text-[#737373] mb-2 font-bold flex items-center gap-1.5"><LinkedinIcon size={12}/> LinkedIn URL</label>
+                    <input type="url" value={editData.linkedin_url || ''} onChange={e => setEditData({...editData, linkedin_url: e.target.value})} placeholder="https://linkedin.com/in/..." className="w-full bg-white border border-[#E5E7EB] rounded-xl px-4 py-3 font-sans tracking-tight text-base text-[#171717] focus:outline-none focus:border-brand-primary transition-colors" />
                   </div>
                   <div className="md:col-span-2">
-                    <label className="block font-mono text-[10px] uppercase tracking-widest text-[#A0A0A3] mb-2 font-bold flex items-center gap-1.5"><Globe size={12}/> Personal Website</label>
-                    <input type="url" value={editData.website_url || ''} onChange={e => setEditData({...editData, website_url: e.target.value})} placeholder="https://..." className="w-full bg-[#141415] border border-[#2A2A2D] rounded-xl px-4 py-3 font-sans tracking-tight text-base text-white focus:outline-none focus:border-brand-primary transition-colors" />
+                    <label className="block font-mono text-[10px] uppercase tracking-widest text-[#737373] mb-2 font-bold flex items-center gap-1.5"><Globe size={12}/> Personal Website</label>
+                    <input type="url" value={editData.website_url || ''} onChange={e => setEditData({...editData, website_url: e.target.value})} placeholder="https://..." className="w-full bg-white border border-[#E5E7EB] rounded-xl px-4 py-3 font-sans tracking-tight text-base text-[#171717] focus:outline-none focus:border-brand-primary transition-colors" />
                   </div>
                 </div>
               </div>
-              <div className="p-6 border-t border-[#2A2A2D] bg-[#141415] flex justify-end gap-4">
-                <button onClick={() => setIsEditing(false)} className="px-6 py-3 font-mono text-xs uppercase tracking-widest font-bold text-[#A0A0A3] hover:text-white transition-colors rounded-xl hover:bg-[#1E1E21] cursor-pointer">Cancel</button>
-                <button onClick={handleEditSave} disabled={isSaving} className="bg-emerald-500 hover:bg-emerald-400 text-[#0A0A0B] font-mono text-xs uppercase tracking-widest font-bold px-8 py-3 rounded-xl transition-all shadow-md disabled:opacity-50 cursor-pointer">
+              <div className="p-6 border-t border-[#E5E7EB] bg-white flex justify-end gap-4">
+                <button onClick={() => setIsEditing(false)} className="px-6 py-3 font-mono text-xs uppercase tracking-widest font-bold text-[#737373] hover:text-[#171717] transition-colors rounded-xl hover:bg-[#F0F2F5] cursor-pointer">Cancel</button>
+                <button onClick={handleEditSave} disabled={isSaving} className="bg-emerald-500 hover:bg-emerald-400 text-[#171717] font-mono text-xs uppercase tracking-widest font-bold px-8 py-3 rounded-xl transition-all shadow-md disabled:opacity-50 cursor-pointer">
                   {isSaving ? 'Saving...' : 'Save Changes'}
                 </button>
               </div>
