@@ -137,27 +137,27 @@ export function PracticeAssignmentModal({
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          className="relative w-full max-w-6xl max-h-[92vh] bg-[#141415] border border-[#2A2A2D] rounded-3xl shadow-2xl flex flex-col overflow-hidden z-10 text-white"
+          className="relative w-full max-w-6xl max-h-[92vh] bg-white border border-[#E5E7EB] rounded-3xl shadow-2xl flex flex-col overflow-hidden z-10 text-[#171717]"
         >
           {/* Header */}
-          <div className="p-6 border-b border-[#2A2A2D] bg-[#1E1E21]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="p-6 border-b border-[#E5E7EB] bg-[#F0F2F5]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-2">
                 <span className="px-3 py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full font-mono text-[10px] uppercase tracking-wider font-bold flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                   Practice Mode • Unproctored
                 </span>
-                <span className="px-3 py-1 bg-[#141415] text-[#D4D4D8] border border-[#2A2A2D] rounded-full font-mono text-[10px] uppercase tracking-wider">
+                <span className="px-3 py-1 bg-white text-[#404040] border border-[#E5E7EB] rounded-full font-mono text-[10px] uppercase tracking-wider">
                   {job.company_name}
                 </span>
                 <span className="px-3 py-1 bg-amber-500/10 text-amber-300 border border-amber-500/20 rounded-full font-mono text-[10px] uppercase tracking-wider font-bold">
                   Target Threshold: {job.min_score || 75}%
                 </span>
               </div>
-              <h2 className="font-sans font-bold text-2xl text-white">
+              <h2 className="font-sans font-bold text-2xl text-[#171717]">
                 Practice Assignment: <span className="text-emerald-400">{job.role_title}</span>
               </h2>
-              <p className="font-mono text-xs text-[#A0A0A3] mt-1">
+              <p className="font-mono text-xs text-[#737373] mt-1">
                 Customized coding exercise based on this role's production requirements. Zero score risk.
               </p>
             </div>
@@ -173,14 +173,14 @@ export function PracticeAssignmentModal({
                       navigate(`/test/${firstRequiredTestId}`);
                     }
                   }}
-                  className="px-4 py-2 bg-white hover:bg-emerald-400 text-[#0A0A0B] font-mono text-xs uppercase tracking-widest font-bold rounded-xl transition-all shadow-md flex items-center gap-1.5 shrink-0"
+                  className="px-4 py-2 bg-white hover:bg-emerald-400 text-[#171717] font-mono text-xs uppercase tracking-widest font-bold rounded-xl transition-all shadow-md flex items-center gap-1.5 shrink-0"
                 >
                   <span>⚡</span> Take Official Test
                 </button>
               )}
               <button
                 onClick={onClose}
-                className="w-10 h-10 rounded-xl bg-[#141415] hover:bg-[#2A2A2D] border border-[#2A2A2D] text-[#A0A0A3] hover:text-white flex items-center justify-center font-bold text-lg transition-colors shrink-0"
+                className="w-10 h-10 rounded-xl bg-white hover:bg-[#E5E7EB] border border-[#E5E7EB] text-[#737373] hover:text-[#171717] flex items-center justify-center font-bold text-lg transition-colors shrink-0"
               >
                 ✕
               </button>
@@ -194,12 +194,12 @@ export function PracticeAssignmentModal({
               <div className="font-mono text-sm uppercase tracking-widest text-emerald-400 font-bold">
                 Generating Job Practice Challenge via AI...
               </div>
-              <p className="text-xs text-[#A0A0A3] max-w-md font-sans">
+              <p className="text-xs text-[#737373] max-w-md font-sans">
                 Synthesizing production scenarios, constraints, and test cases matching {job.role_title} requirements.
               </p>
             </div>
           ) : !practiceData ? (
-            <div className="p-12 text-center text-[#A0A0A3]">
+            <div className="p-12 text-center text-[#737373]">
               Failed to load practice challenge. Please try again.
             </div>
           ) : (
@@ -207,13 +207,13 @@ export function PracticeAssignmentModal({
               {/* Left Column: Problem & Requirements (5 cols) */}
               <div className="lg:col-span-5 p-6 overflow-y-auto max-h-[calc(92vh-180px)] space-y-6">
                 {/* Tabs */}
-                <div className="flex gap-2 border-b border-[#2A2A2D] pb-3">
+                <div className="flex gap-2 border-b border-[#E5E7EB] pb-3">
                   <button
                     onClick={() => setActiveTab('problem')}
                     className={`px-4 py-1.5 rounded-xl font-mono text-xs uppercase tracking-wider font-bold transition-all ${
                       activeTab === 'problem'
                         ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
-                        : 'text-[#A0A0A3] hover:text-white'
+                        : 'text-[#737373] hover:text-[#171717]'
                     }`}
                   >
                     📋 Problem & Requirements
@@ -223,7 +223,7 @@ export function PracticeAssignmentModal({
                     className={`px-4 py-1.5 rounded-xl font-mono text-xs uppercase tracking-wider font-bold transition-all flex items-center gap-1.5 ${
                       activeTab === 'hints'
                         ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
-                        : 'text-[#A0A0A3] hover:text-white'
+                        : 'text-[#737373] hover:text-[#171717]'
                     }`}
                   >
                     <span>💡</span> Hints ({unlockedHints.length}/{practiceData.hints?.length || 0})
@@ -238,18 +238,18 @@ export function PracticeAssignmentModal({
                         <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold">
                           {practiceData.difficulty || 'Medium'}
                         </span>
-                        <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#1E1E21] text-[#A0A0A3] border border-[#2A2A2D]">
+                        <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#F0F2F5] text-[#737373] border border-[#E5E7EB]">
                           Est. {practiceData.estimated_time_minutes || 25} mins
                         </span>
                       </div>
-                      <h3 className="font-sans font-bold text-xl text-white">
+                      <h3 className="font-sans font-bold text-xl text-[#171717]">
                         {practiceData.title}
                       </h3>
                     </div>
 
                     {/* Scenario */}
                     {practiceData.scenario && (
-                      <div className="p-4 rounded-2xl bg-[#1E1E21] border border-[#2A2A2D] text-xs text-[#D4D4D8] leading-relaxed">
+                      <div className="p-4 rounded-2xl bg-[#F0F2F5] border border-[#E5E7EB] text-xs text-[#404040] leading-relaxed">
                         <span className="font-mono text-[10px] uppercase tracking-widest text-emerald-400 block font-bold mb-1">
                           🏢 Production Context:
                         </span>
@@ -259,10 +259,10 @@ export function PracticeAssignmentModal({
 
                     {/* Problem Statement */}
                     <div>
-                      <h4 className="font-mono text-[10px] uppercase tracking-widest text-[#A0A0A3] font-bold mb-2">
+                      <h4 className="font-mono text-[10px] uppercase tracking-widest text-[#737373] font-bold mb-2">
                         Problem Statement & Constraints
                       </h4>
-                      <div className="text-sm text-[#E4E4E7] font-sans whitespace-pre-wrap leading-relaxed bg-[#0A0A0B] p-4 rounded-2xl border border-[#2A2A2D]">
+                      <div className="text-sm text-[#E4E4E7] font-sans whitespace-pre-wrap leading-relaxed bg-[#F5F5F5] p-4 rounded-2xl border border-[#E5E7EB]">
                         {practiceData.problem_statement}
                       </div>
                     </div>
@@ -270,14 +270,14 @@ export function PracticeAssignmentModal({
                     {/* Key Requirements */}
                     {practiceData.requirements?.length > 0 && (
                       <div>
-                        <h4 className="font-mono text-[10px] uppercase tracking-widest text-[#A0A0A3] font-bold mb-2">
+                        <h4 className="font-mono text-[10px] uppercase tracking-widest text-[#737373] font-bold mb-2">
                           Key Job Competencies
                         </h4>
                         <ul className="space-y-2">
                           {practiceData.requirements.map((req, i) => (
                             <li
                               key={i}
-                              className="text-xs text-[#D4D4D8] flex items-start gap-2 bg-[#1E1E21]/60 p-2.5 rounded-xl border border-[#2A2A2D]"
+                              className="text-xs text-[#404040] flex items-start gap-2 bg-[#F0F2F5]/60 p-2.5 rounded-xl border border-[#E5E7EB]"
                             >
                               <span className="text-emerald-400 font-bold">✓</span>
                               <span>{req}</span>
@@ -290,25 +290,25 @@ export function PracticeAssignmentModal({
                     {/* Sample Test Cases */}
                     {practiceData.sample_cases?.length > 0 && (
                       <div>
-                        <h4 className="font-mono text-[10px] uppercase tracking-widest text-[#A0A0A3] font-bold mb-2">
+                        <h4 className="font-mono text-[10px] uppercase tracking-widest text-[#737373] font-bold mb-2">
                           Sample Test Cases
                         </h4>
                         <div className="space-y-2.5">
                           {practiceData.sample_cases.map((sc, i) => (
                             <div
                               key={i}
-                              className="p-3 bg-[#0A0A0B] border border-[#2A2A2D] rounded-xl font-mono text-xs space-y-1"
+                              className="p-3 bg-[#F5F5F5] border border-[#E5E7EB] rounded-xl font-mono text-xs space-y-1"
                             >
                               <div>
-                                <span className="text-[#A0A0A3]">Input: </span>
+                                <span className="text-[#737373]">Input: </span>
                                 <code className="text-emerald-400">{sc.input}</code>
                               </div>
                               <div>
-                                <span className="text-[#A0A0A3]">Expected: </span>
-                                <code className="text-white font-bold">{sc.expected_output}</code>
+                                <span className="text-[#737373]">Expected: </span>
+                                <code className="text-[#171717] font-bold">{sc.expected_output}</code>
                               </div>
                               {sc.explanation && (
-                                <p className="text-[11px] text-[#71717A] mt-1 font-sans">
+                                <p className="text-[11px] text-[#737373] mt-1 font-sans">
                                   {sc.explanation}
                                 </p>
                               )}
@@ -321,7 +321,7 @@ export function PracticeAssignmentModal({
                 ) : (
                   /* Hints Tab */
                   <div className="space-y-4">
-                    <div className="text-xs text-[#A0A0A3] font-sans">
+                    <div className="text-xs text-[#737373] font-sans">
                       Progressive hints to help you master this pattern before taking the official proctored test:
                     </div>
                     {practiceData.hints?.map((hint, i) => {
@@ -329,7 +329,7 @@ export function PracticeAssignmentModal({
                       return (
                         <div
                           key={i}
-                          className="p-4 rounded-2xl bg-[#1E1E21] border border-[#2A2A2D] space-y-2"
+                          className="p-4 rounded-2xl bg-[#F0F2F5] border border-[#E5E7EB] space-y-2"
                         >
                           <div className="flex items-center justify-between">
                             <span className="font-mono text-xs uppercase tracking-widest text-amber-400 font-bold flex items-center gap-1.5">
@@ -349,7 +349,7 @@ export function PracticeAssignmentModal({
                               {hint}
                             </p>
                           ) : (
-                            <p className="text-xs text-[#71717A] italic">
+                            <p className="text-xs text-[#737373] italic">
                               Click "Reveal Hint" to unlock step-by-step guidance.
                             </p>
                           )}
@@ -366,7 +366,7 @@ export function PracticeAssignmentModal({
                   {/* Editor Header */}
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs uppercase tracking-widest text-[#A0A0A3] font-bold">
+                      <span className="font-mono text-xs uppercase tracking-widest text-[#737373] font-bold">
                         Python 3 Sandbox
                       </span>
                       <span className="px-2 py-0.5 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded font-mono text-[10px]">
@@ -375,19 +375,19 @@ export function PracticeAssignmentModal({
                     </div>
                     <button
                       onClick={() => setCode(practiceData.starter_code)}
-                      className="font-mono text-[10px] uppercase tracking-wider text-[#71717A] hover:text-white transition-colors"
+                      className="font-mono text-[10px] uppercase tracking-wider text-[#737373] hover:text-[#171717] transition-colors"
                     >
                       Reset Starter Code
                     </button>
                   </div>
 
                   {/* Code Textarea / Sandbox */}
-                  <div className="relative rounded-2xl overflow-hidden border border-[#2A2A2D] bg-[#0A0A0B] shadow-inner">
+                  <div className="relative rounded-2xl overflow-hidden border border-[#E5E7EB] bg-[#F5F5F5] shadow-inner">
                     <textarea
                       value={code}
                       onChange={(e) => setCode(e.target.value)}
                       rows={14}
-                      className="w-full p-4 bg-[#0A0A0B] text-emerald-300 font-mono text-xs leading-relaxed focus:outline-none focus:ring-1 focus:ring-emerald-500/50 resize-y"
+                      className="w-full p-4 bg-[#F5F5F5] text-emerald-700 font-mono text-xs leading-relaxed focus:outline-none focus:ring-1 focus:ring-emerald-500/50 resize-y"
                       placeholder="Write your Python solution here..."
                       spellCheck={false}
                     />
@@ -395,13 +395,13 @@ export function PracticeAssignmentModal({
 
                   {/* Action Bar */}
                   <div className="flex flex-wrap items-center justify-between gap-3 mt-4">
-                    <span className="font-mono text-[11px] text-[#71717A]">
+                    <span className="font-mono text-[11px] text-[#737373]">
                       Practice submissions do not count against your official records.
                     </span>
                     <button
                       onClick={handleEvaluate}
                       disabled={evaluating}
-                      className="px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-[#0A0A0B] font-mono text-xs uppercase tracking-widest font-bold rounded-xl transition-all shadow-lg shadow-emerald-500/10 disabled:opacity-50 flex items-center gap-2 shrink-0"
+                      className="px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-[#171717] font-mono text-xs uppercase tracking-widest font-bold rounded-xl transition-all shadow-lg shadow-emerald-500/10 disabled:opacity-50 flex items-center gap-2 shrink-0"
                     >
                       {evaluating ? (
                         <>
@@ -439,12 +439,12 @@ export function PracticeAssignmentModal({
                             ? '🟢 READY FOR OFFICIAL ASSESSMENT'
                             : '🟡 PRACTICE NEEDED'}
                         </div>
-                        <h4 className="font-sans font-bold text-2xl text-white mt-1">
+                        <h4 className="font-sans font-bold text-2xl text-[#171717] mt-1">
                           Practice Score:{' '}
                           <span className={evaluation.score === 0 ? 'text-rose-400' : evaluation.is_ready ? 'text-emerald-400' : 'text-amber-400'}>
                             {evaluation.score}%
                           </span>{' '}
-                          <span className="text-xs text-[#A0A0A3] font-normal font-mono">
+                          <span className="text-xs text-[#737373] font-normal font-mono">
                             (Job Target: {evaluation.min_score}%)
                           </span>
                         </h4>
@@ -460,20 +460,20 @@ export function PracticeAssignmentModal({
                               navigate(`/test/${firstRequiredTestId}`);
                             }
                           }}
-                          className="px-5 py-2.5 bg-emerald-400 hover:bg-emerald-300 text-[#0A0A0B] font-mono text-xs uppercase tracking-widest font-bold rounded-xl transition-all shadow-lg shrink-0 flex items-center gap-1.5"
+                          className="px-5 py-2.5 bg-emerald-400 hover:bg-emerald-300 text-[#171717] font-mono text-xs uppercase tracking-widest font-bold rounded-xl transition-all shadow-lg shrink-0 flex items-center gap-1.5"
                         >
                           <span>🚀</span> Start Official Exam
                         </button>
                       )}
                     </div>
 
-                    <p className="text-sm text-white/90 leading-relaxed font-sans mb-4">
+                    <p className="text-sm text-[#262626] leading-relaxed font-sans mb-4">
                       {evaluation.summary}
                     </p>
 
                     {evaluation.complexity_analysis && (
-                      <div className="mb-4 font-mono text-xs text-[#A0A0A3] bg-black/40 p-2.5 rounded-xl border border-white/10">
-                        ⚡ Complexity: <span className="text-white font-bold">{evaluation.complexity_analysis}</span>
+                      <div className="mb-4 font-mono text-xs text-[#737373] bg-black/40 p-2.5 rounded-xl border border-white/10">
+                        ⚡ Complexity: <span className="text-[#171717] font-bold">{evaluation.complexity_analysis}</span>
                       </div>
                     )}
 
@@ -483,7 +483,7 @@ export function PracticeAssignmentModal({
                           <span className="font-mono text-[10px] uppercase tracking-widest text-emerald-400 font-bold block mb-1.5">
                             Key Strengths:
                           </span>
-                          <ul className="space-y-1 text-white/80 list-disc list-inside">
+                          <ul className="space-y-1 text-[#404040] list-disc list-inside">
                             {evaluation.strengths.map((s, idx) => (
                               <li key={idx}>{s}</li>
                             ))}
@@ -496,7 +496,7 @@ export function PracticeAssignmentModal({
                           <span className="font-mono text-[10px] uppercase tracking-widest text-amber-400 font-bold block mb-1.5">
                             Improvement Areas:
                           </span>
-                          <ul className="space-y-1 text-white/80 list-disc list-inside">
+                          <ul className="space-y-1 text-[#404040] list-disc list-inside">
                             {evaluation.improvements.map((imp, idx) => (
                               <li key={idx}>{imp}</li>
                             ))}
@@ -506,7 +506,7 @@ export function PracticeAssignmentModal({
                     </div>
 
                     {evaluation.readiness_tip && (
-                      <div className="mt-4 pt-3 border-t border-white/10 font-mono text-xs text-white/90">
+                      <div className="mt-4 pt-3 border-t border-white/10 font-mono text-xs text-[#262626]">
                         💡 {evaluation.readiness_tip}
                       </div>
                     )}

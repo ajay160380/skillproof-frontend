@@ -77,8 +77,8 @@ export const AIAssistantWidget: React.FC = () => {
   const formatMessage = (text: string) => {
     const safe = escapeHtml(text);
     return safe
-      .replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold text-white">$1</strong>')
-      .replace(/\*([^*\n]+?)\*/g, '<em class="italic text-emerald-300">$1</em>')
+      .replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold text-[#171717]">$1</strong>')
+      .replace(/\*([^*\n]+?)\*/g, '<em class="italic text-emerald-700">$1</em>')
       .replace(/^\s*[\*\-]\s+(.+)$/gm, '<li class="ml-4 list-disc text-gray-200 my-0.5">$1</li>')
       .replace(/^\s*(\d+)\.\s+(.+)$/gm, '<li class="ml-4 list-decimal text-gray-200 my-0.5">$2</li>');
   };
@@ -94,15 +94,15 @@ export const AIAssistantWidget: React.FC = () => {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 20, scale: 0.95 }}
               transition={{ type: "spring", stiffness: 400, damping: 30 }}
-              className="mb-4 w-80 sm:w-96 bg-[#111113] border border-[#2A2A2D] rounded-3xl overflow-hidden flex flex-col shadow-2xl"
+              className="mb-4 w-80 sm:w-96 bg-white border border-[#E5E7EB] rounded-3xl overflow-hidden flex flex-col shadow-2xl"
               style={{ height: '500px', maxHeight: 'calc(100vh - 120px)' }}
             >
               {/* Header */}
-              <div className="p-4 bg-[#141415] border-b border-[#2A2A2D] text-white flex items-center justify-between shadow-md z-10 relative">
+              <div className="p-4 bg-white border-b border-[#E5E7EB] text-[#171717] flex items-center justify-between shadow-md z-10 relative">
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 rounded-full bg-gradient-to-br from-verification to-emerald-400 p-0.5 shadow-inner">
-                    <div className="w-full h-full bg-[#0A0A0B] rounded-full flex items-center justify-center">
-                      <span className="text-white font-sans tracking-tight font-bold text-sm">S</span>
+                    <div className="w-full h-full bg-[#F5F5F5] rounded-full flex items-center justify-center">
+                      <span className="text-[#171717] font-sans tracking-tight font-bold text-sm">S</span>
                     </div>
                   </div>
                   <div>
@@ -112,14 +112,14 @@ export const AIAssistantWidget: React.FC = () => {
                 </div>
                 <button 
                   onClick={() => setIsOpen(false)}
-                  className="w-8 h-8 flex items-center justify-center rounded-full text-[#A0A0A3] hover:text-white hover:bg-[#1E1E21] transition-colors"
+                  className="w-8 h-8 flex items-center justify-center rounded-full text-[#737373] hover:text-[#171717] hover:bg-[#F0F2F5] transition-colors"
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
               </div>
 
               {/* Chat Area */}
-              <div className="flex-1 overflow-y-auto p-4 space-y-4 relative bg-[#0D0D0E]">
+              <div className="flex-1 overflow-y-auto p-4 space-y-4 relative bg-[#FAFAFA]">
                 {messages.map((msg) => (
                   <motion.div 
                     key={msg.id}
@@ -129,8 +129,8 @@ export const AIAssistantWidget: React.FC = () => {
                   >
                     <div className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm shadow-sm ${
                       msg.is_user 
-                        ? 'bg-emerald-500 text-[#0A0A0B] font-medium rounded-br-none' 
-                        : 'bg-[#18181B] border border-[#2A2A2D] text-white/90 rounded-bl-none'
+                        ? 'bg-emerald-500 text-[#171717] font-medium rounded-br-none' 
+                        : 'bg-white border border-[#E5E7EB] text-[#262626] rounded-bl-none'
                     }`}>
                       {msg.is_user ? (
                         <p className="leading-relaxed whitespace-pre-wrap">{msg.text}</p>
@@ -146,7 +146,7 @@ export const AIAssistantWidget: React.FC = () => {
                 
                 {isTyping && (
                   <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex justify-start">
-                    <div className="bg-[#18181B] border border-[#2A2A2D] rounded-2xl rounded-bl-none px-4 py-3 shadow-sm flex items-center gap-1.5">
+                    <div className="bg-white border border-[#E5E7EB] rounded-2xl rounded-bl-none px-4 py-3 shadow-sm flex items-center gap-1.5">
                       <div className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
                       <div className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
                       <div className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
@@ -158,12 +158,12 @@ export const AIAssistantWidget: React.FC = () => {
 
               {/* Quick Prompts (only show if few messages) */}
               {messages.length < 3 && !isTyping && (
-                <div className="px-4 pb-2 pt-2 bg-[#0D0D0E] flex flex-wrap gap-2">
+                <div className="px-4 pb-2 pt-2 bg-[#FAFAFA] flex flex-wrap gap-2">
                   {quickPrompts.map((prompt, i) => (
                     <button
                       key={i}
                       onClick={() => handleSend(prompt)}
-                      className="text-[10px] font-mono uppercase tracking-widest text-[#D4D4D8] bg-[#18181B] border border-[#2A2A2D] hover:border-emerald-500/50 hover:text-white px-3 py-1.5 rounded-full transition-all duration-300 cursor-pointer"
+                      className="text-[10px] font-mono uppercase tracking-widest text-[#404040] bg-white border border-[#E5E7EB] hover:border-emerald-500/50 hover:text-[#171717] px-3 py-1.5 rounded-full transition-all duration-300 cursor-pointer"
                     >
                       {prompt}
                     </button>
@@ -172,7 +172,7 @@ export const AIAssistantWidget: React.FC = () => {
               )}
 
               {/* Input Area */}
-              <div className="p-4 bg-[#141415] border-t border-[#2A2A2D]">
+              <div className="p-4 bg-white border-t border-[#E5E7EB]">
                 <form 
                   onSubmit={(e) => { e.preventDefault(); handleSend(inputValue); }}
                   className="relative flex items-center"
@@ -182,13 +182,13 @@ export const AIAssistantWidget: React.FC = () => {
                     value={inputValue}
                     onChange={(e) => setInputValue(e.target.value)}
                     placeholder="Ask about your skills..."
-                    className="w-full bg-[#18181B] border border-[#2A2A2D] rounded-full pl-4 pr-12 py-2.5 text-sm text-white placeholder-[#71717A] focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 shadow-inner transition-all"
+                    className="w-full bg-white border border-[#E5E7EB] rounded-full pl-4 pr-12 py-2.5 text-sm text-[#171717] placeholder-[#71717A] focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 shadow-inner transition-all"
                     disabled={isTyping}
                   />
                   <button 
                     type="submit" 
                     disabled={!inputValue.trim() || isTyping}
-                    className="absolute right-1 w-8 h-8 rounded-full bg-emerald-500 text-[#0A0A0B] flex items-center justify-center hover:bg-emerald-400 disabled:opacity-40 disabled:hover:bg-emerald-500 transition-colors shadow-md cursor-pointer"
+                    className="absolute right-1 w-8 h-8 rounded-full bg-emerald-500 text-[#171717] flex items-center justify-center hover:bg-emerald-400 disabled:opacity-40 disabled:hover:bg-emerald-500 transition-colors shadow-md cursor-pointer"
                   >
                     <svg className="w-4 h-4 ml-0.5 rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
                   </button>
@@ -210,12 +210,12 @@ export const AIAssistantWidget: React.FC = () => {
           
           <AnimatePresence mode="wait">
             {isOpen ? (
-              <motion.svg key="close" initial={{ opacity: 0, rotate: -90 }} animate={{ opacity: 1, rotate: 0 }} exit={{ opacity: 0, rotate: 90 }} className="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <motion.svg key="close" initial={{ opacity: 0, rotate: -90 }} animate={{ opacity: 1, rotate: 0 }} exit={{ opacity: 0, rotate: 90 }} className="w-6 h-6 text-[#171717]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </motion.svg>
             ) : (
               <motion.div key="open" initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.5 }} className="relative">
-                <span className="text-white text-2xl font-sans tracking-tight font-bold group-hover:scale-110 transition-transform block">S</span>
+                <span className="text-[#171717] text-2xl font-sans tracking-tight font-bold group-hover:scale-110 transition-transform block">S</span>
                 <div className="absolute -top-1 -right-2 w-3 h-3 hidden rounded-full border-2 border-ink  animate-pulse" />
               </motion.div>
             )}

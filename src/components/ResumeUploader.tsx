@@ -85,7 +85,7 @@ export function ResumeUploader({
       className={`relative border-2 border-dashed rounded-2xl p-8 text-center transition-all duration-300 overflow-hidden ${
         isDragging
           ? 'border-emerald-400 bg-emerald-500/10  scale-[1.01]'
-          : 'border-[#2A2A2D] bg-[#111113] hover:bg-[#1E1E21] hover:border-emerald-500/40'
+          : 'border-[#E5E7EB] bg-white hover:bg-[#F0F2F5] hover:border-emerald-500/40'
       } ${className}`}
     >
       <input
@@ -101,18 +101,18 @@ export function ResumeUploader({
         {isUploading ? (
           <div className="py-4 flex flex-col items-center gap-3">
             <Loader text="Uploading & AI Parsing..." size="sm" />
-            <p className="font-mono text-[10px] text-[#A0A0A3] tracking-wider animate-pulse">
+            <p className="font-mono text-[10px] text-[#737373] tracking-wider animate-pulse">
               Extracting skills & mapping assessments...
             </p>
           </div>
         ) : (
           <>
-            <div className={`w-16 h-16 rounded-2xl flex items-center justify-center transition-all duration-500 bg-gradient-to-tr from-emerald-500/20 to-brand-primary/20 border border-[#3A3A3D] shadow-lg group-hover:scale-105`}>
+            <div className={`w-16 h-16 rounded-2xl flex items-center justify-center transition-all duration-500 bg-gradient-to-tr from-emerald-500/20 to-brand-primary/20 border border-[#D4D4D8] shadow-lg group-hover:scale-105`}>
               <span className="text-3xl drop-shadow-md">📄</span>
             </div>
             
             <div>
-              <h3 className="font-sans tracking-tight text-xl text-white font-bold mb-1">
+              <h3 className="font-sans tracking-tight text-xl text-[#171717] font-bold mb-1">
                 {title}
               </h3>
               <p className="font-mono text-[10px] text-emerald-400/80 font-bold uppercase tracking-widest mb-4">
@@ -121,12 +121,12 @@ export function ResumeUploader({
               
               <label 
                 htmlFor="resume-upload" 
-                className="cursor-pointer bg-white hover:bg-[#E8E8EA] text-[#0A0A0B] font-mono text-xs font-bold uppercase tracking-widest px-7 py-3 rounded-xl  transition-all duration-300 inline-flex items-center gap-2 hover:scale-[1.02] active:scale-[0.98]"
+                className="cursor-pointer bg-[#171717] hover:bg-[#262626] text-white font-mono text-xs font-bold uppercase tracking-widest px-7 py-3 rounded-xl  transition-all duration-300 inline-flex items-center gap-2 hover:scale-[1.02] active:scale-[0.98]"
               >
                 <span>↑</span> {buttonText}
               </label>
               
-              <div className="mt-4 font-mono text-[9px] text-[#6A6A6D] uppercase tracking-[0.25em]">
+              <div className="mt-4 font-mono text-[9px] text-[#737373] uppercase tracking-[0.25em]">
                 DRAG & DROP RESUME HERE
               </div>
             </div>

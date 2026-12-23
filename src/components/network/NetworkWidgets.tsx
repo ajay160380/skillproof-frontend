@@ -83,17 +83,17 @@ export const NetworkDiscoveryWidget = () => {
   return (
     <div className="space-y-6">
       {/* Search Header */}
-      <div className="bg-[#111113] border border-[#2A2A2D] rounded-3xl p-6 md:p-8 shadow-sm">
+      <div className="bg-white border border-[#E5E7EB] rounded-3xl p-6 md:p-8 shadow-sm">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-6">
-          <div className="flex bg-[#141415] p-1 rounded-xl w-full md:w-auto border border-[#2A2A2D]">
+          <div className="flex bg-white p-1 rounded-xl w-full md:w-auto border border-[#E5E7EB]">
             {['all', 'candidate', 'recruiter'].map((r) => (
               <button
                 key={r}
                 onClick={() => setRole(r as any)}
                 className={`flex-1 md:px-6 py-2 rounded-lg font-mono text-[10px] uppercase tracking-widest font-bold transition-all ${
                   role === r
-                    ? 'bg-white shadow-sm text-[#0A0A0B]'
-                    : 'text-[#A0A0A3] hover:text-white'
+                    ? 'bg-white shadow-sm text-[#171717]'
+                    : 'text-[#737373] hover:text-[#171717]'
                 }`}
               >
                 {r === 'all' ? 'All Users' : r === 'candidate' ? 'Candidates' : 'Recruiters'}
@@ -104,7 +104,7 @@ export const NetworkDiscoveryWidget = () => {
 
         <form onSubmit={handleSearch} className="relative">
           <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-            <svg className="h-5 w-5 text-[#A0A0A3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="h-5 w-5 text-[#737373]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
           </div>
@@ -113,9 +113,9 @@ export const NetworkDiscoveryWidget = () => {
             placeholder="Search by name, company, or headline..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full pl-12 pr-24 py-4 bg-[#141415] border border-[#2A2A2D] rounded-xl focus:ring-2 focus:ring-brand-primary/50 focus:border-brand-primary outline-none text-white font-sans tracking-tight placeholder-white/30 transition-all"
+            className="w-full pl-12 pr-24 py-4 bg-white border border-[#E5E7EB] rounded-xl focus:ring-2 focus:ring-brand-primary/50 focus:border-brand-primary outline-none text-[#171717] font-sans tracking-tight placeholder-white/30 transition-all"
           />
-          <button type="submit" className="absolute inset-y-2 right-2 bg-[#1E1E21] text-white px-6 rounded-lg font-mono text-[10px] uppercase font-bold tracking-widest hover:bg-white/20 transition-colors">
+          <button type="submit" className="absolute inset-y-2 right-2 bg-[#F0F2F5] text-[#171717] px-6 rounded-lg font-mono text-[10px] uppercase font-bold tracking-widest hover:bg-white/20 transition-colors">
             Search
           </button>
         </form>
@@ -123,32 +123,32 @@ export const NetworkDiscoveryWidget = () => {
 
       {/* Results Grid */}
       {loading ? (
-        <div className="text-center py-20 bg-[#111113] rounded-2xl border border-[#2A2A2D]">
-          <div className="w-8 h-8 border-4 border-[#2A2A2D] border-t-white rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="font-mono text-[10px] uppercase tracking-widest text-[#A0A0A3]">Discovering network...</p>
+        <div className="text-center py-20 bg-white rounded-2xl border border-[#E5E7EB]">
+          <div className="w-8 h-8 border-4 border-[#E5E7EB] border-t-white rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="font-mono text-[10px] uppercase tracking-widest text-[#737373]">Discovering network...</p>
         </div>
       ) : users.length === 0 ? (
-        <div className="text-center py-20 bg-[#111113] rounded-2xl border border-dashed border-[#2A2A2D]">
+        <div className="text-center py-20 bg-white rounded-2xl border border-dashed border-[#E5E7EB]">
           <span className="text-5xl mb-4 block opacity-30">🌐</span>
-          <h3 className="font-sans tracking-tight text-xl font-bold text-white mb-2">No users found</h3>
-          <p className="font-mono text-[10px] uppercase tracking-widest text-[#A0A0A3]">Try adjusting your search terms or filters.</p>
+          <h3 className="font-sans tracking-tight text-xl font-bold text-[#171717] mb-2">No users found</h3>
+          <p className="font-mono text-[10px] uppercase tracking-widest text-[#737373]">Try adjusting your search terms or filters.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {users.map((user) => (
-            <motion.div key={user.id} variants={itemVariants} className="bg-[#111113] border border-[#2A2A2D] rounded-3xl p-6 flex flex-col justify-between hover:border-[#3A3A3D] hover:shadow-lg transition-all group">
+            <motion.div key={user.id} variants={itemVariants} className="bg-white border border-[#E5E7EB] rounded-3xl p-6 flex flex-col justify-between hover:border-[#D4D4D8] hover:shadow-lg transition-all group">
               <div>
                 <div className="flex justify-between items-start mb-4">
-                  <div className="w-14 h-14 rounded-full bg-[#1E1E21] flex items-center justify-center border border-[#3A3A3D] text-xl font-sans tracking-tight text-white font-bold">
+                  <div className="w-14 h-14 rounded-full bg-[#F0F2F5] flex items-center justify-center border border-[#D4D4D8] text-xl font-sans tracking-tight text-[#171717] font-bold">
                     {(user.full_name || user.username)[0].toUpperCase()}
                   </div>
-                  <div className="bg-[#141415] border border-[#2A2A2D] rounded-full px-3 py-1 flex items-center gap-1.5 shadow-sm">
+                  <div className="bg-white border border-[#E5E7EB] rounded-full px-3 py-1 flex items-center gap-1.5 shadow-sm">
                     <span className="w-1.5 h-1.5 bg-brand-primary rounded-full"></span>
-                    <span className="font-mono text-[8px] uppercase tracking-widest text-[#D4D4D8] font-bold">{user.role}</span>
+                    <span className="font-mono text-[8px] uppercase tracking-widest text-[#404040] font-bold">{user.role}</span>
                   </div>
                 </div>
-                <h3 className="font-sans tracking-tight text-lg font-bold text-white mb-1 group-hover:text-brand-primary transition-colors">{user.full_name || user.username}</h3>
-                <p className="text-xs text-[#A0A0A3] font-mono tracking-wide">{user.headline || 'Open to opportunities'}</p>
+                <h3 className="font-sans tracking-tight text-lg font-bold text-[#171717] mb-1 group-hover:text-brand-primary transition-colors">{user.full_name || user.username}</h3>
+                <p className="text-xs text-[#737373] font-mono tracking-wide">{user.headline || 'Open to opportunities'}</p>
               </div>
               
               <div className="mt-8">
@@ -160,13 +160,13 @@ export const NetworkDiscoveryWidget = () => {
                     onClick={() => toggleFollow(user.id)}
                     className={`flex-1 py-2.5 rounded-xl font-mono text-[10px] uppercase font-bold tracking-widest transition-all ${
                       followingIds.has(user.id) 
-                        ? 'bg-[#1E1E21] border border-[#3A3A3D] text-white hover:bg-white/20' 
-                        : 'bg-[#1E1E21] border border-[#3A3A3D] text-white hover:bg-white/20 hover:border-brand-primary/50 hover:'
+                        ? 'bg-[#F0F2F5] border border-[#D4D4D8] text-[#171717] hover:bg-white/20' 
+                        : 'bg-[#F0F2F5] border border-[#D4D4D8] text-[#171717] hover:bg-white/20 hover:border-brand-primary/50 hover:'
                     }`}
                   >
                     {followingIds.has(user.id) ? '✓ Following' : '+ Follow'}
                   </button>
-                  <button onClick={() => handleMessage(user.id)} className="w-10 h-10 rounded-xl bg-[#1E1E21] border border-[#3A3A3D] flex items-center justify-center text-[#D4D4D8] hover:bg-brand-primary hover:border-brand-primary hover:text-white transition-all">
+                  <button onClick={() => handleMessage(user.id)} className="w-10 h-10 rounded-xl bg-[#F0F2F5] border border-[#D4D4D8] flex items-center justify-center text-[#404040] hover:bg-brand-primary hover:border-brand-primary hover:text-[#171717] transition-all">
                     💬
                   </button>
                 </div>
@@ -213,25 +213,25 @@ export const PostComponent = ({ post, onLike, onDelete }: { post: any, onLike: (
   };
 
   return (
-    <motion.div variants={itemVariants} className="bg-[#111113] border border-[#2A2A2D] rounded-3xl p-6 shadow-sm mb-6">
+    <motion.div variants={itemVariants} className="bg-white border border-[#E5E7EB] rounded-3xl p-6 shadow-sm mb-6">
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-center gap-3">
           {post.author_detail?.avatar_url ? (
-            <img src={post.author_detail.avatar_url} alt="author" className="w-10 h-10 rounded-full object-cover border border-[#3A3A3D]" />
+            <img src={post.author_detail.avatar_url} alt="author" className="w-10 h-10 rounded-full object-cover border border-[#D4D4D8]" />
           ) : (
-            <div className="w-10 h-10 rounded-full bg-[#1E1E21] flex items-center justify-center font-sans tracking-tight font-bold text-white">
+            <div className="w-10 h-10 rounded-full bg-[#F0F2F5] flex items-center justify-center font-sans tracking-tight font-bold text-[#171717]">
               {(post.author_detail?.full_name || post.author_detail?.username || 'U')[0].toUpperCase()}
             </div>
           )}
           <div>
-            <a href={`/profile/${post.author_detail?.username}`} className="font-sans tracking-tight font-bold text-white text-sm hover:text-brand-primary transition-colors">
+            <a href={`/profile/${post.author_detail?.username}`} className="font-sans tracking-tight font-bold text-[#171717] text-sm hover:text-brand-primary transition-colors">
               {post.author_detail?.full_name || post.author_detail?.username}
             </a>
-            <p className="font-mono text-[9px] text-[#A0A0A3] uppercase tracking-widest">{post.author_detail?.company_name || 'Candidate'}</p>
+            <p className="font-mono text-[9px] text-[#737373] uppercase tracking-widest">{post.author_detail?.company_name || 'Candidate'}</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <span className="font-mono text-[8px] text-[#A0A0A3] uppercase tracking-widest">{new Date(post.created_at).toLocaleDateString()}</span>
+          <span className="font-mono text-[8px] text-[#737373] uppercase tracking-widest">{new Date(post.created_at).toLocaleDateString()}</span>
           {isAuthor && (
             <button onClick={() => onDelete(post.id)} className="text-red-400 hover:text-red-600 transition-colors font-mono text-[9px] uppercase tracking-widest font-bold flex items-center gap-1">
               <span>🗑️</span> Delete
@@ -240,60 +240,60 @@ export const PostComponent = ({ post, onLike, onDelete }: { post: any, onLike: (
         </div>
       </div>
       
-      <p className="font-sans tracking-tight text-white/80 text-sm mb-4 whitespace-pre-wrap">{post.content}</p>
+      <p className="font-sans tracking-tight text-[#404040] text-sm mb-4 whitespace-pre-wrap">{post.content}</p>
       
       {post.image && (
-        <div className="mb-4 rounded-xl overflow-hidden border border-[#2A2A2D]">
+        <div className="mb-4 rounded-xl overflow-hidden border border-[#E5E7EB]">
           <img src={post.image} alt="Post content" className="w-full max-h-96 object-cover" />
         </div>
       )}
       
       {post.linked_badge_detail && (
-        <div className="mb-4 p-4 rounded-xl bg-[#141415] border border-[#2A2A2D] flex items-center gap-4">
-          <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center text-2xl shadow-sm border border-[#2A2A2D]">
+        <div className="mb-4 p-4 rounded-xl bg-white border border-[#E5E7EB] flex items-center gap-4">
+          <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center text-2xl shadow-sm border border-[#E5E7EB]">
             🏅
           </div>
           <div>
             <p className="font-mono text-[9px] uppercase tracking-widest text-brand-primary font-bold mb-0.5">Verified Credential</p>
-            <p className="font-sans tracking-tight font-bold text-white text-sm">{post.linked_badge_detail.skill_category?.name}</p>
-            <p className="font-mono text-[10px] text-[#A0A0A3]">Score: {post.linked_badge_detail.score}/100</p>
+            <p className="font-sans tracking-tight font-bold text-[#171717] text-sm">{post.linked_badge_detail.skill_category?.name}</p>
+            <p className="font-mono text-[10px] text-[#737373]">Score: {post.linked_badge_detail.score}/100</p>
           </div>
         </div>
       )}
 
-      <div className="flex items-center gap-6 border-t border-[#2A2A2D] pt-4">
-        <button onClick={() => onLike(post.id)} className={`flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest font-bold transition-colors ${post.is_liked ? 'text-pink-500' : 'text-[#A0A0A3] hover:text-white'}`}>
+      <div className="flex items-center gap-6 border-t border-[#E5E7EB] pt-4">
+        <button onClick={() => onLike(post.id)} className={`flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest font-bold transition-colors ${post.is_liked ? 'text-pink-500' : 'text-[#737373] hover:text-[#171717]'}`}>
           <span className="text-sm">{post.is_liked ? '❤️' : '🤍'}</span> {post.likes_count || 0}
         </button>
-        <button onClick={() => setShowComments(!showComments)} className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest font-bold text-[#A0A0A3] hover:text-white transition-colors">
+        <button onClick={() => setShowComments(!showComments)} className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest font-bold text-[#737373] hover:text-[#171717] transition-colors">
           <span className="text-sm">💬</span> {post.comments_count || 0}
         </button>
       </div>
 
       {showComments && (
-        <div className="mt-4 pt-4 border-t border-[#2A2A2D]">
+        <div className="mt-4 pt-4 border-t border-[#E5E7EB]">
           <form onSubmit={handleAddComment} className="flex gap-2 mb-4">
             <input 
               type="text" 
               value={newComment}
               onChange={(e) => setNewComment(e.target.value)}
               placeholder="Add a comment..." 
-              className="flex-1 bg-[#18181B] border border-[#2A2A2D] rounded-xl px-4 py-2 font-sans tracking-tight text-sm text-white focus:outline-none focus:border-emerald-500 transition-colors placeholder-[#71717A]"
+              className="flex-1 bg-white border border-[#E5E7EB] rounded-xl px-4 py-2 font-sans tracking-tight text-sm text-[#171717] focus:outline-none focus:border-emerald-500 transition-colors placeholder-[#71717A]"
             />
-            <button type="submit" className="bg-emerald-500 hover:bg-emerald-400 text-[#0A0A0B] font-mono text-[10px] font-bold uppercase tracking-wider px-4 py-2 rounded-xl transition-all active:scale-95 cursor-pointer">Post</button>
+            <button type="submit" className="bg-emerald-500 hover:bg-emerald-400 text-[#171717] font-mono text-[10px] font-bold uppercase tracking-wider px-4 py-2 rounded-xl transition-all active:scale-95 cursor-pointer">Post</button>
           </form>
           <div className="space-y-3">
             {comments.map(c => (
               <div key={c.id} className="flex gap-2 text-sm">
-                <div className="w-6 h-6 rounded-full bg-[#1E1E21] flex items-center justify-center shrink-0 mt-1 text-white font-bold text-xs">
+                <div className="w-6 h-6 rounded-full bg-[#F0F2F5] flex items-center justify-center shrink-0 mt-1 text-[#171717] font-bold text-xs">
                   {(c.author_detail?.full_name || 'U')[0].toUpperCase()}
                 </div>
-                <div className="bg-[#141415] rounded-xl rounded-tl-none p-3 flex-1 border border-[#2A2A2D]">
+                <div className="bg-white rounded-xl rounded-tl-none p-3 flex-1 border border-[#E5E7EB]">
                   <div className="flex justify-between items-start mb-1">
-                    <span className="font-sans tracking-tight font-bold text-xs text-white">{c.author_detail?.full_name}</span>
-                    <span className="font-mono text-[8px] text-[#A0A0A3]">{new Date(c.created_at).toLocaleDateString()}</span>
+                    <span className="font-sans tracking-tight font-bold text-xs text-[#171717]">{c.author_detail?.full_name}</span>
+                    <span className="font-mono text-[8px] text-[#737373]">{new Date(c.created_at).toLocaleDateString()}</span>
                   </div>
-                  <p className="font-sans tracking-tight text-sm text-white/80">{c.content}</p>
+                  <p className="font-sans tracking-tight text-sm text-[#404040]">{c.content}</p>
                 </div>
               </div>
             ))}
@@ -374,17 +374,17 @@ export const FeedWidget = ({ authorId, hidePostInput = false }: { authorId?: str
   return (
     <div className="max-w-2xl mx-auto">
       {!hidePostInput && (
-        <div className="bg-[#111113] border border-[#2A2A2D] rounded-3xl p-6 shadow-xl mb-8">
+        <div className="bg-white border border-[#E5E7EB] rounded-3xl p-6 shadow-xl mb-8">
           <form onSubmit={handlePost}>
             <textarea
               value={content}
               onChange={(e) => setContent(e.target.value)}
               placeholder="Share an update, achievement, or question..."
-              className="w-full bg-[#18181B] border border-[#2A2A2D] focus:border-emerald-500/60 focus:ring-1 focus:ring-emerald-500/30 rounded-2xl p-4 font-sans tracking-tight text-white placeholder-[#71717A] outline-none min-h-[110px] resize-none mb-4 transition-all"
+              className="w-full bg-white border border-[#E5E7EB] focus:border-emerald-500/60 focus:ring-1 focus:ring-emerald-500/30 rounded-2xl p-4 font-sans tracking-tight text-[#171717] placeholder-[#71717A] outline-none min-h-[110px] resize-none mb-4 transition-all"
             />
             {image && (
               <div className="relative mb-4 inline-block">
-                <img src={URL.createObjectURL(image)} alt="Preview" className="max-h-48 rounded-xl border border-[#2A2A2D]" />
+                <img src={URL.createObjectURL(image)} alt="Preview" className="max-h-48 rounded-xl border border-[#E5E7EB]" />
                 <button 
                   type="button" 
                   onClick={() => setImage(null)}
@@ -406,7 +406,7 @@ export const FeedWidget = ({ authorId, hidePostInput = false }: { authorId?: str
                 <button 
                   type="button" 
                   onClick={() => fileInputRef.current?.click()}
-                  className="px-4 py-2.5 rounded-xl bg-[#1E1E21] hover:bg-[#2A2A2D] border border-[#2A2A2D] text-[#D4D4D8] hover:text-white transition-all flex items-center gap-2 group cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl bg-[#F0F2F5] hover:bg-[#E5E7EB] border border-[#E5E7EB] text-[#404040] hover:text-[#171717] transition-all flex items-center gap-2 group cursor-pointer"
                 >
                   <span className="text-base group-hover:scale-110 transition-transform">📷</span>
                   <span className="font-mono text-[10px] uppercase tracking-widest font-bold">Image</span>
@@ -415,7 +415,7 @@ export const FeedWidget = ({ authorId, hidePostInput = false }: { authorId?: str
               <button 
                 type="submit" 
                 disabled={!content.trim() && !image}
-                className="bg-emerald-500 hover:bg-emerald-400 text-[#0A0A0B] font-mono text-xs font-bold uppercase tracking-wider px-6 py-2.5 rounded-xl transition-all shadow-md active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100 cursor-pointer"
+                className="bg-emerald-500 hover:bg-emerald-400 text-[#171717] font-mono text-xs font-bold uppercase tracking-wider px-6 py-2.5 rounded-xl transition-all shadow-md active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100 cursor-pointer"
               >
                 Post
               </button>
@@ -426,13 +426,13 @@ export const FeedWidget = ({ authorId, hidePostInput = false }: { authorId?: str
 
       {loading ? (
         <div className="text-center py-12">
-          <p className="font-mono text-[10px] uppercase tracking-widest text-[#A0A0A3]">Loading feed...</p>
+          <p className="font-mono text-[10px] uppercase tracking-widest text-[#737373]">Loading feed...</p>
         </div>
       ) : posts.length === 0 ? (
-        <div className="text-center py-14 bg-[#111113] rounded-3xl border border-dashed border-[#2A2A2D]">
+        <div className="text-center py-14 bg-white rounded-3xl border border-dashed border-[#E5E7EB]">
           <span className="text-4xl mb-4 block opacity-60">📭</span>
-          <h3 className="font-sans tracking-tight text-lg font-bold text-white mb-1.5">Your feed is empty</h3>
-          <p className="font-mono text-[10px] uppercase tracking-widest text-[#A0A0A3]">Follow more candidates to see their updates here.</p>
+          <h3 className="font-sans tracking-tight text-lg font-bold text-[#171717] mb-1.5">Your feed is empty</h3>
+          <p className="font-mono text-[10px] uppercase tracking-widest text-[#737373]">Follow more candidates to see their updates here.</p>
         </div>
       ) : (
         <motion.div initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.1 } } }}>
@@ -489,41 +489,41 @@ export const FollowersWidget = () => {
 
   if (followers.length === 0) {
     return (
-      <div className="text-center py-14 bg-[#111113] rounded-3xl border border-dashed border-[#2A2A2D]">
+      <div className="text-center py-14 bg-white rounded-3xl border border-dashed border-[#E5E7EB]">
         <span className="text-4xl mb-4 block opacity-60">👥</span>
-        <h3 className="font-sans tracking-tight text-lg font-bold text-white mb-1.5">No followers yet</h3>
-        <p className="font-mono text-[10px] uppercase tracking-widest text-[#A0A0A3]">When recruiters or candidates follow you, they will appear here.</p>
+        <h3 className="font-sans tracking-tight text-lg font-bold text-[#171717] mb-1.5">No followers yet</h3>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-[#737373]">When recruiters or candidates follow you, they will appear here.</p>
       </div>
     );
   }
 
   return (
-    <div className="bg-[#111113] border border-[#2A2A2D] rounded-3xl p-6 md:p-8 shadow-xl">
+    <div className="bg-white border border-[#E5E7EB] rounded-3xl p-6 md:p-8 shadow-xl">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {followers.map(follow => {
           const follower = follow.follower_detail;
           if (!follower) return null;
           return (
-            <motion.div key={follow.id} variants={itemVariants} className="bg-[#141415] p-6 rounded-2xl border border-[#2A2A2D] shadow-sm flex items-start gap-4 hover:border-[#3A3A3D] transition-colors">
+            <motion.div key={follow.id} variants={itemVariants} className="bg-white p-6 rounded-2xl border border-[#E5E7EB] shadow-sm flex items-start gap-4 hover:border-[#D4D4D8] transition-colors">
               {follower.avatar_url ? (
-                <img src={follower.avatar_url} alt={follower.full_name} className="w-12 h-12 rounded-full object-cover border border-[#2A2A2D]" />
+                <img src={follower.avatar_url} alt={follower.full_name} className="w-12 h-12 rounded-full object-cover border border-[#E5E7EB]" />
               ) : (
-                <div className="w-12 h-12 rounded-full bg-[#1E1E21] border border-[#2A2A2D] flex items-center justify-center font-sans tracking-tight font-bold text-white shrink-0">
+                <div className="w-12 h-12 rounded-full bg-[#F0F2F5] border border-[#E5E7EB] flex items-center justify-center font-sans tracking-tight font-bold text-[#171717] shrink-0">
                   {(follower.full_name || follower.username || 'U')[0].toUpperCase()}
                 </div>
               )}
               <div className="flex-1 min-w-0">
-                <a href={`/profile/${follower.username}`} className="font-sans tracking-tight font-bold text-white hover:text-emerald-400 transition-colors block truncate">
+                <a href={`/profile/${follower.username}`} className="font-sans tracking-tight font-bold text-[#171717] hover:text-emerald-400 transition-colors block truncate">
                   {follower.full_name || follower.username}
                 </a>
-                <p className="font-mono text-[10px] text-[#A0A0A3] mt-0.5 truncate capitalize">{follower.company_name || follower.role}</p>
-                <p className="font-mono text-[8px] uppercase tracking-widest text-[#71717A] mt-2">
+                <p className="font-mono text-[10px] text-[#737373] mt-0.5 truncate capitalize">{follower.company_name || follower.role}</p>
+                <p className="font-mono text-[8px] uppercase tracking-widest text-[#737373] mt-2">
                   Followed on {new Date(follow.created_at).toLocaleDateString()}
                 </p>
               </div>
               <button
                 onClick={() => handleMessage(follower.id)}
-                className="w-10 h-10 flex-shrink-0 flex items-center justify-center bg-[#1E1E21] hover:bg-[#2A2A2D] text-white border border-[#2A2A2D] rounded-xl transition-colors active:scale-95 self-center cursor-pointer"
+                className="w-10 h-10 flex-shrink-0 flex items-center justify-center bg-[#F0F2F5] hover:bg-[#E5E7EB] text-[#171717] border border-[#E5E7EB] rounded-xl transition-colors active:scale-95 self-center cursor-pointer"
                 title="Message"
               >
                 💬

@@ -26,9 +26,9 @@ function formatInline(text: string): string {
   if (!text) return '';
   return escapeHtml(text)
     .replace(/-&gt;/g, '→')
-    .replace(/\*\*(.+?)\*\*/g, '<strong class="text-white font-semibold">$1</strong>')
-    .replace(/\*([^*\n]+?)\*/g, '<em class="text-emerald-300 not-italic font-medium">$1</em>')
-    .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 bg-[#0A0A0B] text-emerald-400 font-mono text-xs rounded border border-[#2A2A2D]">$1</code>');
+    .replace(/\*\*(.+?)\*\*/g, '<strong class="text-[#171717] font-semibold">$1</strong>')
+    .replace(/\*([^*\n]+?)\*/g, '<em class="text-emerald-700 not-italic font-medium">$1</em>')
+    .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 bg-[#F5F5F5] text-emerald-400 font-mono text-xs rounded border border-[#E5E7EB]">$1</code>');
 }
 
 function parseQuestions(text: string): ParsedQuestion[] | null {
@@ -94,10 +94,10 @@ export function AIPrepGuideView({ guideText, onDismiss }: AIPrepGuideViewProps) 
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="mb-8 p-6 bg-[#18181B] border border-emerald-500/30 rounded-3xl shadow-xl space-y-6"
+      className="mb-8 p-6 bg-white border border-emerald-500/30 rounded-3xl shadow-xl space-y-6"
     >
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#2A2A2D] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E7EB] pb-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="font-mono text-[10px] uppercase tracking-widest text-emerald-400 font-bold bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded-full flex items-center gap-1.5">
@@ -105,7 +105,7 @@ export function AIPrepGuideView({ guideText, onDismiss }: AIPrepGuideViewProps) 
               AI Interview Preparation Guide
             </span>
           </div>
-          <h4 className="font-sans font-bold text-lg text-white">
+          <h4 className="font-sans font-bold text-lg text-[#171717]">
             Targeted Technical Questions & Strategy
           </h4>
         </div>
@@ -113,7 +113,7 @@ export function AIPrepGuideView({ guideText, onDismiss }: AIPrepGuideViewProps) 
         <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={handleCopy}
-            className="px-3.5 py-1.5 rounded-xl bg-[#27272A] hover:bg-[#3F3F46] border border-[#3F3F46] font-mono text-xs text-[#D4D4D8] hover:text-white transition-all flex items-center gap-1.5"
+            className="px-3.5 py-1.5 rounded-xl bg-[#F0F2F5] hover:bg-[#E5E7EB] border border-[#D4D4D8] font-mono text-xs text-[#404040] hover:text-[#171717] transition-all flex items-center gap-1.5"
           >
             <span>{copied ? '✓' : '📋'}</span>
             <span>{copied ? 'Copied' : 'Copy'}</span>
@@ -121,7 +121,7 @@ export function AIPrepGuideView({ guideText, onDismiss }: AIPrepGuideViewProps) 
           {onDismiss && (
             <button
               onClick={onDismiss}
-              className="w-8 h-8 rounded-xl bg-[#27272A] hover:bg-[#3F3F46] border border-[#3F3F46] text-[#A0A0A3] hover:text-white transition-all flex items-center justify-center font-bold text-sm"
+              className="w-8 h-8 rounded-xl bg-[#F0F2F5] hover:bg-[#E5E7EB] border border-[#D4D4D8] text-[#737373] hover:text-[#171717] transition-all flex items-center justify-center font-bold text-sm"
               title="Close guide"
             >
               ✕
@@ -136,31 +136,31 @@ export function AIPrepGuideView({ guideText, onDismiss }: AIPrepGuideViewProps) 
           {parsedQuestions.map((q, idx) => (
             <div
               key={idx}
-              className="p-5 bg-[#141415] border border-[#2A2A2D] hover:border-emerald-500/40 rounded-2xl transition-all duration-300 space-y-3"
+              className="p-5 bg-white border border-[#E5E7EB] hover:border-emerald-500/40 rounded-2xl transition-all duration-300 space-y-3"
             >
               {/* Question Header */}
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
                   {q.qNum}
                 </span>
-                <span className="font-mono text-[10px] text-[#71717A] uppercase tracking-wider">
+                <span className="font-mono text-[10px] text-[#737373] uppercase tracking-wider">
                   Technical Drill
                 </span>
               </div>
 
               {/* Question Statement */}
-              <h5 className="font-sans font-bold text-base sm:text-lg text-white leading-snug">
+              <h5 className="font-sans font-bold text-base sm:text-lg text-[#171717] leading-snug">
                 "{q.qText}"
               </h5>
 
               {/* Tip / Strategic Response Guide */}
               {q.tip && (
-                <div className="p-4 bg-[#1E1E21] border border-emerald-500/20 rounded-xl space-y-1.5">
+                <div className="p-4 bg-[#F0F2F5] border border-emerald-500/20 rounded-xl space-y-1.5">
                   <div className="font-mono text-[10px] uppercase tracking-wider text-emerald-400 font-bold flex items-center gap-1.5">
                     <span>💡</span> Pro-Tip & Strategic Approach
                   </div>
                   <p
-                    className="text-xs sm:text-sm text-[#D4D4D8] leading-relaxed font-sans"
+                    className="text-xs sm:text-sm text-[#404040] leading-relaxed font-sans"
                     dangerouslySetInnerHTML={{ __html: formatInline(q.tip) }}
                   />
                 </div>
@@ -170,18 +170,18 @@ export function AIPrepGuideView({ guideText, onDismiss }: AIPrepGuideViewProps) 
         </div>
       ) : (
         /* Fallback Formatted View with Clean Inline Styling (No raw **) */
-        <div className="p-5 bg-[#141415] border border-[#2A2A2D] rounded-2xl space-y-3">
+        <div className="p-5 bg-white border border-[#E5E7EB] rounded-2xl space-y-3">
           {guideText.split('\n').map((line, i) => {
             const trimmed = line.trim();
             if (!trimmed) return <div key={i} className="h-1" />;
             if (trimmed === '---') {
-              return <hr key={i} className="border-[#2A2A2D] my-3" />;
+              return <hr key={i} className="border-[#E5E7EB] my-3" />;
             }
 
             return (
               <p
                 key={i}
-                className="text-sm text-[#D4D4D8] leading-relaxed font-sans"
+                className="text-sm text-[#404040] leading-relaxed font-sans"
                 dangerouslySetInnerHTML={{ __html: formatInline(trimmed) }}
               />
             );

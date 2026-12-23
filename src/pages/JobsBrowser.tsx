@@ -109,7 +109,7 @@ export function JobsBrowser() {
       className="flex-1 bg-mesh min-h-screen"
     >
       {/* Hero Banner */}
-      <div className="relative overflow-hidden bg-[#0A0A0B] text-white mb-8 border-b-4 border-verification">
+      <div className="relative overflow-hidden bg-[#F5F5F5] text-[#171717] mb-8 border-b-4 border-verification">
         <div className="absolute inset-0 opacity-10" style={{
           backgroundImage: `repeating-linear-gradient(0deg, transparent, transparent 40px, #ffffff 40px, #ffffff 41px), repeating-linear-gradient(90deg, transparent, transparent 40px, #ffffff 40px, #ffffff 41px)`,
         }} />
@@ -136,7 +136,7 @@ export function JobsBrowser() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="text-[#A0A0A3] text-sm md:text-base font-light max-w-2xl leading-relaxed"
+            className="text-[#737373] text-sm md:text-base font-light max-w-2xl leading-relaxed"
           >
             Roles unlock automatically as you pass required proctored assessments. Recruiter screening is automated with your cryptographically verified test score.
           </motion.p>
@@ -144,12 +144,12 @@ export function JobsBrowser() {
           {/* Quick Metrics */}
           <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl">
             <div className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
-              <span className="font-mono text-[10px] uppercase tracking-widest text-[#A0A0A3] block">Total Roles</span>
-              <span className="font-sans text-2xl font-bold text-white mt-1 block">{jobs.length}</span>
+              <span className="font-mono text-[10px] uppercase tracking-widest text-[#737373] block">Total Roles</span>
+              <span className="font-sans text-2xl font-bold text-[#171717] mt-1 block">{jobs.length}</span>
             </div>
             <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 backdrop-blur-sm">
               <span className="font-mono text-[10px] uppercase tracking-widest text-emerald-400 block">Eligible to Apply</span>
-              <span className="font-sans text-2xl font-bold text-emerald-300 mt-1 block">{eligibleCount}</span>
+              <span className="font-sans text-2xl font-bold text-emerald-700 mt-1 block">{eligibleCount}</span>
             </div>
             <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 backdrop-blur-sm">
               <span className="font-mono text-[10px] uppercase tracking-widest text-amber-400 block">Test Needed</span>
@@ -175,7 +175,7 @@ export function JobsBrowser() {
               placeholder="Search by role or company..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-11 pr-4 py-3 bg-white border border-[#2A2A2D]/20 rounded-xl font-mono text-sm focus:outline-none focus:border-verification focus:ring-2 focus:ring-verification/20 transition-all shadow-sm"
+              className="w-full pl-11 pr-4 py-3 bg-white border border-[#E5E7EB]/20 rounded-xl font-mono text-sm focus:outline-none focus:border-verification focus:ring-2 focus:ring-verification/20 transition-all shadow-sm"
             />
           </div>
 
@@ -185,8 +185,8 @@ export function JobsBrowser() {
               onClick={() => setFilter('all')}
               className={`px-4 py-2 rounded-xl font-mono text-xs uppercase tracking-wider transition-all font-bold ${
                 filter === 'all'
-                  ? 'bg-[#0A0A0B] text-white shadow-md'
-                  : 'bg-white border border-[#2A2A2D]/20 text-[#0A0A0B]/70 hover:bg-gray-100'
+                  ? 'bg-[#F5F5F5] text-[#171717] shadow-md'
+                  : 'bg-white border border-[#E5E7EB]/20 text-[#171717]/70 hover:bg-gray-100'
               }`}
             >
               All Roles ({jobs.length})
@@ -216,7 +216,7 @@ export function JobsBrowser() {
                 onClick={() => setFilter('applied')}
                 className={`px-4 py-2 rounded-xl font-mono text-xs uppercase tracking-wider transition-all font-bold flex items-center gap-1.5 ${
                   filter === 'applied'
-                    ? 'bg-purple-600 text-white shadow-md'
+                    ? 'bg-purple-600 text-[#171717] shadow-md'
                     : 'bg-purple-500/10 text-purple-700 border border-purple-500/30 hover:bg-purple-500/20'
                 }`}
               >
@@ -258,7 +258,7 @@ export function JobsBrowser() {
                   <div>
                     {/* Header: Company & Eligibility Pill */}
                     <div className="flex justify-between items-start mb-4 gap-2">
-                      <span className="font-mono text-xs font-bold text-[#0A0A0B]/70 bg-gray-100 px-3 py-1 rounded-full">
+                      <span className="font-mono text-xs font-bold text-[#171717]/70 bg-gray-100 px-3 py-1 rounded-full">
                         {job.company_name}
                       </span>
                       {hasApplied ? (
@@ -276,12 +276,12 @@ export function JobsBrowser() {
                       )}
                     </div>
 
-                    <h3 className="font-sans text-xl font-bold text-[#0A0A0B] leading-tight mb-2 group-hover:text-emerald-600 transition-colors">
+                    <h3 className="font-sans text-xl font-bold text-[#171717] leading-tight mb-2 group-hover:text-emerald-600 transition-colors">
                       {job.role_title}
                     </h3>
 
                     {/* Metadata tags */}
-                    <div className="flex flex-wrap gap-2 text-xs font-mono text-[#0A0A0B]/60 mb-4">
+                    <div className="flex flex-wrap gap-2 text-xs font-mono text-[#171717]/60 mb-4">
                       {job.location && <span className="bg-gray-50 border border-gray-200 px-2 py-0.5 rounded-md">📍 {job.location}</span>}
                       {job.salary_range && <span className="bg-gray-50 border border-gray-200 px-2 py-0.5 rounded-md">💰 {job.salary_range}</span>}
                       <span className="bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold px-2 py-0.5 rounded-md">
@@ -326,7 +326,7 @@ export function JobsBrowser() {
 
                     {/* Required tests pills */}
                     <div className="space-y-1 mb-6">
-                      <div className="text-[10px] font-mono text-[#0A0A0B]/50 uppercase tracking-widest">Required Tests:</div>
+                      <div className="text-[10px] font-mono text-[#171717]/50 uppercase tracking-widest">Required Tests:</div>
                       <div className="flex flex-wrap gap-1.5">
                         {job.required_tests.map(test => {
                           const completed = elig?.completed_tests?.find(c => c.id === test.id);
@@ -368,14 +368,14 @@ export function JobsBrowser() {
                     ) : elig?.missing_tests && elig.missing_tests.length > 0 ? (
                       <button
                         onClick={() => handleStartTest(elig.missing_tests[0].id)}
-                        className="w-full text-center px-4 py-3 bg-[#0A0A0B] hover:bg-gray-800 text-white font-mono text-xs uppercase tracking-widest rounded-xl font-bold transition-all shadow-md"
+                        className="w-full text-center px-4 py-3 bg-[#F5F5F5] hover:bg-gray-800 text-[#171717] font-mono text-xs uppercase tracking-widest rounded-xl font-bold transition-all shadow-md"
                       >
                         Take Test to Unlock Role &rarr;
                       </button>
                     ) : (
                       <Link
                         to={`/jobs/${job.id}`}
-                        className="w-full block text-center px-4 py-3 bg-[#0A0A0B] hover:bg-gray-800 text-white font-mono text-xs uppercase tracking-widest rounded-xl font-bold transition-all shadow-md"
+                        className="w-full block text-center px-4 py-3 bg-[#F5F5F5] hover:bg-gray-800 text-[#171717] font-mono text-xs uppercase tracking-widest rounded-xl font-bold transition-all shadow-md"
                       >
                         View Details
                       </Link>
@@ -387,14 +387,14 @@ export function JobsBrowser() {
                         setSelectedPracticeJob(job);
                         setIsPracticeModalOpen(true);
                       }}
-                      className="w-full text-center px-4 py-2.5 bg-[#1E1E21] hover:bg-emerald-500/10 hover:border-emerald-500/40 text-emerald-600 font-mono text-xs uppercase tracking-wider rounded-xl font-bold transition-all border border-gray-200 flex items-center justify-center gap-2 group"
+                      className="w-full text-center px-4 py-2.5 bg-[#F0F2F5] hover:bg-emerald-500/10 hover:border-emerald-500/40 text-emerald-600 font-mono text-xs uppercase tracking-wider rounded-xl font-bold transition-all border border-gray-200 flex items-center justify-center gap-2 group"
                     >
                       <span className="group-hover:scale-110 transition-transform">🎯</span> Take Practice Assignment
                     </button>
 
                     <Link
                       to={`/jobs/${job.id}`}
-                      className="w-full block text-center text-xs font-mono text-[#0A0A0B]/60 hover:text-[#0A0A0B] transition-colors py-1"
+                      className="w-full block text-center text-xs font-mono text-[#171717]/60 hover:text-[#171717] transition-colors py-1"
                     >
                       View Role Details & AI Prep &rarr;
                     </Link>

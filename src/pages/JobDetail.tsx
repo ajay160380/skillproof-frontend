@@ -135,7 +135,7 @@ export function JobDetail() {
   };
 
   if (loading) return <Loader />;
-  if (!job) return <div className="text-white p-8">Job not found</div>;
+  if (!job) return <div className="text-[#171717] p-8">Job not found</div>;
 
   const elig = job.candidate_eligibility;
   const isEligible = elig?.is_eligible;
@@ -149,32 +149,32 @@ export function JobDetail() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="flex-1 bg-[#0A0A0B] text-white min-h-screen pb-20"
+      className="flex-1 bg-[#F5F5F5] text-[#171717] min-h-screen pb-20"
     >
       {/* Hero Header Section */}
-      <div className="relative overflow-hidden bg-[#141415] border-b border-[#2A2A2D] py-12 px-6 lg:px-12 mb-10">
+      <div className="relative overflow-hidden bg-white border-b border-[#E5E7EB] py-12 px-6 lg:px-12 mb-10">
         <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
         
         <div className="max-w-5xl mx-auto">
           <button 
             onClick={() => navigate('/jobs')} 
-            className="font-mono text-xs uppercase tracking-widest text-[#A0A0A3] hover:text-white transition-colors flex items-center gap-2 mb-8 group"
+            className="font-mono text-xs uppercase tracking-widest text-[#737373] hover:text-[#171717] transition-colors flex items-center gap-2 mb-8 group"
           >
             <span className="text-lg leading-none group-hover:-translate-x-1 transition-transform">&larr;</span> Back to Jobs
           </button>
           
           <motion.div initial={{ y: 20 }} animate={{ y: 0 }} transition={{ delay: 0.1 }}>
             <div className="flex flex-wrap items-center gap-3 mb-4">
-              <span className="px-3.5 py-1.5 bg-[#1E1E21] text-emerald-400 border border-[#2A2A2D] rounded-full font-mono text-xs uppercase tracking-wider font-bold">
+              <span className="px-3.5 py-1.5 bg-[#F0F2F5] text-emerald-400 border border-[#E5E7EB] rounded-full font-mono text-xs uppercase tracking-wider font-bold">
                 {job.company_name}
               </span>
               {job.location && (
-                <span className="px-3 py-1 bg-[#1E1E21] text-[#D4D4D8] border border-[#2A2A2D] rounded-full font-mono text-xs">
+                <span className="px-3 py-1 bg-[#F0F2F5] text-[#404040] border border-[#E5E7EB] rounded-full font-mono text-xs">
                   📍 {job.location}
                 </span>
               )}
               {job.salary_range && (
-                <span className="px-3 py-1 bg-[#1E1E21] text-[#D4D4D8] border border-[#2A2A2D] rounded-full font-mono text-xs">
+                <span className="px-3 py-1 bg-[#F0F2F5] text-[#404040] border border-[#E5E7EB] rounded-full font-mono text-xs">
                   💰 {job.salary_range}
                 </span>
               )}
@@ -183,7 +183,7 @@ export function JobDetail() {
               </span>
             </div>
 
-            <h1 className="font-sans text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white mb-6">
+            <h1 className="font-sans text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#171717] mb-6">
               {job.role_title}
             </h1>
           </motion.div>
@@ -201,7 +201,7 @@ export function JobDetail() {
                 <div className="font-mono text-[10px] uppercase tracking-widest font-bold">
                   {isEligible ? '🟢 Verified Skill Match' : elig?.status === 'score_too_low' ? '⚠️ Score Below Requirement' : '🟡 Assessment Required'}
                 </div>
-                <div className="text-sm text-white/90 font-sans mt-0.5">
+                <div className="text-sm text-[#262626] font-sans mt-0.5">
                   {isEligible 
                     ? `Your Verified Score (${elig?.candidate_score}%) satisfies the minimum ${minScoreReq}% requirement! Ready to apply.`
                     : elig?.status === 'score_too_low'
@@ -214,7 +214,7 @@ export function JobDetail() {
                 {/* Practice Assignment Button */}
                 <button
                   onClick={() => setIsPracticeModalOpen(true)}
-                  className="px-6 py-3.5 bg-[#1E1E21] hover:bg-emerald-500/10 hover:border-emerald-500/40 text-emerald-400 border border-[#2A2A2D] rounded-xl font-mono text-xs uppercase tracking-widest font-bold shadow-md hover:scale-105 transition-all flex items-center gap-2"
+                  className="px-6 py-3.5 bg-[#F0F2F5] hover:bg-emerald-500/10 hover:border-emerald-500/40 text-emerald-400 border border-[#E5E7EB] rounded-xl font-mono text-xs uppercase tracking-widest font-bold shadow-md hover:scale-105 transition-all flex items-center gap-2"
                 >
                   <span>🎯</span> Take Practice Assignment
                 </button>
@@ -227,14 +227,14 @@ export function JobDetail() {
                   <button
                     onClick={handleApply}
                     disabled={isApplying}
-                    className="px-8 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-[#0A0A0B] rounded-xl font-mono text-xs uppercase tracking-widest font-bold shadow-xl hover:scale-105 transition-all disabled:opacity-50"
+                    className="px-8 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-[#171717] rounded-xl font-mono text-xs uppercase tracking-widest font-bold shadow-xl hover:scale-105 transition-all disabled:opacity-50"
                   >
                     {isApplying ? 'Submitting...' : `Apply with Score (${elig?.candidate_score}%)`}
                   </button>
                 ) : elig?.missing_tests && elig.missing_tests.length > 0 ? (
                   <button
                     onClick={() => startTest(elig.missing_tests[0].id)}
-                    className="px-8 py-3.5 bg-white hover:bg-gray-100 text-[#0A0A0B] rounded-xl font-mono text-xs uppercase tracking-widest font-bold shadow-xl hover:scale-105 transition-all"
+                    className="px-8 py-3.5 bg-white hover:bg-gray-100 text-[#171717] rounded-xl font-mono text-xs uppercase tracking-widest font-bold shadow-xl hover:scale-105 transition-all"
                   >
                     Take Assessment to Qualify &rarr;
                   </button>
@@ -242,7 +242,7 @@ export function JobDetail() {
                   <button
                     onClick={handleApply}
                     disabled={isApplying}
-                    className="px-8 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-[#0A0A0B] rounded-xl font-mono text-xs uppercase tracking-widest font-bold shadow-xl hover:scale-105 transition-all"
+                    className="px-8 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-[#171717] rounded-xl font-mono text-xs uppercase tracking-widest font-bold shadow-xl hover:scale-105 transition-all"
                   >
                     Start Verification
                   </button>
@@ -259,10 +259,10 @@ export function JobDetail() {
           {/* About Role Card */}
           <motion.div 
             initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.3 }}
-            className="md:col-span-2 bg-[#141415] border border-[#2A2A2D] rounded-3xl p-8 flex flex-col"
+            className="md:col-span-2 bg-white border border-[#E5E7EB] rounded-3xl p-8 flex flex-col"
           >
             <div className="flex justify-between items-start mb-6">
-              <h3 className="font-sans text-2xl font-bold text-white flex items-center gap-2.5">
+              <h3 className="font-sans text-2xl font-bold text-[#171717] flex items-center gap-2.5">
                 <span className="text-xl">📋</span> About the Role
               </h3>
               <button
@@ -280,7 +280,7 @@ export function JobDetail() {
             )}
 
             
-            <div className="text-[#D4D4D8] leading-relaxed whitespace-pre-wrap text-base flex-1">
+            <div className="text-[#404040] leading-relaxed whitespace-pre-wrap text-base flex-1">
               {job.description}
             </div>
           </motion.div>
@@ -288,33 +288,33 @@ export function JobDetail() {
           {/* Company Profile Card */}
           <motion.div 
             initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.4 }}
-            className="md:col-span-1 bg-[#141415] border border-[#2A2A2D] rounded-3xl p-8"
+            className="md:col-span-1 bg-white border border-[#E5E7EB] rounded-3xl p-8"
           >
-            <h3 className="font-sans text-xl font-bold text-white mb-6 flex items-center gap-2.5">
+            <h3 className="font-sans text-xl font-bold text-[#171717] mb-6 flex items-center gap-2.5">
               <span className="text-lg">🏢</span> Company
             </h3>
             
-            <div className="mb-6 p-4 bg-[#1E1E21] rounded-2xl border border-[#2A2A2D]">
-              <span className="block font-mono text-[10px] text-[#A0A0A3] uppercase tracking-widest mb-1">Target Score Threshold</span>
+            <div className="mb-6 p-4 bg-[#F0F2F5] rounded-2xl border border-[#E5E7EB]">
+              <span className="block font-mono text-[10px] text-[#737373] uppercase tracking-widest mb-1">Target Score Threshold</span>
               <span className="font-sans text-3xl text-emerald-400 font-bold">{minScoreReq}%+</span>
             </div>
 
             {companyReqs?.company_description ? (
-              <p className="text-sm text-[#A0A0A3] mb-6 leading-relaxed">
+              <p className="text-sm text-[#737373] mb-6 leading-relaxed">
                 {companyReqs.company_description}
               </p>
             ) : (
-              <p className="text-sm text-[#A0A0A3] mb-6 leading-relaxed">
+              <p className="text-sm text-[#737373] mb-6 leading-relaxed">
                 {job.company_name} is actively hiring verified talent via SkillProof proctored competency tests.
               </p>
             )}
 
             {companyReqs?.required_skills && companyReqs.required_skills.length > 0 && (
               <div>
-                <span className="block font-mono text-[10px] text-[#A0A0A3] uppercase tracking-widest mb-3">Core Tech Stack</span>
+                <span className="block font-mono text-[10px] text-[#737373] uppercase tracking-widest mb-3">Core Tech Stack</span>
                 <div className="flex flex-wrap gap-2">
                   {companyReqs.required_skills.map(s => (
-                    <span key={s.id} className="font-mono text-[10px] px-3 py-1 bg-[#1E1E21] border border-[#2A2A2D] text-white uppercase tracking-wider rounded-lg">
+                    <span key={s.id} className="font-mono text-[10px] px-3 py-1 bg-[#F0F2F5] border border-[#E5E7EB] text-[#171717] uppercase tracking-wider rounded-lg">
                       {s.name}
                     </span>
                   ))}
@@ -331,11 +331,11 @@ export function JobDetail() {
             className="mb-12 p-8 bg-gradient-to-r from-emerald-500/10 to-teal-500/10 border-2 border-emerald-500/40 rounded-3xl flex flex-col md:flex-row items-center gap-8 justify-between relative overflow-hidden"
           >
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-500/20 text-emerald-300 rounded-full font-mono text-[10px] uppercase tracking-wider mb-3 font-bold">
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-500/20 text-emerald-700 rounded-full font-mono text-[10px] uppercase tracking-wider mb-3 font-bold">
                 <span>✓</span> Job Fit Verified
               </div>
-              <h2 className="font-sans text-3xl font-bold text-white mb-2">Requirements Successfully Met</h2>
-              <p className="text-sm text-[#D4D4D8] max-w-md leading-relaxed">
+              <h2 className="font-sans text-3xl font-bold text-[#171717] mb-2">Requirements Successfully Met</h2>
+              <p className="text-sm text-[#404040] max-w-md leading-relaxed">
                 You have passed all proctored skill assessments required for this role. Your verified portfolio has been transmitted to {job.company_name}.
               </p>
             </div>
@@ -347,10 +347,10 @@ export function JobDetail() {
 
         {/* Required Assessments Action Plan */}
         <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.5 }}>
-          <div className="flex items-center justify-between mb-6 border-b border-[#2A2A2D] pb-4">
+          <div className="flex items-center justify-between mb-6 border-b border-[#E5E7EB] pb-4">
             <div>
-              <h3 className="font-sans text-2xl font-bold text-white">Required Assessments</h3>
-              <p className="font-mono text-xs text-[#A0A0A3] mt-1">
+              <h3 className="font-sans text-2xl font-bold text-[#171717]">Required Assessments</h3>
+              <p className="font-mono text-xs text-[#737373] mt-1">
                 Passing scores directly unlock this role without HR phone screening.
               </p>
             </div>
@@ -368,28 +368,28 @@ export function JobDetail() {
               return (
                 <div 
                   key={test.id} 
-                  className={`bg-[#141415] border rounded-2xl p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 transition-all ${
+                  className={`bg-white border rounded-2xl p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 transition-all ${
                     isTestDone 
                       ? 'border-emerald-500/40 bg-emerald-500/5' 
-                      : 'border-[#2A2A2D] hover:border-[#3A3A3D]'
+                      : 'border-[#E5E7EB] hover:border-[#D4D4D8]'
                   }`}
                 >
                   <div>
-                    <h4 className="font-sans text-xl font-bold text-white mb-1">{test.title}</h4>
-                    <p className="font-mono text-xs text-[#A0A0A3]">
+                    <h4 className="font-sans text-xl font-bold text-[#171717] mb-1">{test.title}</h4>
+                    <p className="font-mono text-xs text-[#737373]">
                       {test.category?.name || 'Skill Assessment'} • Proctored Sandbox
                     </p>
                   </div>
                   
                   {isTestDone ? (
-                    <div className="flex items-center gap-2 text-emerald-400 font-mono text-xs uppercase tracking-wider font-bold bg-[#1E1E21] px-4 py-2 rounded-xl border border-emerald-500/30">
+                    <div className="flex items-center gap-2 text-emerald-400 font-mono text-xs uppercase tracking-wider font-bold bg-[#F0F2F5] px-4 py-2 rounded-xl border border-emerald-500/30">
                       <span>✓ Verified</span>
                       {testScore && <span>({testScore}%)</span>}
                     </div>
                   ) : (
                     <button
                       onClick={() => startTest(test.id)}
-                      className="px-6 py-2.5 rounded-xl font-mono text-xs uppercase tracking-widest font-bold transition-all shadow-md bg-white hover:bg-emerald-400 hover:text-[#0A0A0B] text-[#0A0A0B]"
+                      className="px-6 py-2.5 rounded-xl font-mono text-xs uppercase tracking-widest font-bold transition-all shadow-md bg-white hover:bg-emerald-400 hover:text-[#171717] text-[#171717]"
                     >
                       Take Assessment &rarr;
                     </button>

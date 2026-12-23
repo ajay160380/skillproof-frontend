@@ -775,14 +775,46 @@ const tabVariants = {
         {activeTab === 'Dashboard' && (
           <motion.div key="dashboard" variants={tabVariants} initial="hidden" animate="show" exit="exit">
             {!resume ? (
-              <div className="flex-1 h-full overflow-y-auto p-8 lg:p-12 relative scrollbar-hide">
-                <div className="max-w-6xl mx-auto h-full flex flex-col pt-12">
-                  <div className="mb-10">
-                    <h1 className="font-sans tracking-tight text-5xl font-bold text-[#171717] mb-2 tracking-tight">Welcome back, <span className="text-[#171717]">{user?.email ? user.email.split('@')[0] : 'Alex'}</span></h1>
-                    <p className="font-mono text-sm text-[#737373] uppercase tracking-[0.2em]">Dashboard Overview</p>
+              <div className="flex-1 h-full overflow-y-auto px-6 md:px-8 lg:px-10 py-6 pb-12 relative scrollbar-hide">
+                <div className="max-w-6xl mx-auto flex flex-col gap-6">
+                  <div>
+                    <h1 className="text-3xl font-bold text-[#171717] tracking-tight">
+                      Dashboard
+                    </h1>
+                    <p className="text-sm text-[#737373] mt-1">
+                      Welcome back, <span className="font-semibold text-[#171717]">{user?.email ? user.email.split('@')[0] : 'Candidate'}</span>. Here is your verification summary.
+                    </p>
+                  </div>
+
+                  {/* Material Dashboard 3 — 4-KPI Row */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {[
+                      { label: 'Tests Completed', value: completedTests, sub: `${attempts.length} total attempts`, icon: Brain },
+                      { label: 'Average Score', value: attempts.some(a => a.score) ? `${Math.round(avgScore)}%` : '--', sub: 'Verified performance', icon: Award },
+                      { label: 'Badges Earned', value: allBadges.length, sub: `of ${totalCategories} core skills`, icon: Shield },
+                      { label: 'Job Matches', value: jobs.length, sub: 'Open opportunities', icon: Briefcase },
+                    ].map((stat, i) => {
+                      const StatIcon = stat.icon;
+                      return (
+                        <div key={i} className="bg-white border border-[#E5E7EB] rounded-2xl p-5 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.05)] hover:shadow-[0_6px_18px_-4px_rgba(0,0,0,0.08)] transition-all">
+                          <div className="flex items-start justify-between gap-3">
+                            <div>
+                              <p className="text-[12px] font-medium text-[#737373]">{stat.label}</p>
+                              <div className="text-2xl font-bold text-[#171717] mt-1 tracking-tight">{stat.value}</div>
+                            </div>
+                            <div className="w-11 h-11 rounded-xl bg-gradient-to-tr from-[#171717] to-[#404040] text-white flex items-center justify-center shadow-[0_4px_12px_-2px_rgba(23,23,23,0.3)] shrink-0">
+                              <StatIcon size={18} strokeWidth={2} />
+                            </div>
+                          </div>
+                          <div className="mt-3 pt-3 border-t border-[#F0F2F5]">
+                            <p className="text-[11.5px] text-[#737373]"><span className="font-semibold text-[#43A047]">Live</span> · {stat.sub}</p>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
                   
-                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 auto-rows-[160px] flex-1">
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 auto-rows-[180px] flex-1">
                     
                     {/* Bento Box 1: Activity Streak */}
                     <div className="col-span-1 row-span-1">
@@ -802,24 +834,16 @@ const tabVariants = {
                     {/* Main CTA Bento Box (Center) */}
                     <div className="col-span-1 lg:col-span-2 row-span-2 relative">
                       
-                      <div className="w-full h-full bg-white border border-[#E5E7EB] rounded-3xl p-10 flex flex-col items-center justify-center text-center relative overflow-hidden z-10 group transition-all duration-500 hover:border-emerald-500/30">
-                        {/* Shimmer effect */}
-                        <div className="absolute inset-0 hidden -translate-x-full group-hover:animate-[shimmer_2s_infinite] pointer-events-none" />
+                      <div className="w-full h-full bg-white border border-[#E5E7EB] rounded-2xl p-10 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.05)] flex flex-col items-center justify-center text-center relative overflow-hidden z-10 group transition-all duration-300 hover:border-[#D4D4D8]">
                         
-                        <div className="relative w-32 h-32 mx-auto mb-8 cursor-pointer group/icon" onClick={() => setActiveTab('Resume')}>
-                          <div className="absolute inset-0 bg-gradient-to-br from-emerald-400 to-brand-primary rounded-[2.5rem] rotate-3 group-hover/icon:rotate-6 transition-transform duration-500 " />
-                          <div className="absolute inset-0 bg-[#F5F5F5]/80   border border-[#D4D4D8] rounded-[2.5rem] -rotate-3 group-hover/icon:rotate-0 transition-transform duration-500 flex items-center justify-center">
-                            <svg className="w-14 h-14 text-emerald-400 group-hover/icon:scale-110 transition-transform duration-300 drop-shadow-md" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 16v-4m0 0l-2 2m2-2l2 2" className="animate-bounce" />
-                            </svg>
-                          </div>
+                        <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#171717] to-[#404040] text-white flex items-center justify-center shadow-[0_8px_20px_-4px_rgba(23,23,23,0.3)] mb-6 cursor-pointer group-hover:scale-105 transition-transform" onClick={() => setActiveTab('Resume')}>
+                          <FileText size={28} strokeWidth={1.8} />
                         </div>
                         
-                        <h1 className="font-sans tracking-tight text-4xl font-bold text-[#171717] mb-3 tracking-tight drop-shadow-md">GET STARTED</h1>
+                        <h2 className="text-2xl font-bold text-[#171717] mb-2 tracking-tight">Upload Your Resume to Get Started</h2>
                         
-                        <p className="font-sans tracking-tight text-sm text-[#737373] mb-8 max-w-md mx-auto leading-relaxed">
-                          Upload your resume to activate your dashboard. Our AI will analyze your experience and map out your perfect verification path.
+                        <p className="text-sm text-[#737373] mb-7 max-w-md mx-auto leading-relaxed">
+                          Upload your PDF or DOCX resume to unlock AI skill mapping, personalized assessments, and high-fit job matches.
                         </p>
                         
                         <button 
