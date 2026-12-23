@@ -486,211 +486,319 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
     }
   };
 
+  const publicUrl = `${window.location.origin}/profile/${profile.username || profile.id}`;
+  const displayBadges = isOwnProfile ? Object.values(badges) : (profile.public_badges || []);
+
   return (
-    <div className="max-w-6xl mx-auto pb-24 px-4 sm:px-6 lg:px-8">
-      {/* Cover Banner with premium styling */}
-      <div className="relative w-full h-56 md:h-80 rounded-b-[3rem] bg-gradient-to-br from-indigo-500/20 via-purple-500/20 to-emerald-500/20 overflow-hidden group ">
-        <div className="absolute inset-0 bg-black/10 mix-blend-overlay"></div>
-        {/* Animated glowing orbs in banner when no cover */}
-        {!coverFile && !profile.cover_image && (
-          <>
-            <div className="absolute top-10 left-20 w-40 h-40 bg-indigo-500/30 rounded-full blur-3xl animate-pulse" />
-            <div className="absolute bottom-10 right-20 w-60 h-60 bg-emerald-500/30 rounded-full blur-3xl animate-pulse delay-700" />
-          </>
-        )}
-        {(profile.cover_image || coverFile) && (
-          <motion.img 
-            initial={{ scale: 1.05 }} animate={{ scale: 1 }} transition={{ duration: 1 }}
-            src={coverFile ? URL.createObjectURL(coverFile) : (profile.cover_image?.startsWith('http') ? profile.cover_image : `http://localhost:8000${profile.cover_image}`)} 
-            alt="Cover" 
-            className="w-full h-full object-cover" 
-          />
-        )}
-        {isOwnProfile && (
-          <>
-            <button 
-              onClick={() => coverInputRef.current?.click()}
-              className="absolute top-6 right-6 bg-black/60 hover:bg-black/80 text-white p-3 rounded-full transition-all opacity-0 group-hover:opacity-100 shadow-xl border border-white/20 cursor-pointer"
-              title="Change Cover"
-            >
-              <Code size={20} />
-            </button>
-            <input type="file" ref={coverInputRef} accept="image/*" className="hidden" onChange={e => {
-              if (e.target.files && e.target.files[0]) {
-                const file = e.target.files[0];
-                setCoverFile(file);
-                handleDirectImageUpload(file, 'cover_image');
-              }
-            }} />
-          </>
-        )}
-      </div>
-
-      {/* Identity Block - Glassmorphism */}
-      <div className="relative px-6 md:px-12 pb-8 pt-8 bg-white border border-[#E5E7EB] rounded-[2.5rem] mx-4 md:mx-10 -mt-24 shadow-sm mb-12">
-        <div className="flex flex-col md:flex-row gap-8 items-start md:items-center">
-          {/* Avatar */}
-          <div className="relative -mt-24 group z-10">
-            <div className="w-36 h-36 md:w-44 md:h-44 rounded-full border-8 border-black/40  bg-white flex items-center justify-center font-sans tracking-tight font-bold text-[#171717] text-6xl overflow-hidden shrink-0 shadow-xl ring-2 ring-white/10">
-              {(profile.avatar_url || avatarFile) ? (
-                <img 
-                  src={avatarFile ? URL.createObjectURL(avatarFile) : profile.avatar_url} 
-                  alt="Avatar" 
-                  className="w-full h-full object-cover" 
+    <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-6 pb-20">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* MAIN COLUMN (8 cols) */}
+        <div className="lg:col-span-8 space-y-5">
+          {/* LinkedIn-Style Hero Card */}
+          <div className="bg-white border border-[#E5E7EB] rounded-2xl overflow-hidden shadow-[0_2px_8px_-2px_rgba(0,0,0,0.05)]">
+            {/* Cover Banner */}
+            <div className="h-44 md:h-48 w-full relative overflow-hidden group bg-gradient-to-r from-[#171717] via-[#262626] to-[#3f3f46]">
+              {(profile.cover_image || coverFile) && (
+                <img
+                  src={coverFile ? URL.createObjectURL(coverFile) : (profile.cover_image?.startsWith('http') ? profile.cover_image : `http://localhost:8000${profile.cover_image}`)}
+                  alt="Cover"
+                  className="w-full h-full object-cover"
                 />
-              ) : (
-                <span className="bg-clip-text text-transparent bg-gradient-to-br from-white to-white/60">{(profile.full_name || profile.username || 'U')[0].toUpperCase()}</span>
               )}
-            </div>
-            {isOwnProfile && (
-              <>
-                <button 
-                  onClick={() => avatarInputRef.current?.click()}
-                  className="absolute bottom-2 right-2 bg-emerald-500 hover:bg-emerald-400 text-[#171717] p-2.5 rounded-full shadow-xl transition-all opacity-0 group-hover:opacity-100 hover:scale-110 cursor-pointer"
-                >
-                  <Code size={18} />
-                </button>
-                <input type="file" ref={avatarInputRef} accept="image/*" className="hidden" onChange={e => {
-                  if (e.target.files && e.target.files[0]) {
-                    const file = e.target.files[0];
-                    setAvatarFile(file);
-                    handleDirectImageUpload(file, 'avatar_url');
-                  }
-                }} />
-              </>
-            )}
-          </div>
-
-          <div className="flex-1">
-            <h1 className="font-sans tracking-tight text-4xl md:text-5xl font-bold text-[#171717] tracking-tight">{profile.full_name || profile.username || 'Candidate'}</h1>
-            <p className="font-sans tracking-tight text-xl md:text-2xl text-[#404040] mt-2 font-medium">{profile.headline || profile.company_name || 'Add a headline'}</p>
-            
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mt-4">
-              {profile.location && (
-                <span className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-[#737373] font-bold">
-                  <MapPin size={14} /> {profile.location}
-                </span>
-              )}
-              {profile.company_name && (
-                <span className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-[#737373] font-bold">
-                  <Briefcase size={14} /> {profile.company_name}
-                </span>
+              {isOwnProfile && (
+                <>
+                  <button
+                    onClick={() => coverInputRef.current?.click()}
+                    className="absolute top-4 right-4 bg-white/95 hover:bg-white text-[#171717] text-xs font-semibold px-3 py-1.5 rounded-full shadow-md flex items-center gap-1.5 transition-all cursor-pointer"
+                    title="Change Cover Image"
+                  >
+                    <Code size={13} /> Edit cover
+                  </button>
+                  <input
+                    type="file"
+                    ref={coverInputRef}
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => {
+                      if (e.target.files && e.target.files[0]) {
+                        const file = e.target.files[0];
+                        setCoverFile(file);
+                        handleDirectImageUpload(file, 'cover_image');
+                      }
+                    }}
+                  />
+                </>
               )}
             </div>
 
-            {/* Social Links */}
-            <div className="flex items-center gap-4 mt-5 pt-5 border-t border-[#E5E7EB]">
-              {profile.github_url && (
-                <a href={profile.github_url} target="_blank" rel="noreferrer" className="text-[#737373] hover:text-[#171717] transition-colors p-2 bg-white rounded-full hover:bg-[#F0F2F5] shadow-sm border border-[#E5E7EB]">
-                  <GithubIcon size={18} />
-                </a>
-              )}
-              {profile.linkedin_url && (
-                <a href={profile.linkedin_url} target="_blank" rel="noreferrer" className="text-[#737373] hover:text-[#0077b5] transition-colors p-2 bg-white rounded-full hover:bg-[#F0F2F5] shadow-sm border border-[#E5E7EB]">
-                  <LinkedinIcon size={18} />
-                </a>
-              )}
-              {profile.website_url && (
-                <a href={profile.website_url} target="_blank" rel="noreferrer" className="text-[#737373] hover:text-brand-primary transition-colors p-2 bg-white rounded-full hover:bg-[#F0F2F5] shadow-sm border border-[#E5E7EB]">
-                  <Globe size={18} />
-                </a>
-              )}
-            </div>
-          </div>
+            {/* Identity Body */}
+            <div className="px-6 pb-6">
+              {/* Avatar overlapping cover */}
+              <div className="flex items-end justify-between -mt-16 mb-4">
+                <div className="relative group">
+                  <div className="w-28 h-28 md:w-32 md:h-32 rounded-full border-4 border-white bg-gradient-to-tr from-[#171717] to-[#404040] flex items-center justify-center font-bold text-white text-4xl overflow-hidden shadow-md">
+                    {(profile.avatar_url || avatarFile) ? (
+                      <img
+                        src={avatarFile ? URL.createObjectURL(avatarFile) : (profile.avatar_url?.startsWith('http') ? profile.avatar_url : `http://localhost:8000${profile.avatar_url}`)}
+                        alt="Avatar"
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <span>{(profile.full_name || profile.username || 'U')[0].toUpperCase()}</span>
+                    )}
+                  </div>
+                  {isOwnProfile && (
+                    <>
+                      <button
+                        onClick={() => avatarInputRef.current?.click()}
+                        className="absolute bottom-1 right-1 bg-white hover:bg-[#F5F5F5] text-[#171717] p-2 rounded-full shadow-md border border-[#E5E7EB] transition-all cursor-pointer"
+                        title="Update Profile Photo"
+                      >
+                        <Plus size={14} />
+                      </button>
+                      <input
+                        type="file"
+                        ref={avatarInputRef}
+                        accept="image/*"
+                        className="hidden"
+                        onChange={(e) => {
+                          if (e.target.files && e.target.files[0]) {
+                            const file = e.target.files[0];
+                            setAvatarFile(file);
+                            handleDirectImageUpload(file, 'avatar_url');
+                          }
+                        }}
+                      />
+                    </>
+                  )}
+                </div>
 
-          <div className="flex flex-col gap-3 self-stretch md:self-center w-full md:w-auto">
-            {isOwnProfile ? (
-              <div className="flex flex-wrap gap-2">
-                <button 
-                  onClick={() => {
-                    setEditData(profile);
-                    setIsEditing(true);
-                  }}
-                  className="flex-1 min-w-[130px] bg-[#F0F2F5] text-[#171717] font-mono text-xs font-bold uppercase tracking-widest px-6 py-3.5 rounded-xl hover:bg-white/20 transition-all shadow-sm border border-[#D4D4D8] flex items-center justify-center gap-2"
-                >
-                  Edit Profile
-                </button>
-                <button 
-                  onClick={() => {
-                    logout();
-                    navigate('/');
-                    toast.success('Logged out successfully');
-                  }}
-                  className="bg-red-500/10 hover:bg-red-500/20 text-red-400 hover:text-red-300 font-mono text-xs font-bold uppercase tracking-widest px-5 py-3.5 rounded-xl transition-all shadow-sm border border-red-500/20 flex items-center justify-center gap-2"
-                  title="Log out of your account"
-                >
-                  <LogOut size={16} />
-                  <span>Log Out</span>
-                </button>
-                <ShareMenu profileUrl={`${window.location.origin}/profile/${profile.username || profile.id}`} profileName={profile.full_name || profile.username || 'Candidate'} />
+                {/* Company / College badge on desktop right */}
+                {profile.company_name && (
+                  <div className="hidden sm:flex items-center gap-2 text-[13px] font-semibold text-[#171717] pb-2">
+                    <div className="w-7 h-7 rounded-md bg-[#F0F2F5] border border-[#E5E7EB] flex items-center justify-center text-[#525252]">
+                      <Briefcase size={14} />
+                    </div>
+                    <span>{profile.company_name}</span>
+                  </div>
+                )}
               </div>
-            ) : (
-              <div className="flex gap-2">
-                <button 
-                  onClick={toggleFollow}
-                  className={`flex-1 font-mono text-xs font-bold uppercase tracking-widest px-8 py-3.5 rounded-xl transition-all shadow-sm flex items-center justify-center gap-2 ${
-                    isFollowing ? 'bg-[#F0F2F5] text-white hover:bg-[#E5E7EB] border border-[#D4D4D8]' : 'bg-emerald-500 text-[#171717] hover:bg-emerald-400 font-bold border border-transparent'
-                  }`}
-                >
-                  <UserPlus size={16} /> {isFollowing ? 'Following' : 'Follow'}
-                </button>
+
+              {/* Name + Verified + Headline */}
+              <div className="flex items-center gap-2 flex-wrap">
+                <h1 className="text-2xl md:text-[26px] font-bold text-[#171717] tracking-tight">
+                  {profile.full_name || profile.username || 'Candidate'}
+                </h1>
+                {profile.is_verified && (
+                  <span
+                    className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#43A047]/15 text-[#43A047]"
+                    title="Verified SkillProof Profile"
+                  >
+                    <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                )}
+                {profile.role && (
+                  <span className="text-[11px] font-medium uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#F0F2F5] text-[#525252] border border-[#E5E7EB]">
+                    {profile.role}
+                  </span>
+                )}
+              </div>
+
+              <p className="text-[15px] text-[#404040] mt-1.5 leading-snug">
+                {profile.headline || 'Add a headline describing your skills and goals.'}
+              </p>
+
+              {/* Location & Connection counts */}
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2.5 text-[13px] text-[#737373]">
+                {profile.location && (
+                  <span className="flex items-center gap-1">
+                    <MapPin size={13} /> {profile.location}
+                  </span>
+                )}
+                <span>·</span>
                 <button
-                  onClick={handleMessage}
-                  className="w-[52px] h-[52px] flex-shrink-0 bg-[#F0F2F5] text-[#171717] hover:bg-white/20 border border-[#D4D4D8] font-mono text-xs font-bold uppercase tracking-widest rounded-xl transition-all shadow-sm flex items-center justify-center"
-                  title="Message"
+                  onClick={() => setActiveTab('followers')}
+                  className="font-semibold text-[#171717] hover:underline"
                 >
-                  💬
+                  {followers.length} followers
                 </button>
-                <ShareMenu profileUrl={`${window.location.origin}/profile/${profile.username || profile.id}`} profileName={profile.full_name || profile.username || 'Candidate'} />
+                <span>·</span>
+                <button
+                  onClick={() => setActiveTab('following')}
+                  className="font-semibold text-[#171717] hover:underline"
+                >
+                  {following.length} following
+                </button>
               </div>
-            )}
-            <div className="flex justify-between md:justify-center gap-6 px-4 py-2 bg-white rounded-xl border border-[#E5E7EB] mt-2">
-              <button onClick={() => setActiveTab('followers')} className="text-center group">
-                <div className="font-sans tracking-tight text-2xl font-bold text-[#171717] group-hover:text-brand-primary transition-colors">{followers.length}</div>
-                <div className="font-mono text-[9px] uppercase tracking-widest text-[#737373]">Followers</div>
-              </button>
-              <div className="w-px bg-[#F0F2F5]"></div>
-              <button onClick={() => setActiveTab('following')} className="text-center group">
-                <div className="font-sans tracking-tight text-2xl font-bold text-[#171717] group-hover:text-brand-primary transition-colors">{following.length}</div>
-                <div className="font-mono text-[9px] uppercase tracking-widest text-[#737373]">Following</div>
-              </button>
+
+              {/* Action Buttons (LinkedIn style) */}
+              <div className="flex flex-wrap items-center gap-2.5 mt-5">
+                {isOwnProfile ? (
+                  <>
+                    <button
+                      onClick={() => setActiveTab('activity')}
+                      className="px-4 py-2 rounded-full bg-[#171717] hover:bg-[#262626] text-white text-[13px] font-semibold transition-colors shadow-xs"
+                    >
+                      + Create a post
+                    </button>
+                    <button
+                      onClick={() => {
+                        setEditData(profile);
+                        setIsEditing(true);
+                      }}
+                      className="px-4 py-2 rounded-full bg-white hover:bg-[#F5F5F5] text-[#171717] border border-[#171717] text-[13px] font-semibold transition-colors"
+                    >
+                      Edit profile
+                    </button>
+                    <ShareMenu profileUrl={publicUrl} profileName={profile.full_name || profile.username || 'Candidate'} />
+                    <button
+                      onClick={() => {
+                        logout();
+                        navigate('/');
+                        toast.success('Logged out successfully');
+                      }}
+                      className="px-3.5 py-2 rounded-full bg-white hover:bg-red-50 text-[#E53935] border border-[#E5E7EB] text-[13px] font-medium transition-colors flex items-center gap-1.5 ml-auto"
+                      title="Log out"
+                    >
+                      <LogOut size={14} /> Log out
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      onClick={toggleFollow}
+                      className={`px-5 py-2 rounded-full text-[13px] font-semibold transition-colors flex items-center gap-1.5 ${
+                        isFollowing
+                          ? 'bg-white text-[#171717] border border-[#171717] hover:bg-[#F5F5F5]'
+                          : 'bg-[#171717] text-white hover:bg-[#262626]'
+                      }`}
+                    >
+                      <UserPlus size={14} /> {isFollowing ? 'Following' : 'Follow'}
+                    </button>
+                    <button
+                      onClick={handleMessage}
+                      className="px-4 py-2 rounded-full bg-white hover:bg-[#F5F5F5] text-[#171717] border border-[#E5E7EB] text-[13px] font-semibold transition-colors"
+                    >
+                      Message
+                    </button>
+                    <ShareMenu profileUrl={publicUrl} profileName={profile.full_name || profile.username || 'Candidate'} />
+                  </>
+                )}
+              </div>
+
+              {/* Open to Work Banner */}
+              <div className="mt-5 p-4 rounded-xl bg-[#F0F7F4] border border-[#D1E7DD] flex items-start justify-between gap-3">
+                <div>
+                  <p className="text-[13px] font-semibold text-[#171717]">
+                    Open to work · <span className="font-normal text-[#404040]">Verified opportunities on SkillProof</span>
+                  </p>
+                  <p className="text-[12px] text-[#525252] mt-0.5">
+                    {profile.location ? `${profile.location} · ` : ''}On-site · Hybrid · Remote
+                  </p>
+                </div>
+                <span className="text-[11px] font-semibold text-[#43A047] bg-white px-2.5 py-1 rounded-full border border-[#D1E7DD] shrink-0">
+                  Active
+                </span>
+              </div>
             </div>
+          </div>
+
+          {/* Crisp LinkedIn-style Tab Bar */}
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar p-1.5 bg-white rounded-2xl border border-[#E5E7EB] shadow-[0_2px_8px_-2px_rgba(0,0,0,0.04)]">
+            {tabs.map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id as any)}
+                className={`relative px-4 py-2 text-[12.5px] font-semibold whitespace-nowrap transition-all rounded-xl ${
+                  activeTab === tab.id
+                    ? 'bg-[#171717] text-white shadow-xs'
+                    : 'text-[#525252] hover:text-[#171717] hover:bg-[#F5F5F5]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="min-h-[360px]">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeTab}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.18 }}
+              >
+                {renderTabContent()}
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
-      </div>
 
-      {/* Premium Tabs */}
-      <div className="flex items-center gap-2 mb-8 overflow-x-auto no-scrollbar p-1.5 bg-white rounded-2xl  border border-[#E5E7EB] w-max max-w-full">
-        {tabs.map(tab => (
-          <button
-            key={tab.id}
-            onClick={() => setActiveTab(tab.id as any)}
-            className={`relative px-6 py-3 font-mono text-[10px] uppercase tracking-widest font-bold whitespace-nowrap transition-all rounded-xl z-10 ${activeTab === tab.id ? 'text-black' : 'text-[#404040] hover:text-[#171717]'}`}
-          >
-            {activeTab === tab.id && (
-              <motion.div
-                layoutId="activeTabProfileBg"
-                className="absolute inset-0 bg-white rounded-xl shadow-sm -z-10"
-                transition={{ type: 'spring', stiffness: 500, damping: 40 }}
-              />
+        {/* RIGHT SIDEBAR (4 cols — LinkedIn style) */}
+        <aside className="lg:col-span-4 space-y-5">
+          {/* Profile Language & Public URL */}
+          <div className="bg-white border border-[#E5E7EB] rounded-2xl p-5 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.05)] space-y-4">
+            <div>
+              <h3 className="text-[14px] font-bold text-[#171717]">Profile language</h3>
+              <p className="text-[13px] text-[#737373] mt-1">English</p>
+            </div>
+            <div className="pt-4 border-t border-[#F0F2F5]">
+              <h3 className="text-[14px] font-bold text-[#171717]">Public profile & URL</h3>
+              <p className="text-[12px] text-[#737373] mt-1 break-all font-mono">{publicUrl}</p>
+              <button
+                onClick={() => {
+                  navigator.clipboard.writeText(publicUrl);
+                  toast.success('Profile URL copied!');
+                }}
+                className="mt-3 w-full py-2 px-3 rounded-xl bg-[#FAFAFA] hover:bg-[#F0F2F5] border border-[#E5E7EB] text-[12px] font-semibold text-[#171717] transition-colors flex items-center justify-center gap-1.5"
+              >
+                <LinkIcon size={13} /> Copy public link
+              </button>
+            </div>
+          </div>
+
+          {/* Snapshot Analytics */}
+          <div className="bg-white border border-[#E5E7EB] rounded-2xl p-5 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.05)]">
+            <h3 className="text-[14px] font-bold text-[#171717] mb-3.5">Profile highlights</h3>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB]">
+                <div className="text-xl font-bold text-[#171717]">{displayBadges.length}</div>
+                <div className="text-[11px] text-[#737373] mt-0.5">Verified Badges</div>
+              </div>
+              <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB]">
+                <div className="text-xl font-bold text-[#171717]">{projects.length}</div>
+                <div className="text-[11px] text-[#737373] mt-0.5">Projects</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Social & Links Card */}
+          <div className="bg-white border border-[#E5E7EB] rounded-2xl p-5 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.05)] space-y-2.5">
+            <h3 className="text-[14px] font-bold text-[#171717] mb-2">Links & Accounts</h3>
+            {profile.github_url || profile.linkedin_url || profile.website_url ? (
+              <>
+                {profile.github_url && (
+                  <a href={profile.github_url} target="_blank" rel="noreferrer" className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#FAFAFA] hover:bg-[#F0F2F5] border border-[#E5E7EB] text-[13px] font-medium text-[#171717] transition-colors">
+                    <GithubIcon size={16} /> GitHub Profile
+                  </a>
+                )}
+                {profile.linkedin_url && (
+                  <a href={profile.linkedin_url} target="_blank" rel="noreferrer" className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#FAFAFA] hover:bg-[#F0F2F5] border border-[#E5E7EB] text-[13px] font-medium text-[#171717] transition-colors">
+                    <LinkedinIcon size={16} /> LinkedIn Profile
+                  </a>
+                )}
+                {profile.website_url && (
+                  <a href={profile.website_url} target="_blank" rel="noreferrer" className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#FAFAFA] hover:bg-[#F0F2F5] border border-[#E5E7EB] text-[13px] font-medium text-[#171717] transition-colors">
+                    <Globe size={16} /> Portfolio Website
+                  </a>
+                )}
+              </>
+            ) : (
+              <p className="text-[12.5px] text-[#737373]">No links added yet. Add GitHub, LinkedIn, or your portfolio in Settings.</p>
             )}
-            {tab.label}
-          </button>
-        ))}
-      </div>
-
-      <div className="min-h-[400px]">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeTab}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.2 }}
-          >
-            {renderTabContent()}
-          </motion.div>
-        </AnimatePresence>
+          </div>
+        </aside>
       </div>
 
       {/* Enhanced Edit Modal */}
@@ -706,7 +814,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative w-full max-w-2xl bg-[#0f0f11] rounded-[2rem]  overflow-hidden flex flex-col max-h-[90vh] border border-[#E5E7EB]"
+              className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] border border-[#E5E7EB]"
             >
               <div className="p-6 border-b border-[#E5E7EB] flex justify-between items-center bg-white">
                 <h3 className="font-sans tracking-tight text-2xl font-bold text-[#171717]">Edit Profile</h3>
