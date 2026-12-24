@@ -40,7 +40,10 @@ const processQueue = (error: any, token: string | null = null) => {
 };
 
 api.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    toast.dismiss('cold-start');
+    return response;
+  },
   async (error) => {
     const originalRequest = error.config;
 
@@ -54,7 +57,11 @@ api.interceptors.response.use(
       originalRequest._coldStartRetry = true;
       toast.loading('Server is waking up, retrying...', { id: 'cold-start', duration: 4000 });
       await new Promise((resolve) => setTimeout(resolve, 2500));
-      return api(originalRequest);
+      try {
+        return await api(originalRequest);
+      } finally {
+        toast.dismiss('cold-start');
+      }
     }
 
     // Global error toasts for network/server failures (deduplicated by ID)

@@ -1,7 +1,6 @@
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, lazy, Suspense } from 'react';
 import { Toaster } from 'react-hot-toast';
-import { AnimatePresence } from 'framer-motion';
 import { ErrorBoundary } from 'react-error-boundary';
 import { Layout } from './components/Layout';
 import { ProtectedRoute } from './components/ProtectedRoute';
@@ -32,11 +31,16 @@ const AdminPortal = lazy(() => import('./pages/AdminPortal').then(m => ({ defaul
 import { useAuthStore } from './store/authStore';
 import { api } from './services/api';
 
-function ErrorFallback({ error, resetErrorBoundary }: any) {
-  // If it's a chunk load error, automatically refresh the page once
-  if (error.name === 'ChunkLoadError' || error.message.includes('dynamically imported module')) {
-    window.location.reload();
-    return null;
+function ErrorFallback({ error }: any) {
+  // Reload at most once on ChunkLoadError to prevent infinite reload loops
+  if (error.name === 'ChunkLoadError' || error.message?.includes('dynamically imported module')) {
+    const key = 'skillproof_chunk_reloaded';
+    if (!sessionStorage.getItem(key)) {
+      sessionStorage.setItem(key, '1');
+      window.location.reload();
+      return null;
+    }
+    sessionStorage.removeItem(key);
   }
   return (
     <div className="h-screen w-screen flex flex-col items-center justify-center bg-ink text-vellum p-8 text-center">
@@ -69,7 +73,22 @@ function ScrollToHash() {
 
 function App() {
   const { setUser, setLoading, logout } = useAuthStore();
-  const location = useLocation();
+  const navigate = useNavigate();
+
+  // Clear one-time chunk reload guard on healthy mount
+  useEffect(() => {
+    sessionStorage.removeItem('skillproof_chunk_reloaded');
+  }, []);
+
+  // Listen for auth-expired events dispatched by api.ts when token refresh fails
+  useEffect(() => {
+    const onAuthExpired = () => {
+      logout();
+      navigate('/login', { replace: true });
+    };
+    window.addEventListener('auth-expired', onAuthExpired);
+    return () => window.removeEventListener('auth-expired', onAuthExpired);
+  }, [logout, navigate]);
 
   useEffect(() => {
     const token = localStorage.getItem('access_token');
@@ -112,8 +131,7 @@ function App() {
       />
       <ErrorBoundary FallbackComponent={ErrorFallback}>
       <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-[#F5F5F5]"><Loader /></div>}>
-      <AnimatePresence mode="wait">
-        <Routes location={location} key={location.pathname}>
+        <Routes>
           <Route path="/" element={<Layout />}>
             <Route index element={<LandingPage />} />
             <Route path="login" element={<LoginPage />} />
@@ -124,6 +142,9 @@ function App() {
             <Route element={<ProtectedRoute />}>
               <Route path="dashboard" element={<CandidateDashboard />} />
               <Route path="test/:id" element={<TestScreen />} />
+              <Route path="score/:id" element={<ScoreReveal />} />
+              <Route path="jobs" element={<JobsBrowser />} />
+              <Route path="jobs/:id" element={<JobDetail />} />
               <Route path="followers" element={<FollowersList />} />
               <Route path="messages" element={<MessagesView />} />
             </Route>
@@ -136,9 +157,6 @@ function App() {
             </Route>
 
             <Route path="profile/:id" element={<PublicProfile />} />
-            <Route path="score/:id" element={<ScoreReveal />} />
-            <Route path="jobs" element={<JobsBrowser />} />
-            <Route path="jobs/:id" element={<JobDetail />} />
             
             {/* Protected Operations & Admin Suite (Only for Admin, SuperAdmin, Manager, Auditor) */}
             <Route element={<AdminProtectedRoute />}>
@@ -149,7 +167,6 @@ function App() {
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
-      </AnimatePresence>
       </Suspense>
       </ErrorBoundary>
     </>
