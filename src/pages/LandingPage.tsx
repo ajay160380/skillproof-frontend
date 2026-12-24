@@ -15,6 +15,7 @@ import {
   Award,
 } from 'lucide-react';
 import { useAuthStore } from '../store/authStore';
+import { InteractiveHero } from '../components/landing/InteractiveHero';
 
 const FEATURES = [
   {
@@ -210,22 +211,25 @@ export function LandingPage() {
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="max-w-6xl mx-auto px-5 sm:px-6 pt-16 pb-20 lg:pt-24 lg:pb-24">
+      {/* Interactive Character Hero (restored!) */}
+      <InteractiveHero />
+
+      {/* Credential Preview Strip */}
+      <section className="max-w-6xl mx-auto px-5 sm:px-6 py-16 lg:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 space-y-5">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#E5E7EB] text-xs font-medium text-[#404040] shadow-xs">
               <span className="w-2 h-2 rounded-full bg-emerald-500" />
               Live sandbox assessments · Signed credentials
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] leading-[1.06] text-[#171717]">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] leading-[1.08] text-[#171717]">
               Prove your skills.
               <br />
               <span className="text-[#737373]">Don’t just list them.</span>
-            </h1>
+            </h2>
 
-            <p className="text-base sm:text-lg text-[#525252] leading-relaxed max-w-xl">
+            <p className="text-base text-[#525252] leading-relaxed max-w-xl">
               Upload your resume, solve dynamic coding challenges in a live sandbox, and earn
               HMAC-signed certificates recruiters can actually verify.
             </p>
@@ -247,7 +251,7 @@ export function LandingPage() {
               </Link>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 text-xs font-mono text-[#737373]">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs font-mono text-[#737373]">
               <span className="inline-flex items-center gap-1.5">
                 <Code2 className="w-3.5 h-3.5 text-[#525252]" />
                 Python · JS · C/C++
