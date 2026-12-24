@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
+import { safeUrl } from '../utils/safeUrl';
 import { api } from '../services/api';
 import { BadgeIcon, type BadgeLevel } from '../components/BadgeIcon';
 import { EmptyState } from '../components/EmptyState';
@@ -441,7 +442,7 @@ export function RecruiterDashboard() {
                     <li key={item.id} className="relative px-2">
                       {item.isLink ? (
                         <a
-                          href={item.url}
+                          href={safeUrl(item.url)}
                           className="w-full flex items-center gap-3.5 px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 group relative text-[#737373] hover:bg-white hover:text-[#171717]"
                         >
                           <span className="text-xl opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-transform duration-300">{item.icon}</span>

@@ -12,6 +12,7 @@ import {
   Code2,
   X,
 } from 'lucide-react';
+import { safeUrl } from '../../utils/safeUrl';
 import { api } from '../../services/api';
 
 interface ExperienceItem {
@@ -480,7 +481,7 @@ export const LinkedInSections: React.FC<LinkedInSectionsProps> = ({
                 className="flex flex-col rounded-xl overflow-hidden bg-[#FAFAFA] border border-[#E5E7EB] hover:border-[#171717]/40 transition-all group shadow-xs hover:shadow-md"
               >
                 <a
-                  href={proj.project_url || proj.repository_url || '#'}
+                  href={safeUrl(proj.project_url || proj.repository_url)}
                   target={proj.project_url || proj.repository_url ? '_blank' : undefined}
                   rel="noopener noreferrer"
                   className="w-full h-36 bg-[#171717] relative flex items-center justify-center overflow-hidden group/img"
@@ -522,12 +523,12 @@ export const LinkedInSections: React.FC<LinkedInSectionsProps> = ({
                   {(proj.project_url || proj.repository_url) && (
                     <div className="flex gap-2 mt-3 pt-3 border-t border-[#E5E7EB]">
                       {proj.project_url && (
-                        <a href={proj.project_url} target="_blank" rel="noopener noreferrer" className="flex-1 inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg bg-[#171717] hover:bg-[#262626] text-white text-[11.5px] font-semibold transition-colors">
+                        <a href={safeUrl(proj.project_url)} target="_blank" rel="noopener noreferrer" className="flex-1 inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg bg-[#171717] hover:bg-[#262626] text-white text-[11.5px] font-semibold transition-colors">
                           Live Demo <ExternalLink size={11} />
                         </a>
                       )}
                       {proj.repository_url && (
-                        <a href={proj.repository_url} target="_blank" rel="noopener noreferrer" className="flex-1 inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg bg-white hover:bg-[#F0F2F5] border border-[#E5E7EB] text-[#171717] text-[11.5px] font-semibold transition-colors">
+                        <a href={safeUrl(proj.repository_url)} target="_blank" rel="noopener noreferrer" className="flex-1 inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg bg-white hover:bg-[#F0F2F5] border border-[#E5E7EB] text-[#171717] text-[11.5px] font-semibold transition-colors">
                           <Code2 size={12} /> Code
                         </a>
                       )}
@@ -604,7 +605,7 @@ export const LinkedInSections: React.FC<LinkedInSectionsProps> = ({
                     </p>
                   )}
                   {cert.credential_url && (
-                    <a href={cert.credential_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 mt-2.5 px-3 py-1 rounded-full border border-[#171717] text-[#171717] hover:bg-[#171717] hover:text-white text-[11px] font-semibold transition-colors">
+                    <a href={safeUrl(cert.credential_url)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 mt-2.5 px-3 py-1 rounded-full border border-[#171717] text-[#171717] hover:bg-[#171717] hover:text-white text-[11px] font-semibold transition-colors">
                       Show credential <ExternalLink size={10} />
                     </a>
                   )}

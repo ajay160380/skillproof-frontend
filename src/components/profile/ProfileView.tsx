@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { safeUrl } from '../../utils/safeUrl';
 import { api } from '../../services/api';
 import { FeedWidget } from '../network/NetworkWidgets';
 import { BadgeIcon, type BadgeLevel } from '../BadgeIcon';
@@ -433,12 +434,12 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
                   <div className="flex items-center gap-4 mt-6 pt-4 border-t border-[#E5E7EB]">
                     {proj.project_url && (
-                      <a href={proj.project_url} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest font-bold text-brand-primary hover:text-brand-primary/80 transition-colors">
+                      <a href={safeUrl(proj.project_url)} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest font-bold text-brand-primary hover:text-brand-primary/80 transition-colors">
                         <LinkIcon size={12} /> Live Demo
                       </a>
                     )}
                     {proj.repository_url && (
-                      <a href={proj.repository_url} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest font-bold text-[#171717] hover:text-[#171717]/80 transition-colors">
+                      <a href={safeUrl(proj.repository_url)} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest font-bold text-[#171717] hover:text-[#171717]/80 transition-colors">
                         <GithubIcon size={12} /> Repository
                       </a>
                     )}
@@ -805,17 +806,17 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             {profile.github_url || profile.linkedin_url || profile.website_url ? (
               <>
                 {profile.github_url && (
-                  <a href={profile.github_url} target="_blank" rel="noreferrer" className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#FAFAFA] hover:bg-[#F0F2F5] border border-[#E5E7EB] text-[13px] font-medium text-[#171717] transition-colors">
+                  <a href={safeUrl(profile.github_url)} target="_blank" rel="noreferrer" className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#FAFAFA] hover:bg-[#F0F2F5] border border-[#E5E7EB] text-[13px] font-medium text-[#171717] transition-colors">
                     <GithubIcon size={16} /> GitHub Profile
                   </a>
                 )}
                 {profile.linkedin_url && (
-                  <a href={profile.linkedin_url} target="_blank" rel="noreferrer" className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#FAFAFA] hover:bg-[#F0F2F5] border border-[#E5E7EB] text-[13px] font-medium text-[#171717] transition-colors">
+                  <a href={safeUrl(profile.linkedin_url)} target="_blank" rel="noreferrer" className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#FAFAFA] hover:bg-[#F0F2F5] border border-[#E5E7EB] text-[13px] font-medium text-[#171717] transition-colors">
                     <LinkedinIcon size={16} /> LinkedIn Profile
                   </a>
                 )}
                 {profile.website_url && (
-                  <a href={profile.website_url} target="_blank" rel="noreferrer" className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#FAFAFA] hover:bg-[#F0F2F5] border border-[#E5E7EB] text-[13px] font-medium text-[#171717] transition-colors">
+                  <a href={safeUrl(profile.website_url)} target="_blank" rel="noreferrer" className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#FAFAFA] hover:bg-[#F0F2F5] border border-[#E5E7EB] text-[13px] font-medium text-[#171717] transition-colors">
                     <Globe size={16} /> Portfolio Website
                   </a>
                 )}

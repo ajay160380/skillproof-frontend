@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { safeUrl } from '../utils/safeUrl';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Building2,
@@ -591,7 +592,7 @@ export function AdminPortal() {
                           {org.website && (
                             <div className="flex items-center justify-between">
                               <span>Website:</span>
-                              <a href={org.website} target="_blank" rel="noreferrer" className="text-blue-400 hover:underline">
+                              <a href={safeUrl(org.website)} target="_blank" rel="noreferrer" className="text-blue-400 hover:underline">
                                 {org.website.replace('https://', '')}
                               </a>
                             </div>
