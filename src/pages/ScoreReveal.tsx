@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { CheckCircle2, AlertTriangle, XCircle, ArrowLeft, ShieldAlert } from 'lucide-react';
+import { CheckCircle2, AlertTriangle, XCircle, ArrowLeft, ShieldAlert, Code2, ChevronDown, ChevronUp } from 'lucide-react';
 import { api } from '../services/api';
 import { ProcessingState } from '../components/ProcessingState';
 
@@ -12,6 +12,7 @@ export function ScoreReveal() {
   const [attempt, setAttempt] = useState<any>(null);
   const [error, setError] = useState<string | null>(null);
   const [loadingScore, setLoadingScore] = useState(true);
+  const [showCode, setShowCode] = useState(false);
 
   useEffect(() => {
     let pollInterval: any;
@@ -217,6 +218,28 @@ export function ScoreReveal() {
                 <strong className="font-semibold text-rose-700">Integrity Flag:</strong> Suspicious
                 activity was logged during this session and factored into your score.
               </div>
+            </div>
+          )}
+
+          {/* Collapsible Submitted Code Viewer */}
+          {attempt?.code_submission && (
+            <div className="rounded-xl border border-[#E5E7EB] overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setShowCode((s) => !s)}
+                className="w-full px-4 py-2.5 bg-[#FAFAFA] hover:bg-[#F3F4F6] flex items-center justify-between text-xs font-mono font-bold uppercase tracking-wider text-[#171717] transition-colors"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Code2 className="w-3.5 h-3.5 text-[#525252]" />
+                  View Submitted Code
+                </span>
+                {showCode ? <ChevronUp className="w-4 h-4 text-[#737373]" /> : <ChevronDown className="w-4 h-4 text-[#737373]" />}
+              </button>
+              {showCode && (
+                <pre className="p-4 bg-[#171717] text-[#E5E7EB] font-mono text-[11px] leading-relaxed overflow-x-auto max-h-64">
+                  <code>{attempt.code_submission}</code>
+                </pre>
+              )}
             </div>
           )}
         </div>
