@@ -10,8 +10,8 @@ export function InteractiveHero() {
   const videoRef = useRef<HTMLVideoElement>(null);
   
   const { scrollY } = useScroll();
-  const headerBg = useTransform(scrollY, [0, 50], ["rgba(255, 255, 255, 0)", "rgba(255, 255, 255, 0.85)"]);
-  const headerBlur = useTransform(scrollY, [0, 50], ["blur(0px)", "blur(12px)"]);
+  const headerBg = useTransform(scrollY, [0, 50], ["rgba(255, 255, 255, 0)", "rgba(255, 255, 255, 0.94)"]);
+  const headerBlur = useTransform(scrollY, [0, 50], ["blur(0px)", "blur(14px)"]);
   const headerBorder = useTransform(scrollY, [0, 50], ["rgba(0, 0, 0, 0)", "rgba(0, 0, 0, 0.08)"]);
   
   // Custom Lerp-based cursor tracking
@@ -133,26 +133,33 @@ export function InteractiveHero() {
       {/* Header */}
       <motion.header 
         style={{ backgroundColor: headerBg, backdropFilter: headerBlur, WebkitBackdropFilter: headerBlur, borderBottomColor: headerBorder, borderBottomWidth: "1px" }}
-        className="absolute lg:fixed top-0 inset-x-0 z-[60] px-5 sm:px-8 py-4 sm:py-5 flex flex-row justify-between items-center transition-colors"
+        className="absolute lg:fixed top-0 inset-x-0 z-[60] px-6 sm:px-10 h-16 flex flex-row justify-between items-center transition-colors"
       >
-        <div className="flex flex-row items-center gap-3">
-          <span className="text-[21px] sm:text-[26px] tracking-tight text-black font-medium select-none">
-            SkillProof&reg;
+        <div className="flex flex-row items-center gap-2.5">
+          <span className="w-8 h-8 rounded-lg bg-[#171717] text-white flex items-center justify-center text-sm font-black">
+            S
+          </span>
+          <span className="text-[18px] tracking-tight text-[#171717] font-bold select-none">
+            SkillProof
           </span>
         </div>
         
         {/* Desktop Nav */}
-        <nav className="hidden md:flex flex-row items-center text-[19px] lg:text-[21px] text-black gap-6">
-          <a href="#how-it-works" className="hover:opacity-60 transition-opacity">For Talent</a>
-          <span className="opacity-40">/</span>
-          <a href="#recruiters" className="hover:opacity-60 transition-opacity">For Business</a>
-          <span className="opacity-40">/</span>
-          <Link to="/login" className="hover:opacity-60 transition-opacity font-medium">Login</Link>
+        <nav className="hidden md:flex flex-row items-center text-[14px] font-medium text-[#404040] gap-7">
+          <a href="#how-it-works" className="hover:text-[#171717] transition-colors">How it works</a>
+          <a href="#features" className="hover:text-[#171717] transition-colors">Features</a>
+          <a href="#recruiters" className="hover:text-[#171717] transition-colors">For Recruiters</a>
+          <a href="#faq" className="hover:text-[#171717] transition-colors">FAQ</a>
         </nav>
         
-        <Link to="/register" className="hidden md:block text-[19px] lg:text-[21px] text-black font-bold border border-black/20 rounded-full px-5 py-2 hover:bg-black hover:text-white transition-all">
-          Get Started
-        </Link>
+        <div className="hidden md:flex items-center gap-2.5">
+          <Link to="/login" className="text-[14px] font-medium text-[#404040] hover:text-[#171717] px-3.5 py-2 rounded-xl hover:bg-black/5 transition-colors">
+            Sign in
+          </Link>
+          <Link to="/register" className="text-[14px] text-white bg-[#171717] hover:bg-[#262626] font-semibold rounded-xl px-4 py-2 transition-colors">
+            Get Started
+          </Link>
+        </div>
         
         {/* Mobile Hamburger */}
         <button 
@@ -217,38 +224,23 @@ export function InteractiveHero() {
             <h3 className="text-2xl font-medium tracking-tight mb-2">What role are you verifying for?</h3>
             <p className="opacity-85 text-[#738273] mb-8">Select all that apply</p>
             
-            <div className="flex flex-wrap gap-3 mb-8 max-w-2xl">
-              {serviceOptions.map((opt, i) => {
+            <div className="flex flex-wrap gap-2.5 mb-6 max-w-xl">
+              {serviceOptions.map((opt) => {
                 const isActive = services.includes(opt);
                 return (
-                  <motion.button
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.5, delay: 1.1 + (i * 0.1), type: "spring", stiffness: 200, damping: 20 }}
+                  <button
+                    type="button"
                     key={opt}
                     onClick={() => toggleService(opt)}
-                    className={`relative flex items-center gap-2 px-5 py-2.5 rounded-full text-base font-medium transition-colors ${
+                    className={`relative flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all cursor-pointer border ${
                       isActive 
-                        ? 'bg-[#1C2E1E] text-white shadow-md shadow-emerald-950/5' 
-                        : 'bg-white text-[#1C2E1E] border border-[#F1F3F1] hover:bg-[#F1F3F1]/55'
+                        ? 'bg-[#171717] text-white border-[#171717] shadow-sm' 
+                        : 'bg-white text-[#171717] border-[#D4D4D8] hover:border-[#171717] hover:bg-[#F5F5F5]'
                     }`}
-                    whileHover={{ scale: 1.03 }}
-                    whileTap={{ scale: 0.95 }}
                   >
                     {opt}
-                    <AnimatePresence>
-                      {isActive && (
-                        <motion.div
-                          initial={{ scale: 0, opacity: 0 }}
-                          animate={{ scale: 1, opacity: 1 }}
-                          exit={{ scale: 0, opacity: 0 }}
-                          transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                        >
-                          <Check className="w-4 h-4" />
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </motion.button>
+                    {isActive && <Check className="w-4 h-4 text-emerald-400" />}
+                  </button>
                 );
               })}
             </div>

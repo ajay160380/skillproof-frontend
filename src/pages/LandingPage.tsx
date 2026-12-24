@@ -176,46 +176,11 @@ export function LandingPage() {
 
   return (
     <div className="flex-1 bg-[#FAFAFA] text-[#171717] font-sans">
-      {/* Minimal Sticky Navbar */}
-      <header className="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-[#EAEAEA]">
-        <div className="max-w-6xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <Link to="/" className="inline-flex items-center gap-2.5 font-bold text-base tracking-tight text-[#171717]">
-            <span className="w-8 h-8 rounded-lg bg-[#171717] text-white flex items-center justify-center text-sm font-black">
-              S
-            </span>
-            SkillProof
-          </Link>
-
-          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#525252]">
-            <a href="#how-it-works" className="hover:text-[#171717] transition-colors">How it works</a>
-            <a href="#features" className="hover:text-[#171717] transition-colors">Features</a>
-            <a href="#recruiters" className="hover:text-[#171717] transition-colors">For Recruiters</a>
-            <a href="#faq" className="hover:text-[#171717] transition-colors">FAQ</a>
-          </nav>
-
-          <div className="flex items-center gap-2.5">
-            <Link
-              to="/login"
-              className="px-3.5 py-2 rounded-xl text-sm font-medium text-[#404040] hover:text-[#171717] hover:bg-[#F3F4F6] transition-colors"
-            >
-              Sign in
-            </Link>
-            <Link
-              to="/register"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#171717] hover:bg-[#262626] text-white text-sm font-semibold transition-colors"
-            >
-              Get started
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-        </div>
-      </header>
-
-      {/* Interactive Character Hero (restored!) */}
+      {/* Interactive Character Hero (includes the single clean top navbar) */}
       <InteractiveHero />
 
       {/* Credential Preview Strip */}
-      <section className="max-w-6xl mx-auto px-5 sm:px-6 py-16 lg:py-20">
+      <section className="max-w-6xl mx-auto px-5 sm:px-6 py-20 border-t border-[#EAEAEA] scroll-mt-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 space-y-5">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#E5E7EB] text-xs font-medium text-[#404040] shadow-xs">
