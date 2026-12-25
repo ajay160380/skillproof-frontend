@@ -49,15 +49,17 @@ export function AuthShell({ title, subtitle, children, footer }: AuthShellProps)
           </div>
         </div>
 
-        {/* Right: Peach Arch + 3D Clay Developer Illustration */}
-        <div className="hidden lg:flex lg:col-span-6 xl:col-span-7 relative h-full min-h-[560px] items-end justify-center pt-6">
+        {/* Right: Peach Arch + Transparent 3D Clay Developer Illustration */}
+        <div className="hidden lg:flex lg:col-span-6 xl:col-span-7 relative h-full min-h-[540px] items-center justify-center pt-4 pb-6">
           {/* Soft Peach Arch Backdrop */}
-          <div className="relative w-[380px] xl:w-[420px] h-[520px] xl:h-[560px] rounded-t-full bg-[#FBE2CC] flex items-end justify-center overflow-visible">
-            {/* 3D Clay Developer Character seamlessly blended into warm peach arch */}
+          <div className="relative w-[360px] xl:w-[400px] h-[470px] xl:h-[510px] rounded-t-full rounded-b-[36px] bg-gradient-to-b from-[#FCE7D4] to-[#F9DAC0] flex items-end justify-center overflow-visible">
+            {/* Subtle soft studio contact shadow */}
+            <div className="w-[70%] h-8 rounded-full bg-[#C89B78]/25 blur-xl absolute bottom-4 left-1/2 -translate-x-1/2 pointer-events-none" />
+            {/* Transparent PNG cutout — zero rectangular box edge */}
             <img
-              src="/auth-developer.jpg"
+              src="/auth-developer.png"
               alt="Developer typing on laptop"
-              className="w-[460px] xl:w-[500px] max-w-none object-contain mix-blend-multiply -translate-y-4 -translate-x-5 select-none pointer-events-none"
+              className="relative z-10 w-[430px] xl:w-[470px] max-w-none object-contain translate-y-2 -translate-x-4 select-none pointer-events-none drop-shadow-[0_20px_34px_rgba(44,34,29,0.12)]"
             />
           </div>
         </div>
