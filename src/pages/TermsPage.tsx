@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { ArrowLeft, FileText } from 'lucide-react';
 
 export function TermsPage() {
@@ -15,13 +16,26 @@ export function TermsPage() {
         </Link>
 
         <div className="bg-white border border-[#E5E7EB] rounded-3xl p-8 sm:p-10 space-y-8 shadow-sm">
-          <div className="border-b border-[#F0F0F0] pb-6">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F5F5F5] border border-[#E5E7EB] text-[#171717] font-mono text-[10px] font-bold uppercase tracking-wider mb-3">
-              <FileText className="w-3.5 h-3.5" />
-              Terms of Service
+          <div className="border-b border-[#F0F0F0] pb-6 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-6">
+            <div>
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F5F5F5] border border-[#E5E7EB] text-[#171717] font-mono text-[10px] font-bold uppercase tracking-wider mb-3">
+                <FileText className="w-3.5 h-3.5" />
+                Terms of Service
+              </div>
+              <h1 className="text-3xl font-bold tracking-tight text-[#171717]">Terms of Service</h1>
+              <p className="text-xs font-mono text-[#737373] mt-2">Last updated: December 2026</p>
             </div>
-            <h1 className="text-3xl font-bold tracking-tight text-[#171717]">Terms of Service</h1>
-            <p className="text-xs font-mono text-[#737373] mt-2">Last updated: December 2026</p>
+            <motion.div
+              animate={{ y: [0, -5, 0] }}
+              transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
+              className="w-32 h-32 sm:w-36 sm:h-36 shrink-0 rounded-t-full rounded-b-[24px] bg-[#F2EAE0] overflow-hidden flex items-end justify-center self-center sm:self-auto"
+            >
+              <img
+                src="/characters/terms.jpg"
+                alt="Engineer holding terms clipboard"
+                className="w-[90%] h-[90%] object-contain object-bottom mix-blend-multiply select-none pointer-events-none"
+              />
+            </motion.div>
           </div>
 
           <section className="space-y-2.5 text-sm text-[#404040] leading-relaxed">

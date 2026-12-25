@@ -60,17 +60,30 @@ export function ContactPage() {
             transition={{ duration: 0.45 }}
             className="lg:col-span-5 space-y-6"
           >
-            <div>
-              <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-emerald-700 mb-2">
-                Contact Us
-              </p>
-              <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#171717]">
-                Get in touch with SkillProof
-              </h1>
-              <p className="text-sm sm:text-base text-[#525252] leading-relaxed mt-3">
-                Have a question about assessments, recruiter access, partnerships, or a bug report?
-                Send your details right here — no external email app needed.
-              </p>
+            <div className="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-start gap-5">
+              <motion.div
+                animate={{ y: [0, -6, 0] }}
+                transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+                className="w-40 h-40 sm:w-44 sm:h-44 shrink-0 rounded-t-full rounded-b-[28px] bg-[#FBE2CC]/55 overflow-hidden flex items-end justify-center"
+              >
+                <img
+                  src="/characters/contact.jpg"
+                  alt="Friendly SkillProof support engineer waving"
+                  className="w-[90%] h-[90%] object-contain object-bottom mix-blend-multiply select-none pointer-events-none"
+                />
+              </motion.div>
+              <div>
+                <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-emerald-700 mb-2">
+                  Contact Us
+                </p>
+                <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#171717]">
+                  Get in touch with SkillProof
+                </h1>
+                <p className="text-sm sm:text-base text-[#525252] leading-relaxed mt-3">
+                  Have a question about assessments, recruiter access, partnerships, or a bug report?
+                  Send your details right here — no external email app needed.
+                </p>
+              </div>
             </div>
 
             <div className="space-y-3">

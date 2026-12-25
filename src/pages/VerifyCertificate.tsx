@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { Printer, Copy, CheckCircle2, XCircle, ShieldCheck } from 'lucide-react';
 import { api } from '../services/api';
 import { BadgeIcon } from '../components/BadgeIcon';
@@ -63,6 +64,17 @@ export function VerifyCertificate() {
     <div className="flex-1 flex flex-col items-center p-6 sm:p-10 bg-[#F5F5F5] text-[#171717] print:bg-white print:p-0">
       <div className="max-w-2xl w-full">
         <div className="text-center mb-8 print:hidden">
+          <motion.div
+            animate={{ y: [0, -5, 0] }}
+            transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+            className="mx-auto mb-4 w-32 h-32 rounded-t-full rounded-b-[24px] bg-emerald-100/60 overflow-hidden flex items-end justify-center"
+          >
+            <img
+              src="/characters/badge.jpg"
+              alt="Developer holding verified badge"
+              className="w-[90%] h-[90%] object-contain object-bottom mix-blend-multiply select-none pointer-events-none"
+            />
+          </motion.div>
           <h1 className="font-sans tracking-tight text-3xl font-bold mb-2 text-[#171717]">
             Verify Credential
           </h1>

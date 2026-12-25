@@ -623,19 +623,35 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* 8. Minimal Underline FAQ (zero boxes) */}
+      {/* 8. Minimal Underline FAQ with 3D Character */}
       <section id="faq" className="bg-white py-24 scroll-mt-20">
-        <div className="max-w-3xl mx-auto px-6 sm:px-8">
-          <motion.div {...REVEAL} className="mb-12">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-emerald-700 mb-3">
-              FAQ
-            </p>
-            <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-neutral-950">
-              Answers before you begin.
-            </h2>
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <motion.div {...REVEAL} className="lg:col-span-5 lg:sticky lg:top-28 space-y-5">
+            <div>
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-emerald-700 mb-3">
+                FAQ
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-neutral-950">
+                Answers before you begin.
+              </h2>
+            </div>
+            <motion.div
+              animate={{ y: [0, -6, 0] }}
+              transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
+              className="pt-2 flex justify-center lg:justify-start"
+            >
+              <div className="w-56 h-56 rounded-t-full rounded-b-[32px] bg-[#FBE2CC]/55 overflow-hidden flex items-end justify-center">
+                <img
+                  src="/characters/faq.jpg"
+                  alt="Developer thinking with question icon"
+                  loading="lazy"
+                  className="w-[90%] h-[90%] object-contain object-bottom mix-blend-multiply select-none pointer-events-none"
+                />
+              </div>
+            </motion.div>
           </motion.div>
 
-          <div className="divide-y divide-neutral-200 border-t border-b border-neutral-200">
+          <div className="lg:col-span-7 divide-y divide-neutral-200 border-t border-b border-neutral-200">
             {FAQS.map((item, idx) => {
               const isOpen = openFaq === idx;
               return (
