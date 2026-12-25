@@ -110,11 +110,8 @@ export function Layout() {
         <footer className="border-t border-neutral-800 bg-[#0A0A0B] text-white relative z-20">
           <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 px-6 py-12 border-b border-neutral-800">
             <div className="col-span-1 md:col-span-2">
-              <div className="inline-flex items-center gap-2.5 mb-4">
-                <span className="w-8 h-8 rounded-lg bg-white text-[#0A0A0B] flex items-center justify-center text-sm font-black">
-                  S
-                </span>
-                <span className="text-base font-bold tracking-tight text-white">SkillProof</span>
+              <div className="mb-4">
+                <Logo theme="light" size="md" />
               </div>
               <p className="font-mono text-xs text-neutral-400 uppercase tracking-widest max-w-sm leading-relaxed">
                 Signed, verifiable skill portfolios.<br />

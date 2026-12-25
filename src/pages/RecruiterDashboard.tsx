@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { safeUrl } from '../utils/safeUrl';
 import { api } from '../services/api';
+import { Logo } from '../components/Logo';
 import { BadgeIcon, type BadgeLevel } from '../components/BadgeIcon';
 import { EmptyState } from '../components/EmptyState';
 import { Loader } from '../components/Loader';
@@ -420,16 +421,9 @@ export function RecruiterDashboard() {
 
       {/* Sidebar */}
       <div className="w-72 bg-white border-r border-[#E5E7EB] flex flex-col h-full shrink-0 relative z-20 ">
-        <div className="p-8 pb-6">
-          <div className="flex items-center gap-3">
-             <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center  ">
-               <span className="font-sans tracking-tight text-[#171717] font-bold text-sm">S</span>
-             </div>
-             <div>
-               <h3 className="font-sans tracking-tight text-2xl font-bold text-[#171717] tracking-tight leading-none">SkillProof</h3>
-               <span className="font-mono text-[9px] uppercase tracking-widest text-emerald-400 font-bold">Recruiter Suite</span>
-             </div>
-          </div>
+        <div className="p-8 pb-6 space-y-1.5">
+          <Logo theme="dark" size="md" />
+          <span className="block font-mono text-[9px] uppercase tracking-widest text-emerald-600 font-bold pl-10">Recruiter Suite</span>
         </div>
         <div className="flex-1 overflow-y-auto px-4 py-2 space-y-8 scrollbar-hide">
           {sidebarItems.map(group => (

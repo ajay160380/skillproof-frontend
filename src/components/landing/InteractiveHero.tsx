@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform, useScroll } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Check } from 'lucide-react';
+import { Logo } from '../Logo';
 
 export function InteractiveHero() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -135,14 +136,9 @@ export function InteractiveHero() {
         style={{ backgroundColor: headerBg, backdropFilter: headerBlur, WebkitBackdropFilter: headerBlur, borderBottomColor: headerBorder, borderBottomWidth: "1px" }}
         className="absolute lg:fixed top-0 inset-x-0 z-[60] px-6 sm:px-10 h-16 flex flex-row justify-between items-center transition-colors"
       >
-        <div className="flex flex-row items-center gap-2.5">
-          <span className="w-8 h-8 rounded-lg bg-[#171717] text-white flex items-center justify-center text-sm font-black">
-            S
-          </span>
-          <span className="text-[18px] tracking-tight text-[#171717] font-bold select-none">
-            SkillProof
-          </span>
-        </div>
+        <Link to="/" className="outline-none">
+          <Logo theme="dark" size="md" />
+        </Link>
         
         {/* Desktop Nav */}
         <nav className="hidden md:flex flex-row items-center text-[14px] font-medium text-[#404040] gap-7">

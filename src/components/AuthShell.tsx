@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
+import { Logo } from './Logo';
 
 interface AuthShellProps {
   mode: 'login' | 'register';
@@ -15,11 +16,8 @@ export function AuthShell({ title, subtitle, children, footer }: AuthShellProps)
     <div className="min-h-screen w-full bg-[#FBF7F2] text-[#2C221D] relative overflow-hidden flex flex-col">
       {/* Subtle Top Bar */}
       <header className="relative z-20 w-full max-w-6xl mx-auto px-6 sm:px-10 pt-6 flex items-center justify-between">
-        <Link to="/" className="inline-flex items-center gap-2.5">
-          <span className="w-8 h-8 rounded-full bg-[#2C221D] text-[#FBF7F2] flex items-center justify-center text-sm font-black">
-            S
-          </span>
-          <span className="text-[16px] font-bold tracking-tight text-[#2C221D]">SkillProof</span>
+        <Link to="/" className="outline-none">
+          <Logo theme="dark" size="md" />
         </Link>
 
         <Link
