@@ -315,7 +315,14 @@ export function LandingPage() {
       </section>
 
       {/* How It Works */}
-      <section id="how-it-works" className="border-y border-[#EAEAEA] bg-white py-20">
+      <motion.section
+        id="how-it-works"
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        className="border-y border-[#EAEAEA] bg-white py-20 scroll-mt-24"
+      >
         <div className="max-w-6xl mx-auto px-5 sm:px-6">
           <div className="max-w-xl mb-12">
             <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-emerald-700 mb-2">
@@ -355,10 +362,17 @@ export function LandingPage() {
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Features Bento Grid */}
-      <section id="features" className="py-20 max-w-6xl mx-auto px-5 sm:px-6">
+      <motion.section
+        id="features"
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        className="py-20 max-w-6xl mx-auto px-5 sm:px-6 scroll-mt-24"
+      >
         <div className="max-w-xl mb-12">
           <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-emerald-700 mb-2">
             Platform features
@@ -382,10 +396,16 @@ export function LandingPage() {
             </div>
           ))}
         </div>
-      </section>
+      </motion.section>
 
       {/* Assessment Tracks */}
-      <section className="py-20 bg-white border-y border-[#EAEAEA]">
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        className="py-20 bg-white border-y border-[#EAEAEA]"
+      >
         <div className="max-w-6xl mx-auto px-5 sm:px-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
             <div>
@@ -433,10 +453,16 @@ export function LandingPage() {
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Transparent Scoring Breakdown */}
-      <section className="py-20 max-w-6xl mx-auto px-5 sm:px-6">
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        className="py-20 max-w-6xl mx-auto px-5 sm:px-6"
+      >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5 space-y-4">
             <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-emerald-700">
@@ -493,10 +519,16 @@ export function LandingPage() {
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Comparison Table: Resume vs SkillProof */}
-      <section className="py-20 bg-white border-y border-[#EAEAEA]">
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        className="py-20 bg-white border-y border-[#EAEAEA]"
+      >
         <div className="max-w-5xl mx-auto px-5 sm:px-6">
           <div className="text-center max-w-xl mx-auto mb-12">
             <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-emerald-700 mb-2">
@@ -533,10 +565,17 @@ export function LandingPage() {
             </table>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* For Recruiters Contrast Card */}
-      <section id="recruiters" className="max-w-6xl mx-auto px-5 sm:px-6 py-20 scroll-mt-24">
+      <motion.section
+        id="recruiters"
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        className="max-w-6xl mx-auto px-5 sm:px-6 py-20 scroll-mt-24"
+      >
         <div className="bg-[#171717] text-white rounded-3xl p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
             <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-emerald-400">
@@ -566,10 +605,17 @@ export function LandingPage() {
             </Link>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Clean FAQ */}
-      <section id="faq" className="border-t border-[#EAEAEA] bg-white py-20">
+      <motion.section
+        id="faq"
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        className="border-t border-[#EAEAEA] bg-white py-20 scroll-mt-24"
+      >
         <div className="max-w-3xl mx-auto px-5 sm:px-6">
           <div className="text-center mb-10">
             <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-emerald-700 mb-2">
@@ -610,7 +656,7 @@ export function LandingPage() {
             })}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Final CTA */}
       <section className="py-16 px-5 sm:px-6 text-center bg-[#FAFAFA] border-t border-[#EAEAEA]">
@@ -621,13 +667,19 @@ export function LandingPage() {
           <p className="text-sm text-[#525252]">
             Create your free account with Google, GitHub, or email in seconds.
           </p>
-          <div className="pt-2">
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
             <Link
               to="/register"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#171717] hover:bg-[#262626] text-white text-sm font-semibold transition-colors"
             >
               Get started free
               <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-[#F3F4F6] border border-[#E5E7EB] text-[#171717] text-sm font-semibold transition-colors"
+            >
+              Contact Us
             </Link>
           </div>
         </div>

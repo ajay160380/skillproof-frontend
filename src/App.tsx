@@ -26,6 +26,7 @@ const RecruiterJobs = lazy(() => import('./pages/RecruiterJobs').then(m => ({ de
 const FollowersList = lazy(() => import('./pages/FollowersList').then(m => ({ default: m.FollowersList })));
 const MessagesView = lazy(() => import('./pages/MessagesView').then(m => ({ default: m.MessagesView })));
 const VerifyCertificate = lazy(() => import('./pages/VerifyCertificate').then(m => ({ default: m.VerifyCertificate })));
+const ContactPage = lazy(() => import('./pages/ContactPage').then(m => ({ default: m.ContactPage })));
 const AdminPortal = lazy(() => import('./pages/AdminPortal').then(m => ({ default: m.AdminPortal })));
 
 import { useAuthStore } from './store/authStore';
@@ -138,6 +139,7 @@ function App() {
             <Route path="register" element={<RegisterPage />} />
             <Route path="auth/callback/:provider" element={<OAuthCallbackPage />} />
             <Route path="verify/:id?" element={<VerifyCertificate />} />
+            <Route path="contact" element={<ContactPage />} />
             
             <Route element={<ProtectedRoute />}>
               <Route path="dashboard" element={<CandidateDashboard />} />

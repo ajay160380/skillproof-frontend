@@ -18,7 +18,21 @@ import {
   Building2,
   Moon,
   Sun,
+  Music,
+  Volume2,
+  Play,
 } from 'lucide-react';
+import {
+  RINGTONE_OPTIONS,
+  loadAudioPrefs,
+  saveAudioPrefs,
+  playRingtone,
+  startAmbientMusic,
+  stopAmbientMusic,
+  setAmbientVolume,
+  type AudioPrefs,
+  type RingtoneId,
+} from '../../utils/sound';
 
 const GithubIcon = () => (
   <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -605,6 +619,9 @@ export const SettingsPanel: React.FC = () => {
         </div>
       </div>
 
+      {/* 3b. Sound, Ringtone & Focus Music */}
+      <AudioSettingsCard cardClass={cardClass} iconBadgeClass={iconBadgeClass} />
+
       {/* 4. Account Preferences */}
       <div className={cardClass}>
         <div className="flex items-center gap-3.5 pb-5 mb-5 border-b border-[#F0F2F5]">
@@ -689,6 +706,140 @@ export const SettingsPanel: React.FC = () => {
             <LogOut size={15} />
             Sign Out
           </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function AudioSettingsCard({ cardClass, iconBadgeClass }: { cardClass: string; iconBadgeClass: string }) {
+  const [audio, setAudio] = useState<AudioPrefs>(() => loadAudioPrefs());
+
+  const updateAudio = (patch: Partial<AudioPrefs>) => {
+    const next = { ...audio, ...patch };
+    setAudio(next);
+    saveAudioPrefs(next);
+    return next;
+  };
+
+  const handleToggleMusic = () => {
+    const next = updateAudio({ musicEnabled: !audio.musicEnabled });
+    if (next.musicEnabled) {
+      startAmbientMusic(next.volume);
+      toast.success('Ambient focus music started');
+    } else {
+      stopAmbientMusic();
+      toast('Focus music paused', { icon: '🔇' });
+    }
+  };
+
+  const handleSelectRingtone = (id: RingtoneId) => {
+    const next = updateAudio({ ringtone: id });
+    if (next.soundEnabled) {
+      playRingtone(id, next.volume);
+    }
+  };
+
+  const handleVolumeChange = (val: number) => {
+    updateAudio({ volume: val });
+    setAmbientVolume(val);
+  };
+
+  return (
+    <div className={cardClass}>
+      <div className="flex items-center gap-3.5 pb-5 mb-5 border-b border-[#F0F2F5]">
+        <div className={iconBadgeClass}>
+          <Music size={18} />
+        </div>
+        <div>
+          <h3 className="text-base font-bold text-[#171717]">Ringtone & Focus Music</h3>
+          <p className="text-xs text-[#737373]">Choose your notification ringtone and optional calming background music.</p>
+        </div>
+      </div>
+
+      <div className="space-y-4">
+        <div className="flex items-center justify-between gap-4 p-4 border border-[#E5E7EB] bg-[#FAFAFA] rounded-xl">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-lg bg-white border border-[#E5E7EB] flex items-center justify-center text-[#171717]">
+              <Volume2 size={16} />
+            </div>
+            <div>
+              <h4 className="font-semibold text-[#171717] text-[13.5px]">Notification Ringtones</h4>
+              <p className="text-[12px] text-[#737373]">Play a soft sound for new messages, invites, and test results.</p>
+            </div>
+          </div>
+          <PremiumToggle
+            checked={audio.soundEnabled}
+            onChange={() => updateAudio({ soundEnabled: !audio.soundEnabled })}
+          />
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          {RINGTONE_OPTIONS.map((opt) => {
+            const active = audio.ringtone === opt.id;
+            return (
+              <div
+                key={opt.id}
+                onClick={() => handleSelectRingtone(opt.id)}
+                className={`cursor-pointer p-3.5 rounded-xl border flex items-center justify-between gap-3 transition-all ${
+                  active
+                    ? 'bg-[#171717] text-white border-[#171717]'
+                    : 'bg-[#FAFAFA] text-[#171717] border-[#E5E7EB] hover:bg-[#F3F4F6]'
+                }`}
+              >
+                <div className="min-w-0">
+                  <div className="text-[13px] font-semibold truncate">{opt.label}</div>
+                  <div className={`text-[11px] truncate ${active ? 'text-neutral-300' : 'text-[#737373]'}`}>
+                    {opt.desc}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    playRingtone(opt.id, audio.volume);
+                  }}
+                  className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+                    active ? 'bg-white/15 hover:bg-white/25 text-white' : 'bg-white border border-[#E5E7EB] text-[#171717] hover:bg-[#E5E7EB]'
+                  }`}
+                  title={`Preview ${opt.label}`}
+                >
+                  <Play size={13} className="fill-current" />
+                </button>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="flex items-center justify-between gap-4 p-4 border border-[#E5E7EB] bg-[#FAFAFA] rounded-xl">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-lg bg-white border border-[#E5E7EB] flex items-center justify-center text-[#171717]">
+              <Music size={16} />
+            </div>
+            <div>
+              <h4 className="font-semibold text-[#171717] text-[13.5px]">Ambient Focus Music</h4>
+              <p className="text-[12px] text-[#737373]">Gentle distraction-free chord pad while browsing or practicing.</p>
+            </div>
+          </div>
+          <PremiumToggle checked={audio.musicEnabled} onChange={handleToggleMusic} />
+        </div>
+
+        <div className="px-4 py-3 border border-[#E5E7EB] bg-[#FAFAFA] rounded-xl flex items-center gap-4">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#525252] shrink-0">
+            Volume
+          </span>
+          <input
+            type="range"
+            min={0.05}
+            max={1}
+            step={0.05}
+            value={audio.volume}
+            onChange={(e) => handleVolumeChange(Number(e.target.value))}
+            className="flex-1 accent-[#171717] cursor-pointer"
+          />
+          <span className="font-mono text-xs font-bold text-[#171717] w-10 text-right">
+            {Math.round(audio.volume * 100)}%
+          </span>
         </div>
       </div>
     </div>
