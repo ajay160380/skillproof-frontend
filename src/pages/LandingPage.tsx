@@ -15,6 +15,11 @@ import {
   Plus,
   Terminal,
   Award,
+  Cpu,
+  Database,
+  MessageSquare,
+  Layers,
+  Clock,
 } from 'lucide-react';
 import { useAuthStore } from '../store/authStore';
 import { InteractiveHero } from '../components/landing/InteractiveHero';
@@ -53,12 +58,60 @@ const FEATURES = [
 ];
 
 const TRACKS = [
-  { name: 'Python & Django', level: 'Medium–Hard', time: '30m', stack: 'Algorithms · ORM · REST APIs' },
-  { name: 'JavaScript & React', level: 'Medium–Hard', time: '30–45m', stack: 'Sliding Window · Hooks · State' },
-  { name: 'Data Science & ML', level: 'Medium', time: '20–30m', stack: 'Pandas · Feature Eng. · Sklearn' },
-  { name: 'C / C++ Core', level: 'Medium', time: '30m', stack: 'Arrays · Memory · Complexity' },
-  { name: 'SQL & Databases', level: 'Medium', time: '30m', stack: 'Joins · Aggregations · Filtering' },
-  { name: 'Communication', level: 'All Levels', time: '10–15m', stack: 'Clarity · Confidence · Structure' },
+  {
+    name: 'Python & Django',
+    level: 'Medium–Hard',
+    levelTone: 'text-amber-300 bg-amber-400/10 ring-amber-400/20',
+    time: '30m',
+    stack: 'Algorithms · ORM · REST APIs',
+    icon: Terminal,
+    accent: 'from-emerald-400/20 to-teal-400/5 text-emerald-300',
+  },
+  {
+    name: 'JavaScript & React',
+    level: 'Medium–Hard',
+    levelTone: 'text-amber-300 bg-amber-400/10 ring-amber-400/20',
+    time: '30–45m',
+    stack: 'Sliding Window · Hooks · State',
+    icon: Layers,
+    accent: 'from-orange-300/20 to-amber-300/5 text-orange-200',
+  },
+  {
+    name: 'Data Science & ML',
+    level: 'Medium',
+    levelTone: 'text-emerald-300 bg-emerald-400/10 ring-emerald-400/20',
+    time: '20–30m',
+    stack: 'Pandas · Feature Eng. · Sklearn',
+    icon: Cpu,
+    accent: 'from-sky-400/20 to-cyan-400/5 text-sky-300',
+  },
+  {
+    name: 'C / C++ Core',
+    level: 'Medium',
+    levelTone: 'text-emerald-300 bg-emerald-400/10 ring-emerald-400/20',
+    time: '30m',
+    stack: 'Arrays · Memory · Complexity',
+    icon: Code2,
+    accent: 'from-violet-400/20 to-purple-400/5 text-violet-300',
+  },
+  {
+    name: 'SQL & Databases',
+    level: 'Medium',
+    levelTone: 'text-emerald-300 bg-emerald-400/10 ring-emerald-400/20',
+    time: '30m',
+    stack: 'Joins · Aggregations · Filtering',
+    icon: Database,
+    accent: 'from-emerald-400/20 to-lime-400/5 text-emerald-300',
+  },
+  {
+    name: 'Communication',
+    level: 'All Levels',
+    levelTone: 'text-neutral-200 bg-white/10 ring-white/15',
+    time: '10–15m',
+    stack: 'Clarity · Confidence · Structure',
+    icon: MessageSquare,
+    accent: 'from-[#FBE2CC]/25 to-orange-200/5 text-[#FBE2CC]',
+  },
 ];
 
 const COMPARISON = [
@@ -415,27 +468,36 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* 5. Full-Bleed Dark Contrast Band: Tracks + Interactive Scoring */}
-      <section className="relative bg-[#0B0B0D] text-white py-24 lg:py-32 overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[780px] h-[340px] bg-emerald-500/10 blur-[120px] rounded-full pointer-events-none" />
+      {/* 5. Refined Warm-Obsidian Contrast Band: Scoring Model + Interactive Track Grid */}
+      <section className="relative bg-[#131211] text-white py-24 lg:py-28 overflow-hidden">
+        {/* Soft dual ambient glows */}
+        <div className="absolute -top-24 left-1/4 w-[620px] h-[340px] bg-emerald-500/[0.11] blur-[130px] rounded-full pointer-events-none" />
+        <div className="absolute bottom-0 right-1/5 w-[520px] h-[280px] bg-[#FBE2CC]/[0.07] blur-[120px] rounded-full pointer-events-none" />
 
-        <div className="relative max-w-6xl mx-auto px-6 sm:px-8 space-y-24">
+        <div className="relative max-w-6xl mx-auto px-6 sm:px-8 space-y-20">
           {/* Scoring Split */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <motion.div {...REVEAL} className="lg:col-span-5 space-y-5">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-emerald-400">
-                Scoring Model
-              </p>
-              <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-tight">
-                Deterministic first. AI feedback second.
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+            <motion.div {...REVEAL} className="lg:col-span-5 space-y-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-400/10 ring-1 ring-emerald-400/20">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-emerald-300">
+                  Scoring Model
+                </span>
+              </div>
+
+              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-[-0.03em] leading-[1.1]">
+                Deterministic first.
+                <br />
+                <span className="text-neutral-400">AI feedback second.</span>
               </h2>
-              <p className="text-sm sm:text-base text-neutral-400 leading-relaxed">
+
+              <p className="text-sm sm:text-[15px] text-neutral-400 leading-relaxed max-w-md">
                 Correctness is anchored strictly to sandbox test pass rates—never invented by an
-                LLM. Total integrity penalties are hard-capped at 30 points.
+                LLM. Every point is explainable and reproducible.
               </p>
 
-              {/* Minimal Underline Tabs */}
-              <div className="flex items-center gap-6 pt-3 border-b border-white/10">
+              {/* Segmented Pill Toggle */}
+              <div className="inline-flex p-1 rounded-full bg-white/[0.06] ring-1 ring-white/10">
                 {(['coding', 'communication'] as const).map((tab) => {
                   const active = scoringTab === tab;
                   return (
@@ -443,93 +505,181 @@ export function LandingPage() {
                       key={tab}
                       type="button"
                       onClick={() => setScoringTab(tab)}
-                      className={`relative pb-3 text-xs font-mono font-semibold uppercase tracking-widest transition-colors cursor-pointer ${
-                        active ? 'text-white' : 'text-neutral-500 hover:text-neutral-300'
+                      className={`relative px-5 py-2 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                        active ? 'text-neutral-950' : 'text-neutral-300 hover:text-white'
                       }`}
                     >
-                      {SCORING_TABS[tab].label}
                       {active && (
                         <motion.span
-                          layoutId="scoring-tab-underline"
-                          className="absolute inset-x-0 -bottom-px h-[2px] bg-emerald-400"
+                          layoutId="scoring-tab-pill"
+                          transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                          className="absolute inset-0 rounded-full bg-white shadow-sm"
                         />
                       )}
+                      <span className="relative z-10">{SCORING_TABS[tab].label}</span>
                     </button>
                   );
                 })}
               </div>
+
+              {/* Compact Trust Pills */}
+              <div className="flex flex-wrap gap-2.5 pt-1 text-[11px] font-mono text-neutral-300">
+                <span className="px-3 py-1.5 rounded-full bg-white/[0.04] ring-1 ring-white/[0.08]">
+                  Passing score: <strong className="text-emerald-300">60+</strong>
+                </span>
+                <span className="px-3 py-1.5 rounded-full bg-white/[0.04] ring-1 ring-white/[0.08]">
+                  Max integrity cap: <strong className="text-[#FBE2CC]">−30 pts</strong>
+                </span>
+              </div>
             </motion.div>
 
-            <motion.div {...REVEAL} className="lg:col-span-7 space-y-7 pt-2">
-              <div className="font-mono text-xs text-emerald-400 tracking-wider uppercase">
-                {activeScoring.summary}
+            <motion.div {...REVEAL} className="lg:col-span-7 space-y-5">
+              {/* Stacked Visual Weight Bar */}
+              <div className="rounded-3xl bg-white/[0.03] ring-1 ring-white/[0.08] p-6 sm:p-7 backdrop-blur-sm space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-400">
+                    Weight Distribution
+                  </span>
+                  <span className="font-mono text-[11px] text-emerald-300 font-semibold">
+                    {activeScoring.summary}
+                  </span>
+                </div>
+
+                <div className="h-3.5 w-full rounded-full bg-white/[0.06] overflow-hidden flex gap-1 p-0.5">
+                  {activeScoring.items.map((item, i) => {
+                    const barColors = ['bg-emerald-400', 'bg-[#FBE2CC]', 'bg-sky-300'];
+                    return (
+                      <motion.div
+                        key={`${scoringTab}-bar-${item.name}`}
+                        initial={{ width: 0 }}
+                        animate={{ width: `${item.weight}%` }}
+                        transition={{ duration: 0.65, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                        className={`h-full rounded-full ${barColors[i]}`}
+                        title={`${item.name}: ${item.weight}%`}
+                      />
+                    );
+                  })}
+                </div>
+
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={scoringTab}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.25 }}
+                    className="space-y-3"
+                  >
+                    {activeScoring.items.map((item, i) => {
+                      const dotColors = ['bg-emerald-400', 'bg-[#FBE2CC]', 'bg-sky-300'];
+                      const textColors = ['text-emerald-300', 'text-[#FBE2CC]', 'text-sky-300'];
+                      const fillColors = ['bg-emerald-400', 'bg-[#FBE2CC]', 'bg-sky-300'];
+                      return (
+                        <div
+                          key={item.name}
+                          className="rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] ring-1 ring-white/[0.06] p-4 sm:p-5 transition-colors"
+                        >
+                          <div className="flex items-start justify-between gap-4 mb-2">
+                            <div className="flex items-center gap-2.5">
+                              <span className={`w-2 h-2 rounded-full shrink-0 ${dotColors[i]}`} />
+                              <span className="text-[15px] font-medium text-white">{item.name}</span>
+                            </div>
+                            <span className={`font-mono text-xl font-semibold tabular-nums ${textColors[i]}`}>
+                              {item.weight}%
+                            </span>
+                          </div>
+                          <p className="text-xs sm:text-[13px] text-neutral-400 pl-[18px] mb-3">
+                            {item.note}
+                          </p>
+                          <div className="h-1.5 w-full rounded-full bg-white/[0.07] overflow-hidden">
+                            <motion.div
+                              initial={{ width: 0 }}
+                              animate={{ width: `${item.weight}%` }}
+                              transition={{ duration: 0.6, delay: 0.1 + i * 0.08, ease: 'easeOut' }}
+                              className={`h-full rounded-full ${fillColors[i]}`}
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </motion.div>
+                </AnimatePresence>
               </div>
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={scoringTab}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.25 }}
-                  className="space-y-7"
-                >
-                  {activeScoring.items.map((item) => (
-                    <div key={item.name} className="space-y-2.5">
-                      <div className="flex items-baseline justify-between gap-4">
-                        <span className="text-lg font-medium text-white">{item.name}</span>
-                        <span className="font-mono text-2xl font-light text-emerald-400">
-                          {item.weight}%
-                        </span>
-                      </div>
-                      <div className="h-[2px] w-full bg-white/10 overflow-hidden">
-                        <motion.div
-                          initial={{ width: 0 }}
-                          animate={{ width: `${item.weight}%` }}
-                          transition={{ duration: 0.65, ease: 'easeOut' }}
-                          className="h-full bg-emerald-400"
-                        />
-                      </div>
-                      <p className="text-xs sm:text-sm text-neutral-400">{item.note}</p>
-                    </div>
-                  ))}
-                </motion.div>
-              </AnimatePresence>
             </motion.div>
           </div>
 
-          {/* Open Hairline Tracks Index */}
-          <div className="pt-16 border-t border-white/10">
+          {/* Interactive Assessment Tracks Grid */}
+          <div className="pt-14 border-t border-white/[0.08]">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
               <div>
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-emerald-400 mb-2">
-                  Assessment Tracks
-                </p>
-                <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight">
+                <div className="inline-flex items-center gap-2 mb-2.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#FBE2CC]" />
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FBE2CC]">
+                    Assessment Tracks
+                  </p>
+                </div>
+                <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
                   Built across modern engineering stacks
                 </h3>
               </div>
               <Link
                 to="/register"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-300 hover:text-white transition-colors"
+                className="group inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/[0.07] hover:bg-white/[0.12] ring-1 ring-white/10 text-sm font-medium text-white transition-all"
               >
-                Start a track <ArrowUpRight className="w-4 h-4" />
+                Explore all tracks
+                <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             </div>
 
-            <div className="divide-y divide-white/10">
-              {TRACKS.map((track) => (
-                <div
-                  key={track.name}
-                  className="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-center group hover:bg-white/[0.02] -mx-3 px-3 rounded-lg transition-colors"
-                >
-                  <div className="sm:col-span-4 text-lg font-medium text-white group-hover:text-emerald-400 transition-colors">
-                    {track.name}
-                  </div>
-                  <div className="sm:col-span-4 text-sm text-neutral-400">{track.stack}</div>
-                  <div className="sm:col-span-2 font-mono text-xs text-neutral-300">{track.level}</div>
-                  <div className="sm:col-span-2 font-mono text-xs text-neutral-500 sm:text-right">{track.time}</div>
-                </div>
-              ))}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+              {TRACKS.map((track, idx) => {
+                const Icon = track.icon;
+                return (
+                  <motion.div
+                    key={track.name}
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.45, delay: idx * 0.05 }}
+                  >
+                    <Link
+                      to="/register"
+                      className="group flex flex-col h-full p-5 sm:p-6 rounded-2xl bg-white/[0.035] hover:bg-white/[0.065] ring-1 ring-white/[0.08] hover:ring-emerald-400/35 transition-all duration-200 hover:-translate-y-1"
+                    >
+                      <div className="flex items-start justify-between gap-3 mb-5">
+                        <div
+                          className={`w-11 h-11 rounded-xl bg-gradient-to-br ${track.accent} ring-1 ring-white/10 flex items-center justify-center shrink-0`}
+                        >
+                          <Icon className="w-5 h-5" strokeWidth={1.8} />
+                        </div>
+                        <span
+                          className={`px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold ring-1 ${track.levelTone}`}
+                        >
+                          {track.level}
+                        </span>
+                      </div>
+
+                      <h4 className="text-lg font-semibold tracking-tight text-white group-hover:text-emerald-300 transition-colors mb-1.5">
+                        {track.name}
+                      </h4>
+                      <p className="text-xs sm:text-[13px] text-neutral-400 leading-relaxed mb-6">
+                        {track.stack}
+                      </p>
+
+                      <div className="mt-auto pt-4 border-t border-white/[0.07] flex items-center justify-between text-xs">
+                        <span className="inline-flex items-center gap-1.5 font-mono text-neutral-400">
+                          <Clock className="w-3.5 h-3.5" />
+                          {track.time}
+                        </span>
+                        <span className="inline-flex items-center gap-1 font-medium text-neutral-300 group-hover:text-emerald-300 transition-colors">
+                          Start
+                          <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                        </span>
+                      </div>
+                    </Link>
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
         </div>
