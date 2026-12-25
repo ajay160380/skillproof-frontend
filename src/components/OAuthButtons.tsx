@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Loader2 } from 'lucide-react';
+import { Loader2, ArrowUpRight } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { api } from '../services/api';
 
@@ -86,7 +86,7 @@ export const OAuthButtons: React.FC = () => {
           type="button"
           onClick={() => startOAuth('google')}
           disabled={loadingProvider !== null}
-          className="flex-1 inline-flex items-center justify-center gap-2.5 whitespace-nowrap bg-white hover:bg-[#F5F5F5] border border-[#E5E7EB] hover:border-[#CFCFD4] text-[#171717] text-[13.5px] font-medium py-2.5 px-4 rounded-xl transition-all shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:shadow-[0_4px_12px_rgba(0,0,0,0.06)] hover:-translate-y-[1px] active:translate-y-0 disabled:opacity-50 cursor-pointer"
+          className="group flex-1 inline-flex items-center justify-center gap-2.5 whitespace-nowrap bg-white hover:bg-[#FAFAFA] ring-1 ring-black/[0.08] hover:ring-black/[0.18] text-[#171717] text-[13.5px] font-semibold py-2.5 px-4 rounded-xl transition-all shadow-[0_2px_6px_-2px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_20px_-6px_rgba(0,0,0,0.12)] hover:-translate-y-[1px] active:translate-y-0 disabled:opacity-50 cursor-pointer"
         >
           {loadingProvider === 'google' ? (
             <Loader2 className="w-4 h-4 animate-spin text-[#525252]" />
@@ -111,13 +111,16 @@ export const OAuthButtons: React.FC = () => {
             </svg>
           )}
           <span>{loadingProvider === 'google' ? 'Connecting…' : 'Google'}</span>
+          {loadingProvider !== 'google' && (
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#A3A3A3] opacity-0 -ml-1 group-hover:opacity-100 group-hover:ml-0 transition-all" />
+          )}
         </button>
 
         <button
           type="button"
           onClick={() => startOAuth('github')}
           disabled={loadingProvider !== null}
-          className="flex-1 inline-flex items-center justify-center gap-2.5 whitespace-nowrap bg-white hover:bg-[#171717] border border-[#E5E7EB] hover:border-[#171717] text-[#171717] hover:text-white text-[13.5px] font-medium py-2.5 px-4 rounded-xl transition-all shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:shadow-[0_4px_12px_rgba(0,0,0,0.12)] hover:-translate-y-[1px] active:translate-y-0 disabled:opacity-50 cursor-pointer"
+          className="group flex-1 inline-flex items-center justify-center gap-2.5 whitespace-nowrap bg-[#171717] hover:bg-[#262626] ring-1 ring-[#171717] text-white text-[13.5px] font-semibold py-2.5 px-4 rounded-xl transition-all shadow-[0_2px_8px_-2px_rgba(0,0,0,0.2)] hover:shadow-[0_10px_24px_-6px_rgba(0,0,0,0.3)] hover:-translate-y-[1px] active:translate-y-0 disabled:opacity-50 cursor-pointer"
         >
           {loadingProvider === 'github' ? (
             <Loader2 className="w-4 h-4 animate-spin" />
@@ -127,16 +130,19 @@ export const OAuthButtons: React.FC = () => {
             </svg>
           )}
           <span>{loadingProvider === 'github' ? 'Connecting…' : 'GitHub'}</span>
+          {loadingProvider !== 'github' && (
+            <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400 opacity-0 -ml-1 group-hover:opacity-100 group-hover:ml-0 transition-all" />
+          )}
         </button>
       </div>
 
       <div className="relative py-2">
         <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-neutral-200/80" />
+          <div className="w-full border-t border-neutral-100" />
         </div>
         <div className="relative flex justify-center">
-          <span className="bg-[#FAFAFA] px-3 text-[10px] font-mono uppercase tracking-[0.18em] text-[#737373]">
-            or with email
+          <span className="bg-white px-3 text-[10px] font-mono uppercase tracking-[0.18em] text-[#A3A3A3]">
+            or continue with email
           </span>
         </div>
       </div>
