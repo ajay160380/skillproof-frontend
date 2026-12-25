@@ -1,24 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { ArrowRight, Eye, EyeOff, Loader2, Code2, Briefcase } from 'lucide-react';
+import { User, Mail, Lock, Eye, EyeOff, Loader2 } from 'lucide-react';
 import { api } from '../services/api';
 import { AuthShell } from '../components/AuthShell';
 import { OAuthButtons } from '../components/OAuthButtons';
 import toast from 'react-hot-toast';
-
-function getPasswordStrength(pw: string): { score: number; label: string; color: string } {
-  if (!pw) return { score: 0, label: '', color: 'bg-neutral-200' };
-  let score = 0;
-  if (pw.length >= 8) score += 1;
-  if (/[A-Z]/.test(pw)) score += 1;
-  if (/[0-9]/.test(pw)) score += 1;
-  if (/[^A-Za-z0-9]/.test(pw)) score += 1;
-  if (score <= 1) return { score: 1, label: 'Weak', color: 'bg-rose-500' };
-  if (score === 2) return { score: 2, label: 'Fair', color: 'bg-amber-500' };
-  if (score === 3) return { score: 3, label: 'Good', color: 'bg-blue-500' };
-  return { score: 4, label: 'Strong', color: 'bg-emerald-500' };
-}
 
 export function RegisterPage() {
   const [username, setUsername] = useState('');
@@ -30,8 +16,6 @@ export function RegisterPage() {
   const [usernameStatus, setUsernameStatus] = useState<{ checking: boolean; available?: boolean; error?: string }>({ checking: false });
   const [errors, setErrors] = useState<{ username?: string; email?: string; password?: string }>({});
   const navigate = useNavigate();
-
-  const strength = getPasswordStrength(password);
 
   useEffect(() => {
     const val = username.trim();
@@ -77,103 +61,95 @@ export function RegisterPage() {
   return (
     <AuthShell
       mode="register"
-      title="Create your account"
-      subtitle="Prove your skills with verified credentials."
+      title="Create Account!!"
       footer={
-        <p className="text-[11px] text-[#A3A3A3]">
-          By continuing, you agree to our{' '}
-          <Link to="/terms" className="hover:text-[#171717] underline underline-offset-2">Terms</Link> &{' '}
-          <Link to="/privacy" className="hover:text-[#171717] underline underline-offset-2">Privacy Policy</Link>.
+        <p className="text-[13px] text-[#7A6A5F]">
+          Already have an account?{' '}
+          <Link to="/login" className="text-[#2C221D] font-bold hover:underline underline-offset-4">
+            Login
+          </Link>
         </p>
       }
     >
-      <div className="mb-4">
-        <OAuthButtons />
+      {/* Simple Warm Role Pill Toggle */}
+      <div className="grid grid-cols-2 gap-2 mb-6 p-1 rounded-full bg-[#F3E7DB]">
+        {(['candidate', 'recruiter'] as const).map((r) => (
+          <button
+            key={r}
+            type="button"
+            onClick={() => setRole(r)}
+            className={`py-2 rounded-full text-xs font-bold capitalize transition-colors cursor-pointer ${
+              role === r ? 'bg-[#2C221D] text-[#FBF7F2]' : 'text-[#6E5F55] hover:text-[#2C221D]'
+            }`}
+          >
+            {r}
+          </button>
+        ))}
       </div>
 
-      {/* Role Switch */}
-      <div className="relative grid grid-cols-2 bg-[#F4F4F5] rounded-xl p-1 mb-3.5">
-        {(['candidate', 'recruiter'] as const).map((r) => {
-          const active = role === r;
-          return (
-            <button
-              key={r}
-              type="button"
-              onClick={() => setRole(r)}
-              className={`relative py-1.5 text-xs font-semibold capitalize rounded-lg transition-colors cursor-pointer z-10 inline-flex items-center justify-center gap-1.5 ${
-                active ? 'text-[#171717]' : 'text-[#737373] hover:text-[#171717]'
-              }`}
-            >
-              {active && (
-                <motion.span
-                  layoutId="reg-role-pill"
-                  className="absolute inset-0 rounded-lg bg-white shadow-xs -z-10"
-                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                />
-              )}
-              {r === 'candidate' ? <Code2 className="w-3.5 h-3.5" /> : <Briefcase className="w-3.5 h-3.5" />}
-              {r}
-            </button>
-          );
-        })}
-      </div>
-
-      <form onSubmit={handleSubmit} className="space-y-3">
-        <div>
-          <div className="flex items-center justify-between mb-1">
-            <label className="text-[12px] font-medium text-[#525252]">Username</label>
-            {usernameStatus.checking ? (
-              <span className="text-[11px] text-[#737373]">Checking…</span>
-            ) : username.length >= 3 && usernameStatus.available ? (
-              <span className="text-[11px] text-emerald-600 font-medium">Available</span>
-            ) : username.length >= 3 && usernameStatus.available === false ? (
-              <span className="text-[11px] text-rose-600 font-medium">Taken</span>
-            ) : null}
-          </div>
-          <input
-            type="text"
-            value={username}
-            onChange={(e) => {
-              setUsername(e.target.value.replace(/\s+/g, '').toLowerCase());
-              if (errors.username) setErrors({ ...errors, username: undefined });
-            }}
-            placeholder="alexdev"
-            className={`w-full bg-[#FAFAFA] focus:bg-white border ${
-              errors.username
-                ? 'border-rose-400 focus:ring-rose-500/15'
-                : 'border-[#E5E7EB] focus:border-[#171717] focus:ring-black/[0.06]'
-            } text-[#171717] text-sm rounded-xl px-3.5 py-2 focus:outline-none focus:ring-4 placeholder:text-[#A3A3A3] transition-all`}
-          />
-          {errors.username && <p className="text-rose-600 text-[11px] mt-1">{errors.username}</p>}
-        </div>
-
-        <div>
-          <label className="block text-[12px] font-medium text-[#525252] mb-1">Email</label>
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => {
-              setEmail(e.target.value);
-              if (errors.email) setErrors({ ...errors, email: undefined });
-            }}
-            placeholder="you@example.com"
-            className={`w-full bg-[#FAFAFA] focus:bg-white border ${
-              errors.email
-                ? 'border-rose-400 focus:ring-rose-500/15'
-                : 'border-[#E5E7EB] focus:border-[#171717] focus:ring-black/[0.06]'
-            } text-[#171717] text-sm rounded-xl px-3.5 py-2 focus:outline-none focus:ring-4 placeholder:text-[#A3A3A3] transition-all`}
-          />
-          {errors.email && <p className="text-rose-600 text-[11px] mt-1">{errors.email}</p>}
-        </div>
-
-        <div>
-          <div className="flex items-center justify-between mb-1">
-            <label className="text-[12px] font-medium text-[#525252]">Password</label>
-            {password && (
-              <span className="text-[11px] font-mono text-[#737373]">{strength.label}</span>
+      <form onSubmit={handleSubmit} className="space-y-4">
+        {/* Username */}
+        <div className="relative">
+          <label className="absolute -top-2.5 left-5 bg-[#FBF7F2] px-2 text-xs font-semibold text-[#6E5F55] z-10">
+            Username
+          </label>
+          <div className="relative">
+            <User className="w-4 h-4 text-[#8E7D73] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={username}
+              onChange={(e) => {
+                setUsername(e.target.value.replace(/\s+/g, '').toLowerCase());
+                if (errors.username) setErrors({ ...errors, username: undefined });
+              }}
+              placeholder="Choose a username"
+              className={`w-full rounded-full bg-transparent border ${
+                errors.username ? 'border-rose-500' : 'border-[#8E7D73]/75 focus:border-[#2C221D]'
+              } pl-11 pr-20 py-2.5 text-sm text-[#2C221D] placeholder:text-[#9A8A7E] focus:outline-none transition-colors`}
+            />
+            {username.length >= 3 && !usernameStatus.checking && (
+              <span
+                className={`absolute right-4 top-1/2 -translate-y-1/2 text-[10px] font-bold ${
+                  usernameStatus.available ? 'text-emerald-700' : 'text-rose-600'
+                }`}
+              >
+                {usernameStatus.available ? 'Available' : 'Taken'}
+              </span>
             )}
           </div>
+          {errors.username && <p className="text-rose-600 text-[11px] mt-1 ml-4">{errors.username}</p>}
+        </div>
+
+        {/* Email */}
+        <div className="relative">
+          <label className="absolute -top-2.5 left-5 bg-[#FBF7F2] px-2 text-xs font-semibold text-[#6E5F55] z-10">
+            Email
+          </label>
           <div className="relative">
+            <Mail className="w-4 h-4 text-[#8E7D73] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (errors.email) setErrors({ ...errors, email: undefined });
+              }}
+              placeholder="Enter your email"
+              className={`w-full rounded-full bg-transparent border ${
+                errors.email ? 'border-rose-500' : 'border-[#8E7D73]/75 focus:border-[#2C221D]'
+              } pl-11 pr-5 py-2.5 text-sm text-[#2C221D] placeholder:text-[#9A8A7E] focus:outline-none transition-colors`}
+            />
+          </div>
+          {errors.email && <p className="text-rose-600 text-[11px] mt-1 ml-4">{errors.email}</p>}
+        </div>
+
+        {/* Password */}
+        <div className="relative">
+          <label className="absolute -top-2.5 left-5 bg-[#FBF7F2] px-2 text-xs font-semibold text-[#6E5F55] z-10">
+            Password
+          </label>
+          <div className="relative">
+            <Lock className="w-4 h-4 text-[#8E7D73] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type={showPassword ? 'text' : 'password'}
               value={password}
@@ -182,54 +158,41 @@ export function RegisterPage() {
                 if (errors.password) setErrors({ ...errors, password: undefined });
               }}
               placeholder="Min. 8 characters"
-              className={`w-full bg-[#FAFAFA] focus:bg-white border ${
-                errors.password
-                  ? 'border-rose-400 focus:ring-rose-500/15'
-                  : 'border-[#E5E7EB] focus:border-[#171717] focus:ring-black/[0.06]'
-              } text-[#171717] text-sm rounded-xl px-3.5 py-2 pr-10 focus:outline-none focus:ring-4 placeholder:text-[#A3A3A3] transition-all`}
+              className={`w-full rounded-full bg-transparent border ${
+                errors.password ? 'border-rose-500' : 'border-[#8E7D73]/75 focus:border-[#2C221D]'
+              } pl-11 pr-11 py-2.5 text-sm text-[#2C221D] placeholder:text-[#9A8A7E] focus:outline-none transition-colors`}
             />
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#A3A3A3] hover:text-[#171717] transition-colors cursor-pointer"
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-[#8E7D73] hover:text-[#2C221D] transition-colors cursor-pointer"
               aria-label="Toggle password visibility"
             >
               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>
           </div>
-          {password && (
-            <div className="grid grid-cols-4 gap-1 mt-1.5">
-              {[1, 2, 3, 4].map((level) => (
-                <div
-                  key={level}
-                  className={`h-1 rounded-full transition-colors ${
-                    strength.score >= level ? strength.color : 'bg-neutral-200'
-                  }`}
-                />
-              ))}
-            </div>
-          )}
-          {errors.password && <p className="text-rose-600 text-[11px] mt-1">{errors.password}</p>}
+          {errors.password && <p className="text-rose-600 text-[11px] mt-1 ml-4">{errors.password}</p>}
         </div>
 
         <button
           type="submit"
           disabled={loading}
-          className="group w-full inline-flex items-center justify-center gap-2 bg-[#171717] hover:bg-[#262626] text-white font-semibold py-2.5 px-4 rounded-xl transition-all shadow-sm hover:shadow-md disabled:opacity-50 text-sm cursor-pointer mt-1"
+          className="w-full rounded-full bg-[#FBE2CC] hover:bg-[#F5D2B2] text-[#2C221D] font-bold text-sm py-3 px-6 transition-colors disabled:opacity-60 cursor-pointer shadow-xs"
         >
           {loading ? (
-            <>
+            <span className="inline-flex items-center justify-center gap-2">
               <Loader2 className="w-4 h-4 animate-spin" />
               Creating…
-            </>
+            </span>
           ) : (
-            <>
-              Create {role} account
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-            </>
+            'Sign up'
           )}
         </button>
       </form>
+
+      <div className="mt-4">
+        <OAuthButtons />
+      </div>
     </AuthShell>
   );
 }

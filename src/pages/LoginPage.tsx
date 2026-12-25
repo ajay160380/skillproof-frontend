@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Eye, EyeOff, Loader2 } from 'lucide-react';
+import { useNavigate, Link } from 'react-router-dom';
+import { Mail, Lock, Eye, EyeOff, Loader2 } from 'lucide-react';
 import { api } from '../services/api';
 import { useAuthStore } from '../store/authStore';
 import { AuthShell } from '../components/AuthShell';
@@ -49,51 +48,47 @@ export function LoginPage() {
   return (
     <AuthShell
       mode="login"
-      title="Welcome back"
-      subtitle="Sign in to continue to your verified portfolio."
+      title="Welcome Back!!"
+      footer={
+        <p className="text-[13px] text-[#7A6A5F]">
+          Don’t have an account?{' '}
+          <Link to="/register" className="text-[#2C221D] font-bold hover:underline underline-offset-4">
+            Sign up
+          </Link>
+        </p>
+      }
     >
-      <div className="mb-4">
-        <OAuthButtons />
-      </div>
-
-      <form onSubmit={handleSubmit} className="space-y-3.5">
-        <div>
-          <label className="block text-[12px] font-medium text-[#525252] mb-1.5">
-            Email or username
+      <form onSubmit={handleSubmit} className="space-y-5">
+        {/* Floating Label Pill Input: Email */}
+        <div className="relative">
+          <label className="absolute -top-2.5 left-5 bg-[#FBF7F2] px-2 text-xs font-semibold text-[#6E5F55] z-10">
+            Email
           </label>
-          <input
-            type="text"
-            value={email}
-            onChange={(e) => {
-              setEmail(e.target.value);
-              if (errors.email) setErrors({ ...errors, email: undefined });
-            }}
-            placeholder="you@example.com"
-            className={`w-full bg-[#FAFAFA] focus:bg-white border ${
-              errors.email
-                ? 'border-rose-400 focus:ring-rose-500/15'
-                : 'border-[#E5E7EB] focus:border-[#171717] focus:ring-black/[0.06]'
-            } text-[#171717] text-sm rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-4 placeholder:text-[#A3A3A3] transition-all`}
-          />
-          <AnimatePresence>
-            {errors.email && (
-              <motion.p
-                initial={{ opacity: 0, y: -3 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                className="text-rose-600 text-[11px] mt-1"
-              >
-                {errors.email}
-              </motion.p>
-            )}
-          </AnimatePresence>
+          <div className="relative">
+            <Mail className="w-4 h-4 text-[#8E7D73] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (errors.email) setErrors({ ...errors, email: undefined });
+              }}
+              placeholder="Enter your email"
+              className={`w-full rounded-full bg-transparent border ${
+                errors.email ? 'border-rose-500' : 'border-[#8E7D73]/75 focus:border-[#2C221D]'
+              } pl-11 pr-5 py-3 text-sm text-[#2C221D] placeholder:text-[#9A8A7E] focus:outline-none transition-colors`}
+            />
+          </div>
+          {errors.email && <p className="text-rose-600 text-[11px] mt-1 ml-4">{errors.email}</p>}
         </div>
 
-        <div>
-          <label className="block text-[12px] font-medium text-[#525252] mb-1.5">
+        {/* Floating Label Pill Input: Password */}
+        <div className="relative">
+          <label className="absolute -top-2.5 left-5 bg-[#FBF7F2] px-2 text-xs font-semibold text-[#6E5F55] z-10">
             Password
           </label>
           <div className="relative">
+            <Lock className="w-4 h-4 text-[#8E7D73] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type={showPassword ? 'text' : 'password'}
               value={password}
@@ -101,54 +96,42 @@ export function LoginPage() {
                 setPassword(e.target.value);
                 if (errors.password) setErrors({ ...errors, password: undefined });
               }}
-              placeholder="••••••••"
-              className={`w-full bg-[#FAFAFA] focus:bg-white border ${
-                errors.password
-                  ? 'border-rose-400 focus:ring-rose-500/15'
-                  : 'border-[#E5E7EB] focus:border-[#171717] focus:ring-black/[0.06]'
-              } text-[#171717] text-sm rounded-xl px-3.5 py-2.5 pr-10 focus:outline-none focus:ring-4 placeholder:text-[#A3A3A3] transition-all`}
+              placeholder="Enter your password"
+              className={`w-full rounded-full bg-transparent border ${
+                errors.password ? 'border-rose-500' : 'border-[#8E7D73]/75 focus:border-[#2C221D]'
+              } pl-11 pr-11 py-3 text-sm text-[#2C221D] placeholder:text-[#9A8A7E] focus:outline-none transition-colors`}
             />
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#A3A3A3] hover:text-[#171717] transition-colors cursor-pointer"
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-[#8E7D73] hover:text-[#2C221D] transition-colors cursor-pointer"
               aria-label="Toggle password visibility"
             >
               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>
           </div>
-          <AnimatePresence>
-            {errors.password && (
-              <motion.p
-                initial={{ opacity: 0, y: -3 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                className="text-rose-600 text-[11px] mt-1"
-              >
-                {errors.password}
-              </motion.p>
-            )}
-          </AnimatePresence>
+          {errors.password && <p className="text-rose-600 text-[11px] mt-1 ml-4">{errors.password}</p>}
         </div>
 
         <button
           type="submit"
           disabled={loading}
-          className="group w-full inline-flex items-center justify-center gap-2 bg-[#171717] hover:bg-[#262626] text-white font-semibold py-2.5 px-4 rounded-xl transition-all shadow-sm hover:shadow-md disabled:opacity-50 text-sm cursor-pointer mt-1"
+          className="w-full rounded-full bg-[#FBE2CC] hover:bg-[#F5D2B2] text-[#2C221D] font-bold text-sm py-3 px-6 transition-colors disabled:opacity-60 cursor-pointer shadow-xs"
         >
           {loading ? (
-            <>
+            <span className="inline-flex items-center justify-center gap-2">
               <Loader2 className="w-4 h-4 animate-spin" />
               Signing in…
-            </>
+            </span>
           ) : (
-            <>
-              Sign in with email
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-            </>
+            'Login'
           )}
         </button>
       </form>
+
+      <div className="mt-5">
+        <OAuthButtons />
+      </div>
     </AuthShell>
   );
 }
