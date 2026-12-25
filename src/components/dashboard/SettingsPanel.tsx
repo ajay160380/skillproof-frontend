@@ -733,21 +733,75 @@ function DeleteAccountCard({
   hasPassword?: boolean;
   onDeleted: () => void;
 }) {
+  const COOLDOWN_KEY = `sp_del_otp_until:${userEmail}`;
+  const SENT_KEY = `sp_del_otp_sent:${userEmail}`;
+
+  const getRemainingSeconds = () => {
+    try {
+      const raw = localStorage.getItem(COOLDOWN_KEY);
+      if (!raw) return 0;
+      return Math.max(0, Math.ceil((Number(raw) - Date.now()) / 1000));
+    } catch {
+      return 0;
+    }
+  };
+
+  const getInitialOtpSent = () => {
+    try {
+      const raw = localStorage.getItem(SENT_KEY);
+      if (!raw) return false;
+      // Keep OTP input visible for 10 minutes (matching backend TTL)
+      return Date.now() - Number(raw) < 10 * 60 * 1000;
+    } catch {
+      return false;
+    }
+  };
+
   const [open, setOpen] = useState(false);
-  const [otpSent, setOtpSent] = useState(false);
+  const [otpSent, setOtpSent] = useState<boolean>(getInitialOtpSent);
   const [sendingOtp, setSendingOtp] = useState(false);
-  const [cooldown, setCooldown] = useState(0);
+  const [cooldown, setCooldown] = useState<number>(getRemainingSeconds);
   const [devOtpHint, setDevOtpHint] = useState<string | null>(null);
   const [otp, setOtp] = useState('');
   const [confirmation, setConfirmation] = useState('');
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const startCooldown = (seconds = 60) => {
+    const until = Date.now() + seconds * 1000;
+    try {
+      localStorage.setItem(COOLDOWN_KEY, String(until));
+    } catch {
+      // ignore storage errors
+    }
+    setCooldown(seconds);
+  };
+
+  const markOtpSent = () => {
+    try {
+      localStorage.setItem(SENT_KEY, String(Date.now()));
+    } catch {
+      // ignore storage errors
+    }
+    setOtpSent(true);
+  };
+
+  // Sync live countdown every second even after refresh / modal reopen
   useEffect(() => {
-    if (cooldown <= 0) return;
-    const t = setInterval(() => setCooldown((c) => Math.max(0, c - 1)), 1000);
+    setCooldown(getRemainingSeconds());
+    const t = setInterval(() => {
+      const left = getRemainingSeconds();
+      setCooldown(left);
+      if (left === 0) {
+        try {
+          localStorage.removeItem(COOLDOWN_KEY);
+        } catch {
+          // ignore
+        }
+      }
+    }, 1000);
     return () => clearInterval(t);
-  }, [cooldown]);
+  }, [COOLDOWN_KEY]);
 
   const canSubmit =
     otpSent &&
@@ -756,11 +810,7 @@ function DeleteAccountCard({
 
   const resetModal = () => {
     setOpen(false);
-    setOtpSent(false);
     setSendingOtp(false);
-    setDevOtpHint(null);
-    setOtp('');
-    setConfirmation('');
     setError(null);
   };
 
@@ -769,8 +819,8 @@ function DeleteAccountCard({
     setError(null);
     try {
       const res = await api.post('/auth/delete-account/send-otp/');
-      setOtpSent(true);
-      setCooldown(60);
+      markOtpSent();
+      startCooldown(60);
       if (res.data?.debug_otp) {
         setDevOtpHint(res.data.debug_otp);
         toast('SMTP not linked yet — dev OTP shown inside modal.', { icon: 'ℹ️' });
@@ -779,6 +829,11 @@ function DeleteAccountCard({
         toast.success(`6-digit OTP sent to ${userEmail}`);
       }
     } catch (err: any) {
+      const statusCode = err.response?.status;
+      if (statusCode === 429) {
+        markOtpSent();
+        if (getRemainingSeconds() === 0) startCooldown(60);
+      }
       setError(err.response?.data?.error || 'Could not send OTP. Please check your email settings.');
     } finally {
       setSendingOtp(false);
@@ -797,6 +852,12 @@ function DeleteAccountCard({
           otp: otp.replace(/\D/g, ''),
         },
       });
+      try {
+        localStorage.removeItem(COOLDOWN_KEY);
+        localStorage.removeItem(SENT_KEY);
+      } catch {
+        // ignore
+      }
       toast.success('Account permanently deleted.');
       resetModal();
       onDeleted();
