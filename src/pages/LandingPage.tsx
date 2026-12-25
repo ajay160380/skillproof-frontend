@@ -296,35 +296,62 @@ export function LandingPage() {
                 num: '01',
                 title: 'Upload your resume',
                 desc: 'We extract your real stack automatically and match you with targeted coding and communication challenges.',
+                img: '/characters/resume.jpg',
+                alt: 'Developer holding verified resume',
+                archBg: 'bg-[#FBE2CC]/55',
               },
               {
                 num: '02',
                 title: 'Solve live in the sandbox',
                 desc: 'Write, run, and verify your code against real test cases with fullscreen, camera, and screen monitoring.',
+                img: '/characters/coding.jpg',
+                alt: 'Engineer coding on a laptop',
+                archBg: 'bg-emerald-100/60',
               },
               {
                 num: '03',
                 title: 'Share signed credentials',
                 desc: 'Pass with 60+ to earn an HMAC-SHA256 signed badge you can print as PDF or share directly with recruiters.',
+                img: '/characters/badge.jpg',
+                alt: 'Developer holding verified shield badge',
+                archBg: 'bg-[#F2EAE0]',
               },
             ].map((item, idx) => (
               <motion.div
                 key={item.num}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="pt-6 border-t border-neutral-200 group"
+                transition={{ duration: 0.55, delay: idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
+                className="group flex flex-col"
               >
-                <span className="block text-5xl sm:text-6xl font-light tracking-tighter text-neutral-200 group-hover:text-emerald-600/70 transition-colors mb-5">
-                  {item.num}
-                </span>
-                <h3 className="text-xl font-semibold tracking-tight text-neutral-950 mb-2.5">
-                  {item.title}
-                </h3>
-                <p className="text-sm sm:text-[15px] text-neutral-600 leading-relaxed">
-                  {item.desc}
-                </p>
+                <div className="relative mb-6 flex justify-center pt-3">
+                  <div
+                    className={`w-48 h-48 sm:w-52 sm:h-52 rounded-t-full rounded-b-[28px] ${item.archBg} overflow-hidden flex items-end justify-center transition-transform duration-300 group-hover:-translate-y-1.5`}
+                  >
+                    <motion.img
+                      src={item.img}
+                      alt={item.alt}
+                      loading="lazy"
+                      initial={{ y: 12 }}
+                      whileInView={{ y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.6, delay: 0.15 + idx * 0.1 }}
+                      className="w-[88%] h-[88%] object-contain object-bottom mix-blend-multiply select-none pointer-events-none"
+                    />
+                  </div>
+                </div>
+                <div className="pt-5 border-t border-neutral-200">
+                  <span className="block text-4xl sm:text-5xl font-light tracking-tighter text-neutral-300 group-hover:text-emerald-600 transition-colors mb-3">
+                    {item.num}
+                  </span>
+                  <h3 className="text-xl font-semibold tracking-tight text-neutral-950 mb-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm sm:text-[15px] text-neutral-600 leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
               </motion.div>
             ))}
           </div>
@@ -334,7 +361,7 @@ export function LandingPage() {
       {/* 4. Asymmetric Editorial Features Spec List (NO boxy grid!) */}
       <section id="features" className="bg-[#FAFAFA] py-24 lg:py-28 border-t border-neutral-200/70 scroll-mt-20">
         <div className="max-w-6xl mx-auto px-6 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-          <motion.div {...REVEAL} className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start space-y-4">
+          <motion.div {...REVEAL} className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start space-y-5">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-emerald-700">
               Platform
             </p>
@@ -345,6 +372,20 @@ export function LandingPage() {
               Every part of SkillProof is built to replace unverifiable claims with transparent,
               reproducible evidence.
             </p>
+            <motion.div
+              animate={{ y: [0, -6, 0] }}
+              transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
+              className="pt-3 flex justify-center lg:justify-start"
+            >
+              <div className="w-56 h-56 rounded-t-full rounded-b-[32px] bg-emerald-100/55 overflow-hidden flex items-end justify-center">
+                <img
+                  src="/characters/proctor.jpg"
+                  alt="Engineer reviewing security and integrity shield"
+                  loading="lazy"
+                  className="w-[90%] h-[90%] object-contain object-bottom mix-blend-multiply select-none pointer-events-none"
+                />
+              </div>
+            </motion.div>
           </motion.div>
 
           <div className="lg:col-span-8 divide-y divide-neutral-200">
@@ -529,10 +570,10 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* 7. For Recruiters — Editorial Split (no heavy box) */}
-      <section id="recruiters" className="bg-[#FAFAFA] py-24 border-y border-neutral-200/70 scroll-mt-20">
-        <div className="max-w-6xl mx-auto px-6 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <motion.div {...REVEAL} className="lg:col-span-7 space-y-4">
+      {/* 7. For Recruiters — Editorial Split with 3D Character */}
+      <section id="recruiters" className="bg-[#FAFAFA] py-20 lg:py-24 border-y border-neutral-200/70 scroll-mt-20">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <motion.div {...REVEAL} className="lg:col-span-7 space-y-5">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-emerald-700">
               For Recruiters
             </p>
@@ -543,22 +584,42 @@ export function LandingPage() {
               Post roles linked directly to assessments, inspect signed credentials, and invite
               high-scoring engineers straight to interviews.
             </p>
+            <div className="flex flex-wrap gap-4 pt-2">
+              <Link
+                to="/register"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-neutral-950 hover:bg-neutral-800 text-white text-sm font-medium transition-colors"
+              >
+                Hire with SkillProof
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/verify"
+                className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full text-sm font-medium text-neutral-800 hover:bg-neutral-200/60 transition-colors"
+              >
+                Verify a candidate
+              </Link>
+            </div>
           </motion.div>
-          <div className="lg:col-span-5 flex flex-wrap lg:justify-end gap-4">
-            <Link
-              to="/register"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-neutral-950 hover:bg-neutral-800 text-white text-sm font-medium transition-colors"
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: 18 }}
+            whileInView={{ opacity: 1, scale: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 flex justify-center lg:justify-end"
+          >
+            <motion.div
+              animate={{ y: [0, -7, 0] }}
+              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+              className="w-64 h-64 sm:w-72 sm:h-72 rounded-t-full rounded-b-[36px] bg-[#FBE2CC]/55 overflow-hidden flex items-end justify-center"
             >
-              Hire with SkillProof
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              to="/verify"
-              className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full text-sm font-medium text-neutral-800 hover:bg-neutral-200/60 transition-colors"
-            >
-              Verify a candidate
-            </Link>
-          </div>
+              <img
+                src="/characters/recruiter.jpg"
+                alt="Recruiter reviewing verified candidates"
+                loading="lazy"
+                className="w-[90%] h-[90%] object-contain object-bottom mix-blend-multiply select-none pointer-events-none"
+              />
+            </motion.div>
+          </motion.div>
         </div>
       </section>
 
@@ -613,12 +674,24 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* 9. Airy Final CTA */}
+      {/* 9. Airy Final CTA with Celebratory 3D Character */}
       <section className="relative bg-[#FAFAFA] border-t border-neutral-200/70 py-24 px-6 sm:px-8 text-center overflow-hidden">
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <div className="w-[520px] h-[220px] bg-emerald-200/35 blur-[100px] rounded-full" />
         </div>
         <motion.div {...REVEAL} className="relative max-w-2xl mx-auto space-y-5">
+          <motion.div
+            whileHover={{ scale: 1.05, rotate: -2 }}
+            transition={{ type: 'spring', stiffness: 260, damping: 18 }}
+            className="mx-auto w-40 h-40 sm:w-44 sm:h-44 rounded-full bg-[#FBE2CC]/55 overflow-hidden flex items-end justify-center mb-2"
+          >
+            <img
+              src="/characters/celebrate.jpg"
+              alt="Smiling developer waving ready to start"
+              loading="lazy"
+              className="w-[90%] h-[90%] object-contain object-bottom mix-blend-multiply select-none pointer-events-none"
+            />
+          </motion.div>
           <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.035em] text-neutral-950">
             Ready to prove what you can build?
           </h2>
