@@ -69,6 +69,80 @@ const FAQS = [
   },
 ];
 
+const TRACKS = [
+  {
+    title: 'Python & Django',
+    level: 'Medium–Hard',
+    duration: '30 min',
+    topics: ['Algorithms', 'Data Structures', 'ORM & APIs'],
+    mode: 'Live Sandbox',
+  },
+  {
+    title: 'JavaScript & React',
+    level: 'Medium–Hard',
+    duration: '30–45 min',
+    topics: ['Sliding Window', 'Recursion', 'Hooks & State'],
+    mode: 'Live Sandbox',
+  },
+  {
+    title: 'Data Science & ML',
+    level: 'Medium',
+    duration: '20–30 min',
+    topics: ['Pandas', 'Feature Eng.', 'Scikit-learn'],
+    mode: 'Resume Matched',
+  },
+  {
+    title: 'C / C++ Core',
+    level: 'Medium',
+    duration: '30 min',
+    topics: ['Arrays & Memory', 'Logic', 'Complexity'],
+    mode: 'Live Sandbox',
+  },
+  {
+    title: 'SQL & Databases',
+    level: 'Medium',
+    duration: '30 min',
+    topics: ['Joins', 'Filtering', 'Aggregations'],
+    mode: 'Query Challenge',
+  },
+  {
+    title: 'Communication',
+    level: 'All Levels',
+    duration: '10–15 min',
+    topics: ['Clarity', 'Confidence', 'Structure'],
+    mode: 'Audio Review',
+  },
+];
+
+const COMPARISON = [
+  { label: 'Skill claims', resume: 'Self-reported text', skillproof: 'Verified live assessment scores' },
+  { label: 'Code proof', resume: 'Static links only', skillproof: 'Sandbox-executed test pass rates' },
+  { label: 'Recruiter trust', resume: 'Manual screening', skillproof: 'HMAC-signed badge & verify link' },
+  { label: 'Retake integrity', resume: 'No history', skillproof: 'Dynamic non-repeating questions' },
+  { label: 'Project showcase', resume: 'Plain bullet points', skillproof: 'Screenshots, live links & certs' },
+];
+
+const SCORING_TABS = {
+  coding: {
+    label: 'Coding Track',
+    formula: '70% Test Pass Rate · 20% Code Quality · 10% Debugging',
+    items: [
+      { name: 'Automated Test Correctness', weight: 70, note: 'Computed strictly from sandbox test-case pass rate.' },
+      { name: 'Code Quality & Structure', weight: 20, note: 'AI-reviewed readability, edge cases, and cleanliness.' },
+      { name: 'Debugging & Process', weight: 10, note: 'Iteration discipline and submission completeness.' },
+    ],
+  },
+  communication: {
+    label: 'Communication Track',
+    formula: 'Clarity · Confidence · Answer Structure',
+    items: [
+      { name: 'Clarity & Articulation', weight: 40, note: 'Measured from transcript coherence and filler rate.' },
+      { name: 'Confidence & Pacing', weight: 30, note: 'Based on real audio duration and words-per-minute.' },
+      { name: 'Technical Structure', weight: 30, note: 'How clearly trade-offs and reasoning are explained.' },
+    ],
+  },
+};
+
 function CredentialPreviewCard() {
   const radius = 32;
   const circumference = 2 * Math.PI * radius;
@@ -167,6 +241,8 @@ export function LandingPage() {
   const { user, isAuthenticated } = useAuthStore();
   const navigate = useNavigate();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [scoringTab, setScoringTab] = useState<'coding' | 'communication'>('coding');
+  const activeScoring = SCORING_TABS[scoringTab];
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -308,8 +384,159 @@ export function LandingPage() {
         </div>
       </section>
 
+      {/* Assessment Tracks */}
+      <section className="py-20 bg-white border-y border-[#EAEAEA]">
+        <div className="max-w-6xl mx-auto px-5 sm:px-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div>
+              <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-emerald-700 mb-2">
+                Assessment tracks
+              </p>
+              <h2 className="text-3xl font-bold tracking-tight text-[#171717]">
+                Real challenges across modern engineering stacks
+              </h2>
+            </div>
+            <Link
+              to="/register"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#171717] hover:text-emerald-700 transition-colors shrink-0"
+            >
+              Explore all tracks
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {TRACKS.map((track) => (
+              <div
+                key={track.title}
+                className="p-6 rounded-2xl bg-[#FAFAFA] border border-[#E5E7EB] hover:border-[#171717]/30 transition-colors flex flex-col"
+              >
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white border border-[#E5E7EB] text-[#525252]">
+                    {track.mode}
+                  </span>
+                  <span className="font-mono text-[10px] text-[#737373]">{track.duration}</span>
+                </div>
+                <h3 className="text-lg font-bold text-[#171717] mb-1">{track.title}</h3>
+                <p className="text-xs font-mono text-emerald-700 font-semibold mb-4">{track.level}</p>
+                <div className="flex flex-wrap gap-1.5 mt-auto">
+                  {track.topics.map((topic) => (
+                    <span
+                      key={topic}
+                      className="text-[11px] px-2.5 py-1 rounded-lg bg-white border border-[#EAEAEA] text-[#404040]"
+                    >
+                      {topic}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Transparent Scoring Breakdown */}
+      <section className="py-20 max-w-6xl mx-auto px-5 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-5 space-y-4">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-emerald-700">
+              Transparent scoring
+            </p>
+            <h2 className="text-3xl font-bold tracking-tight text-[#171717]">
+              Deterministic first. AI feedback second.
+            </h2>
+            <p className="text-sm sm:text-base text-[#525252] leading-relaxed">
+              We never let an LLM invent your correctness score. Coding grades are anchored to
+              real automated test-case pass rates, and total integrity deductions are strictly
+              capped at <strong>30 points</strong>.
+            </p>
+            <div className="inline-flex p-1 rounded-xl bg-[#EFEFEF] border border-[#E5E7EB] mt-2">
+              {(['coding', 'communication'] as const).map((tab) => (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setScoringTab(tab)}
+                  className={`px-4 py-2 rounded-lg text-xs font-mono font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                    scoringTab === tab
+                      ? 'bg-white text-[#171717] shadow-xs'
+                      : 'text-[#737373] hover:text-[#171717]'
+                  }`}
+                >
+                  {SCORING_TABS[tab].label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 bg-white border border-[#E5E7EB] rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
+            <div className="pb-4 border-b border-[#F0F0F0] flex flex-wrap items-center justify-between gap-2">
+              <span className="font-bold text-sm text-[#171717]">{activeScoring.label} Formula</span>
+              <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-700 font-bold">
+                {activeScoring.formula}
+              </span>
+            </div>
+
+            {activeScoring.items.map((item) => (
+              <div key={item.name} className="space-y-1.5">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-sm font-semibold text-[#171717]">{item.name}</span>
+                  <span className="font-mono text-sm font-bold text-[#171717]">{item.weight}%</span>
+                </div>
+                <div className="h-2 rounded-full bg-[#F3F4F6] overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-emerald-600 transition-all duration-500"
+                    style={{ width: `${item.weight}%` }}
+                  />
+                </div>
+                <p className="text-xs text-[#737373]">{item.note}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Comparison Table: Resume vs SkillProof */}
+      <section className="py-20 bg-white border-y border-[#EAEAEA]">
+        <div className="max-w-5xl mx-auto px-5 sm:px-6">
+          <div className="text-center max-w-xl mx-auto mb-12">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-emerald-700 mb-2">
+              Why SkillProof
+            </p>
+            <h2 className="text-3xl font-bold tracking-tight text-[#171717]">
+              Traditional Resume vs. Verified Profile
+            </h2>
+          </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-[#E5E7EB]">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="bg-[#FAFAFA] border-b border-[#E5E7EB] font-mono text-[11px] uppercase tracking-wider text-[#525252]">
+                  <th className="py-3.5 px-5">Area</th>
+                  <th className="py-3.5 px-5">Traditional Resume</th>
+                  <th className="py-3.5 px-5 text-emerald-700">SkillProof Profile</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#F0F0F0] text-sm">
+                {COMPARISON.map((row) => (
+                  <tr key={row.label} className="bg-white hover:bg-[#FAFAFA] transition-colors">
+                    <td className="py-3.5 px-5 font-semibold text-[#171717]">{row.label}</td>
+                    <td className="py-3.5 px-5 text-[#737373]">{row.resume}</td>
+                    <td className="py-3.5 px-5 text-[#171717] font-medium">
+                      <span className="inline-flex items-center gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                        {row.skillproof}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
       {/* For Recruiters Contrast Card */}
-      <section id="recruiters" className="max-w-6xl mx-auto px-5 sm:px-6 pb-20">
+      <section id="recruiters" className="max-w-6xl mx-auto px-5 sm:px-6 py-20 scroll-mt-24">
         <div className="bg-[#171717] text-white rounded-3xl p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
             <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-emerald-400">
