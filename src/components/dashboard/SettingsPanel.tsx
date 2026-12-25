@@ -21,6 +21,8 @@ import {
   Music,
   Volume2,
   Play,
+  Trash2,
+  X,
 } from 'lucide-react';
 import {
   RINGTONE_OPTIONS,
@@ -708,7 +710,199 @@ export const SettingsPanel: React.FC = () => {
           </button>
         </div>
       </div>
+
+      {/* 5. Danger Zone — Delete Account */}
+      <DeleteAccountCard
+        userEmail={user?.email || ''}
+        hasPassword={(user as any)?.has_password}
+        onDeleted={() => {
+          stopAmbientMusic();
+          logout();
+          navigate('/');
+        }}
+      />
     </div>
+  );
+}
+
+function DeleteAccountCard({
+  userEmail,
+  hasPassword,
+  onDeleted,
+}: {
+  userEmail: string;
+  hasPassword?: boolean;
+  onDeleted: () => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [confirmation, setConfirmation] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmEmail, setConfirmEmail] = useState('');
+  const [deleting, setDeleting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const needsPassword = hasPassword !== false;
+  const canSubmit =
+    confirmation.trim().toUpperCase() === 'DELETE' &&
+    (needsPassword ? password.length > 0 : confirmEmail.trim().toLowerCase() === userEmail.toLowerCase());
+
+  const resetModal = () => {
+    setOpen(false);
+    setConfirmation('');
+    setPassword('');
+    setConfirmEmail('');
+    setError(null);
+  };
+
+  const handleDelete = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!canSubmit) return;
+    setDeleting(true);
+    setError(null);
+    try {
+      await api.delete('/auth/delete-account/', {
+        data: {
+          confirmation: confirmation.trim().toUpperCase(),
+          ...(needsPassword ? { password } : { confirm_email: confirmEmail.trim() }),
+        },
+      });
+      toast.success('Account permanently deleted.');
+      resetModal();
+      onDeleted();
+    } catch (err: any) {
+      setError(err.response?.data?.error || 'Could not delete account. Please check your details and try again.');
+    } finally {
+      setDeleting(false);
+    }
+  };
+
+  return (
+    <>
+      <div className="bg-white border border-red-200 rounded-2xl p-6 sm:p-7 shadow-[0_4px_16px_-6px_rgba(229,57,53,0.1)]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-start gap-3.5">
+            <div className="w-10 h-10 rounded-xl bg-red-50 border border-red-200 text-[#E53935] flex items-center justify-center shrink-0">
+              <Trash2 size={18} />
+            </div>
+            <div>
+              <h3 className="text-base font-bold text-[#171717]">Danger Zone — Delete Account</h3>
+              <p className="text-xs text-[#737373] mt-0.5 max-w-lg leading-relaxed">
+                Permanently delete your SkillProof account along with your profile, uploaded resume,
+                assessment attempts, badges, and messages. This action cannot be undone.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#E53935] hover:bg-red-700 text-white text-[13px] font-semibold transition-colors shrink-0 cursor-pointer"
+          >
+            <Trash2 size={15} />
+            Delete Account
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+          <form
+            onSubmit={handleDelete}
+            className="w-full max-w-md bg-white border border-[#E5E7EB] rounded-2xl p-6 shadow-2xl space-y-4"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-red-50 border border-red-200 text-[#E53935] flex items-center justify-center shrink-0">
+                  <Trash2 size={16} />
+                </div>
+                <div>
+                  <h4 className="text-base font-bold text-[#171717]">Delete your account?</h4>
+                  <p className="text-xs text-[#737373]">This permanently removes all your data.</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={resetModal}
+                className="p-1.5 rounded-lg text-[#737373] hover:text-[#171717] hover:bg-[#F5F5F5] cursor-pointer"
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            {error && (
+              <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
+                <AlertCircle size={14} className="shrink-0" />
+                {error}
+              </div>
+            )}
+
+            <div className="space-y-3">
+              <div>
+                <label className="block text-[12px] font-semibold text-[#404040] mb-1.5">
+                  Type <span className="font-mono font-bold text-[#E53935]">DELETE</span> to confirm
+                </label>
+                <input
+                  type="text"
+                  value={confirmation}
+                  onChange={(e) => setConfirmation(e.target.value)}
+                  placeholder="DELETE"
+                  autoComplete="off"
+                  className="w-full bg-[#FAFAFA] border border-[#E5E7EB] focus:border-[#E53935] focus:bg-white rounded-xl px-3.5 py-2.5 text-sm font-mono text-[#171717] focus:outline-none"
+                />
+              </div>
+
+              {needsPassword ? (
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#404040] mb-1.5">
+                    Enter your current password
+                  </label>
+                  <input
+                    type="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Current password"
+                    autoComplete="current-password"
+                    className="w-full bg-[#FAFAFA] border border-[#E5E7EB] focus:border-[#E53935] focus:bg-white rounded-xl px-3.5 py-2.5 text-sm text-[#171717] focus:outline-none"
+                  />
+                </div>
+              ) : (
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#404040] mb-1.5">
+                    Confirm your email (<span className="font-mono">{userEmail}</span>)
+                  </label>
+                  <input
+                    type="email"
+                    value={confirmEmail}
+                    onChange={(e) => setConfirmEmail(e.target.value)}
+                    placeholder={userEmail}
+                    autoComplete="off"
+                    className="w-full bg-[#FAFAFA] border border-[#E5E7EB] focus:border-[#E53935] focus:bg-white rounded-xl px-3.5 py-2.5 text-sm text-[#171717] focus:outline-none"
+                  />
+                </div>
+              )}
+            </div>
+
+            <div className="flex items-center justify-end gap-2.5 pt-2">
+              <button
+                type="button"
+                onClick={resetModal}
+                disabled={deleting}
+                className="px-4 py-2 rounded-xl border border-[#E5E7EB] text-xs font-semibold text-[#404040] hover:bg-[#F5F5F5] transition-colors cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={!canSubmit || deleting}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#E53935] hover:bg-red-700 text-white text-xs font-semibold transition-colors disabled:opacity-45 cursor-pointer"
+              >
+                <Trash2 size={14} />
+                {deleting ? 'Deleting...' : 'Permanently Delete'}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+    </>
   );
 }
 
