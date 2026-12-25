@@ -27,6 +27,8 @@ const FollowersList = lazy(() => import('./pages/FollowersList').then(m => ({ de
 const MessagesView = lazy(() => import('./pages/MessagesView').then(m => ({ default: m.MessagesView })));
 const VerifyCertificate = lazy(() => import('./pages/VerifyCertificate').then(m => ({ default: m.VerifyCertificate })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then(m => ({ default: m.ContactPage })));
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage').then(m => ({ default: m.PrivacyPage })));
+const TermsPage = lazy(() => import('./pages/TermsPage').then(m => ({ default: m.TermsPage })));
 const AdminPortal = lazy(() => import('./pages/AdminPortal').then(m => ({ default: m.AdminPortal })));
 
 import { useAuthStore } from './store/authStore';
@@ -140,6 +142,8 @@ function App() {
             <Route path="auth/callback/:provider" element={<OAuthCallbackPage />} />
             <Route path="verify/:id?" element={<VerifyCertificate />} />
             <Route path="contact" element={<ContactPage />} />
+            <Route path="privacy" element={<PrivacyPage />} />
+            <Route path="terms" element={<TermsPage />} />
             
             <Route element={<ProtectedRoute />}>
               <Route path="dashboard" element={<CandidateDashboard />} />
