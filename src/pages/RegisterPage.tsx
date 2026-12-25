@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, CheckCircle2, Eye, EyeOff, ShieldCheck, Code2, Briefcase } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowRight, Eye, EyeOff, Loader2, Code2, Briefcase } from 'lucide-react';
 import { api } from '../services/api';
 import { OAuthButtons } from '../components/OAuthButtons';
 import toast from 'react-hot-toast';
@@ -73,47 +73,45 @@ export function RegisterPage() {
     }
   };
 
-  const roleFeatures =
-    role === 'candidate'
-      ? [
-          { title: 'Resume-matched challenges', desc: 'Get non-repeating problems tailored to your real skills.' },
-          { title: 'Live sandbox scoring', desc: 'Test your code before submitting with instant case results.' },
-          { title: 'Signed shareable badges', desc: 'Export printable PDF credentials recruiters can verify.' },
-        ]
-      : [
-          { title: 'Skill-verified talent pool', desc: 'Compare candidates by real scores instead of keyword dumps.' },
-          { title: 'Assessment-linked roles', desc: 'Attach required skill tests directly to every job listing.' },
-          { title: 'Direct interview invites', desc: 'Reach top performers without endless screening loops.' },
-        ];
-
   return (
-    <div className="min-h-screen bg-[#FAFAFA] flex flex-col lg:flex-row">
-      {/* Left: Compact Form (fits cleanly inside laptop viewport) */}
-      <div className="flex-1 flex flex-col justify-between px-6 sm:px-12 lg:px-16 py-6 max-w-xl mx-auto w-full">
-        <Link to="/" className="inline-flex items-center gap-2.5 w-fit group">
-          <div className="w-8 h-8 rounded-lg bg-[#171717] flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-            <span className="text-white font-bold text-sm">S</span>
-          </div>
-          <span className="text-[#171717] font-bold text-base tracking-tight">SkillProof</span>
-        </Link>
+    <div
+      className="min-h-screen flex flex-col items-center justify-center px-5 py-8 relative overflow-hidden bg-[#FAFAFA]"
+      style={{
+        backgroundImage:
+          'radial-gradient(circle at 50% 0%, rgba(16,185,129,0.08), transparent 45%), radial-gradient(circle at 1px 1px, rgba(0,0,0,0.05) 1px, transparent 0)',
+        backgroundSize: '100% 100%, 24px 24px',
+      }}
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+        className="w-full max-w-[410px] relative z-10"
+      >
+        {/* Centered Brand Mark */}
+        <div className="flex flex-col items-center text-center mb-6">
+          <Link
+            to="/"
+            className="w-11 h-11 rounded-2xl bg-[#171717] text-white flex items-center justify-center text-lg font-black shadow-lg shadow-black/15 hover:scale-105 transition-transform mb-4"
+          >
+            S
+          </Link>
+          <h1 className="text-2xl font-bold tracking-tight text-[#171717]">
+            Create your account
+          </h1>
+          <p className="text-sm text-[#737373] mt-1">
+            Prove your skills with verified credentials.
+          </p>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          className="my-5"
-        >
-          <div className="mb-5">
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#171717] tracking-tight">Create your account</h1>
-            <p className="text-[#525252] text-sm mt-1">Start building your verified skill profile.</p>
-          </div>
-
+        {/* Minimal Floating Card */}
+        <div className="bg-white/95 backdrop-blur-xl rounded-2xl p-6 sm:p-7 shadow-[0_20px_60px_-24px_rgba(0,0,0,0.14)] ring-1 ring-black/[0.06]">
           <div className="mb-4">
             <OAuthButtons />
           </div>
 
-          {/* Animated Sliding Role Toggle */}
-          <div className="relative grid grid-cols-2 bg-white border border-[#E5E7EB] rounded-xl p-1 mb-4">
+          {/* Animated Role Switch */}
+          <div className="relative grid grid-cols-2 bg-[#F4F4F5] rounded-xl p-1 mb-4">
             {(['candidate', 'recruiter'] as const).map((r) => {
               const active = role === r;
               return (
@@ -121,15 +119,15 @@ export function RegisterPage() {
                   key={r}
                   type="button"
                   onClick={() => setRole(r)}
-                  className={`relative py-2 text-xs font-mono font-bold uppercase tracking-wider rounded-lg transition-colors cursor-pointer z-10 inline-flex items-center justify-center gap-1.5 ${
-                    active ? 'text-white' : 'text-[#525252] hover:text-[#171717]'
+                  className={`relative py-1.5 text-xs font-semibold capitalize rounded-lg transition-colors cursor-pointer z-10 inline-flex items-center justify-center gap-1.5 ${
+                    active ? 'text-[#171717]' : 'text-[#737373] hover:text-[#171717]'
                   }`}
                 >
                   {active && (
                     <motion.span
-                      layoutId="register-role-pill"
-                      className="absolute inset-0 rounded-lg bg-[#171717] -z-10"
-                      transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                      layoutId="reg-role-pill"
+                      className="absolute inset-0 rounded-lg bg-white shadow-xs -z-10"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                     />
                   )}
                   {r === 'candidate' ? <Code2 className="w-3.5 h-3.5" /> : <Briefcase className="w-3.5 h-3.5" />}
@@ -139,13 +137,11 @@ export function RegisterPage() {
             })}
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-3">
+          <form onSubmit={handleSubmit} className="space-y-3.5">
             {/* Username */}
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#525252]">
-                  Username
-                </label>
+                <label className="text-[12px] font-medium text-[#525252]">Username</label>
                 {usernameStatus.checking ? (
                   <span className="text-[11px] text-[#737373]">Checking…</span>
                 ) : username.length >= 3 && usernameStatus.available ? (
@@ -162,18 +158,18 @@ export function RegisterPage() {
                   if (errors.username) setErrors({ ...errors, username: undefined });
                 }}
                 placeholder="alexdev"
-                className={`w-full bg-white border ${
-                  errors.username ? 'border-rose-400' : 'border-[#E5E7EB] focus:border-[#171717]'
-                } text-[#171717] text-sm rounded-xl px-4 py-2 focus:outline-none placeholder:text-[#A3A3A3] transition-colors`}
+                className={`w-full bg-[#FAFAFA] focus:bg-white border ${
+                  errors.username
+                    ? 'border-rose-400 focus:ring-rose-500/15'
+                    : 'border-[#E5E7EB] focus:border-[#171717] focus:ring-black/[0.06]'
+                } text-[#171717] text-sm rounded-xl px-3.5 py-2 focus:outline-none focus:ring-4 placeholder:text-[#A3A3A3] transition-all`}
               />
               {errors.username && <p className="text-rose-600 text-[11px] mt-1">{errors.username}</p>}
             </div>
 
             {/* Email */}
             <div>
-              <label className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-[#525252] mb-1">
-                Email
-              </label>
+              <label className="block text-[12px] font-medium text-[#525252] mb-1">Email</label>
               <input
                 type="email"
                 value={email}
@@ -182,21 +178,21 @@ export function RegisterPage() {
                   if (errors.email) setErrors({ ...errors, email: undefined });
                 }}
                 placeholder="you@example.com"
-                className={`w-full bg-white border ${
-                  errors.email ? 'border-rose-400' : 'border-[#E5E7EB] focus:border-[#171717]'
-                } text-[#171717] text-sm rounded-xl px-4 py-2 focus:outline-none placeholder:text-[#A3A3A3] transition-colors`}
+                className={`w-full bg-[#FAFAFA] focus:bg-white border ${
+                  errors.email
+                    ? 'border-rose-400 focus:ring-rose-500/15'
+                    : 'border-[#E5E7EB] focus:border-[#171717] focus:ring-black/[0.06]'
+                } text-[#171717] text-sm rounded-xl px-3.5 py-2 focus:outline-none focus:ring-4 placeholder:text-[#A3A3A3] transition-all`}
               />
               {errors.email && <p className="text-rose-600 text-[11px] mt-1">{errors.email}</p>}
             </div>
 
-            {/* Password + Live Strength Bar */}
+            {/* Password */}
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#525252]">
-                  Password
-                </label>
+                <label className="text-[12px] font-medium text-[#525252]">Password</label>
                 {password && (
-                  <span className="text-[11px] font-mono font-semibold text-[#525252]">{strength.label}</span>
+                  <span className="text-[11px] font-mono text-[#737373]">{strength.label}</span>
                 )}
               </div>
               <div className="relative">
@@ -208,14 +204,16 @@ export function RegisterPage() {
                     if (errors.password) setErrors({ ...errors, password: undefined });
                   }}
                   placeholder="Min. 8 characters"
-                  className={`w-full bg-white border ${
-                    errors.password ? 'border-rose-400' : 'border-[#E5E7EB] focus:border-[#171717]'
-                  } text-[#171717] text-sm rounded-xl px-4 py-2 pr-11 focus:outline-none placeholder:text-[#A3A3A3] transition-colors`}
+                  className={`w-full bg-[#FAFAFA] focus:bg-white border ${
+                    errors.password
+                      ? 'border-rose-400 focus:ring-rose-500/15'
+                      : 'border-[#E5E7EB] focus:border-[#171717] focus:ring-black/[0.06]'
+                  } text-[#171717] text-sm rounded-xl px-3.5 py-2 pr-10 focus:outline-none focus:ring-4 placeholder:text-[#A3A3A3] transition-all`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#737373] hover:text-[#171717] transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#A3A3A3] hover:text-[#171717] transition-colors cursor-pointer"
                   aria-label="Toggle password visibility"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -239,83 +237,38 @@ export function RegisterPage() {
             <button
               type="submit"
               disabled={loading}
-              className="group w-full inline-flex items-center justify-center gap-2 bg-[#171717] hover:bg-[#262626] text-white font-semibold py-2.5 px-4 rounded-xl transition-all disabled:opacity-50 text-sm mt-2 cursor-pointer"
+              className="group w-full inline-flex items-center justify-center gap-2 bg-[#171717] hover:bg-[#262626] text-white font-semibold py-2.5 px-4 rounded-xl transition-all shadow-sm hover:shadow-md disabled:opacity-50 text-sm cursor-pointer mt-1"
             >
               {loading ? (
-                <span>Creating account…</span>
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  Creating…
+                </>
               ) : (
                 <>
-                  Create {role} account
+                  Create account
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
                 </>
               )}
             </button>
           </form>
+        </div>
 
-          <p className="mt-4 text-center text-sm text-[#525252]">
+        {/* Footer Links */}
+        <div className="mt-5 text-center space-y-2.5">
+          <p className="text-sm text-[#737373]">
             Already have an account?{' '}
             <Link to="/login" className="text-[#171717] font-semibold hover:underline underline-offset-4">
               Sign in
             </Link>
           </p>
-        </motion.div>
-
-        <p className="text-[11px] text-[#737373] leading-relaxed">
-          By signing up, you agree to our{' '}
-          <Link to="/terms" className="text-[#171717] underline underline-offset-2">Terms</Link> and{' '}
-          <Link to="/privacy" className="text-[#171717] underline underline-offset-2">Privacy Policy</Link>.
-        </p>
-      </div>
-
-      {/* Right: Dynamic Interactive Dark Role Preview */}
-      <div className="hidden lg:flex flex-1 bg-[#0B0B0D] text-white relative overflow-hidden items-center justify-center p-12 xl:p-16">
-        <div className="absolute -top-24 left-12 w-96 h-96 bg-emerald-500/15 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-0 right-0 w-80 h-80 bg-blue-500/10 rounded-full blur-[110px] pointer-events-none" />
-
-        <div className="relative z-10 w-full max-w-md">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={role}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -14 }}
-              transition={{ duration: 0.28 }}
-              className="space-y-8"
-            >
-              <div>
-                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-emerald-400 mb-3">
-                  {role === 'candidate' ? 'For Engineers & Students' : 'For Hiring Teams'}
-                </p>
-                <h2 className="text-3xl font-semibold tracking-tight leading-tight">
-                  {role === 'candidate' ? 'Prove what you can build.' : 'Hire on verified signal.'}
-                </h2>
-                <p className="text-sm text-neutral-400 leading-relaxed mt-3">
-                  {role === 'candidate'
-                    ? 'Replace unverified bullet points with sandbox-tested scores and signed credentials.'
-                    : 'Stop guessing from PDF resumes. Review real assessment outcomes in one place.'}
-                </p>
-              </div>
-
-              <div className="space-y-5 pt-2 border-t border-white/10">
-                {roleFeatures.map((item) => (
-                  <div key={item.title} className="flex items-start gap-3.5 pt-2">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-                    <div>
-                      <p className="text-sm font-semibold text-white">{item.title}</p>
-                      <p className="text-xs text-neutral-400 mt-0.5 leading-relaxed">{item.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="pt-6 border-t border-white/10 flex items-center gap-2 text-xs font-mono text-neutral-400">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                HMAC-SHA256 signed badges · Private browser camera checks
-              </div>
-            </motion.div>
-          </AnimatePresence>
+          <p className="text-[11px] text-[#A3A3A3]">
+            By continuing, you agree to our{' '}
+            <Link to="/terms" className="hover:text-[#171717] underline underline-offset-2">Terms</Link> &{' '}
+            <Link to="/privacy" className="hover:text-[#171717] underline underline-offset-2">Privacy Policy</Link>.
+          </p>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }
