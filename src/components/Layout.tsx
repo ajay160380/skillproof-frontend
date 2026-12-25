@@ -12,7 +12,7 @@ export function Layout() {
 
   const isDashboardRoute = location.pathname.startsWith('/dashboard') || location.pathname.startsWith('/recruiter');
   const isLandingRoute = location.pathname === '/';
-  const isAuthRoute = location.pathname === '/login' || location.pathname === '/register';
+  const isAuthRoute = location.pathname === '/login' || location.pathname === '/register' || location.pathname.startsWith('/auth/callback');
   const isTestRoute = location.pathname.startsWith('/test/');
 
   const handleLogout = () => {
