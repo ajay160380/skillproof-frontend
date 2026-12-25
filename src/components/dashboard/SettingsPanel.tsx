@@ -727,7 +727,6 @@ export const SettingsPanel: React.FC = () => {
 
 function DeleteAccountCard({
   userEmail,
-  hasPassword,
   onDeleted,
 }: {
   userEmail: string;
@@ -735,23 +734,55 @@ function DeleteAccountCard({
   onDeleted: () => void;
 }) {
   const [open, setOpen] = useState(false);
+  const [otpSent, setOtpSent] = useState(false);
+  const [sendingOtp, setSendingOtp] = useState(false);
+  const [cooldown, setCooldown] = useState(0);
+  const [devOtpHint, setDevOtpHint] = useState<string | null>(null);
+  const [otp, setOtp] = useState('');
   const [confirmation, setConfirmation] = useState('');
-  const [password, setPassword] = useState('');
-  const [confirmEmail, setConfirmEmail] = useState('');
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const needsPassword = hasPassword !== false;
+  useEffect(() => {
+    if (cooldown <= 0) return;
+    const t = setInterval(() => setCooldown((c) => Math.max(0, c - 1)), 1000);
+    return () => clearInterval(t);
+  }, [cooldown]);
+
   const canSubmit =
-    confirmation.trim().toUpperCase() === 'DELETE' &&
-    (needsPassword ? password.length > 0 : confirmEmail.trim().toLowerCase() === userEmail.toLowerCase());
+    otpSent &&
+    otp.replace(/\D/g, '').length === 6 &&
+    confirmation.trim().toUpperCase() === 'DELETE';
 
   const resetModal = () => {
     setOpen(false);
+    setOtpSent(false);
+    setSendingOtp(false);
+    setDevOtpHint(null);
+    setOtp('');
     setConfirmation('');
-    setPassword('');
-    setConfirmEmail('');
     setError(null);
+  };
+
+  const handleSendOtp = async () => {
+    setSendingOtp(true);
+    setError(null);
+    try {
+      const res = await api.post('/auth/delete-account/send-otp/');
+      setOtpSent(true);
+      setCooldown(60);
+      if (res.data?.debug_otp) {
+        setDevOtpHint(res.data.debug_otp);
+        toast('SMTP not linked yet — dev OTP shown inside modal.', { icon: 'ℹ️' });
+      } else {
+        setDevOtpHint(null);
+        toast.success(`6-digit OTP sent to ${userEmail}`);
+      }
+    } catch (err: any) {
+      setError(err.response?.data?.error || 'Could not send OTP. Please check your email settings.');
+    } finally {
+      setSendingOtp(false);
+    }
   };
 
   const handleDelete = async (e: React.FormEvent) => {
@@ -763,14 +794,14 @@ function DeleteAccountCard({
       await api.delete('/auth/delete-account/', {
         data: {
           confirmation: confirmation.trim().toUpperCase(),
-          ...(needsPassword ? { password } : { confirm_email: confirmEmail.trim() }),
+          otp: otp.replace(/\D/g, ''),
         },
       });
       toast.success('Account permanently deleted.');
       resetModal();
       onDeleted();
     } catch (err: any) {
-      setError(err.response?.data?.error || 'Could not delete account. Please check your details and try again.');
+      setError(err.response?.data?.error || 'Could not delete account. Please check your OTP and try again.');
     } finally {
       setDeleting(false);
     }
@@ -788,7 +819,7 @@ function DeleteAccountCard({
               <h3 className="text-base font-bold text-[#171717]">Danger Zone — Delete Account</h3>
               <p className="text-xs text-[#737373] mt-0.5 max-w-lg leading-relaxed">
                 Permanently delete your SkillProof account along with your profile, uploaded resume,
-                assessment attempts, badges, and messages. This action cannot be undone.
+                assessment attempts, badges, and messages. Verified via email OTP.
               </p>
             </div>
           </div>
@@ -816,7 +847,7 @@ function DeleteAccountCard({
                 </div>
                 <div>
                   <h4 className="text-base font-bold text-[#171717]">Delete your account?</h4>
-                  <p className="text-xs text-[#737373]">This permanently removes all your data.</p>
+                  <p className="text-xs text-[#737373]">We&apos;ll send a 6-digit OTP to verify it&apos;s you.</p>
                 </div>
               </div>
               <button
@@ -835,51 +866,69 @@ function DeleteAccountCard({
               </div>
             )}
 
-            <div className="space-y-3">
-              <div>
-                <label className="block text-[12px] font-semibold text-[#404040] mb-1.5">
-                  Type <span className="font-mono font-bold text-[#E53935]">DELETE</span> to confirm
-                </label>
-                <input
-                  type="text"
-                  value={confirmation}
-                  onChange={(e) => setConfirmation(e.target.value)}
-                  placeholder="DELETE"
-                  autoComplete="off"
-                  className="w-full bg-[#FAFAFA] border border-[#E5E7EB] focus:border-[#E53935] focus:bg-white rounded-xl px-3.5 py-2.5 text-sm font-mono text-[#171717] focus:outline-none"
-                />
+            {/* Step 1: Send OTP */}
+            <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-[11px] font-mono uppercase tracking-wider text-[#737373]">Registered Email</p>
+                <p className="text-[13px] font-semibold text-[#171717] truncate">{userEmail}</p>
               </div>
-
-              {needsPassword ? (
-                <div>
-                  <label className="block text-[12px] font-semibold text-[#404040] mb-1.5">
-                    Enter your current password
-                  </label>
-                  <input
-                    type="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Current password"
-                    autoComplete="current-password"
-                    className="w-full bg-[#FAFAFA] border border-[#E5E7EB] focus:border-[#E53935] focus:bg-white rounded-xl px-3.5 py-2.5 text-sm text-[#171717] focus:outline-none"
-                  />
-                </div>
-              ) : (
-                <div>
-                  <label className="block text-[12px] font-semibold text-[#404040] mb-1.5">
-                    Confirm your email (<span className="font-mono">{userEmail}</span>)
-                  </label>
-                  <input
-                    type="email"
-                    value={confirmEmail}
-                    onChange={(e) => setConfirmEmail(e.target.value)}
-                    placeholder={userEmail}
-                    autoComplete="off"
-                    className="w-full bg-[#FAFAFA] border border-[#E5E7EB] focus:border-[#E53935] focus:bg-white rounded-xl px-3.5 py-2.5 text-sm text-[#171717] focus:outline-none"
-                  />
-                </div>
-              )}
+              <button
+                type="button"
+                onClick={handleSendOtp}
+                disabled={sendingOtp || cooldown > 0}
+                className="px-3.5 py-2 rounded-lg bg-[#171717] hover:bg-[#262626] text-white text-xs font-semibold transition-colors disabled:opacity-50 shrink-0 cursor-pointer"
+              >
+                {sendingOtp
+                  ? 'Sending...'
+                  : cooldown > 0
+                  ? `Resend in ${cooldown}s`
+                  : otpSent
+                  ? 'Resend OTP'
+                  : 'Send OTP'}
+              </button>
             </div>
+
+            {devOtpHint && (
+              <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs leading-relaxed">
+                <strong>Local Dev Mode:</strong> SMTP email abhi linked nahi hai. Test karne ke liye
+                OTP: <span className="font-mono font-bold text-amber-950">{devOtpHint}</span>
+              </div>
+            )}
+
+            {/* Step 2: Enter OTP & DELETE */}
+            {otpSent && (
+              <div className="space-y-3">
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#404040] mb-1.5">
+                    Enter 6-digit OTP
+                  </label>
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={6}
+                    value={otp}
+                    onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                    placeholder="••••••"
+                    autoComplete="one-time-code"
+                    className="w-full bg-[#FAFAFA] border border-[#E5E7EB] focus:border-[#E53935] focus:bg-white rounded-xl px-3.5 py-2.5 text-center text-lg font-mono tracking-[0.4em] text-[#171717] focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#404040] mb-1.5">
+                    Type <span className="font-mono font-bold text-[#E53935]">DELETE</span> to confirm
+                  </label>
+                  <input
+                    type="text"
+                    value={confirmation}
+                    onChange={(e) => setConfirmation(e.target.value)}
+                    placeholder="DELETE"
+                    autoComplete="off"
+                    className="w-full bg-[#FAFAFA] border border-[#E5E7EB] focus:border-[#E53935] focus:bg-white rounded-xl px-3.5 py-2.5 text-sm font-mono text-[#171717] focus:outline-none"
+                  />
+                </div>
+              </div>
+            )}
 
             <div className="flex items-center justify-end gap-2.5 pt-2">
               <button
